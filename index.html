@@ -3,373 +3,443 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SparkleDMX — PC로 하는 DMX 조명 컨트롤</title>
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<title>스파클 DMX — PC로 하는 DMX 조명 컨트롤</title>
+<meta name="description" content="조명 등록, 배치도, 장면, 컬러 맵핑, 음악 쇼 자동 셋팅까지. 인터넷 없이 노트북 한 대로 쓰는 윈도우 DMX 조명 콘솔.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmx.sparklekorea.com/">
+<meta property="og:title" content="스파클 DMX — PC로 하는 DMX 조명 컨트롤">
+<meta property="og:description" content="노트북 한 대로 쓰는 DMX 조명 콘솔. 노래를 넣으면 조명 쇼를 알아서 짜 줘요.">
+<meta property="og:image" content="https://dmx.sparklekorea.com/shots/main.jpg">
+<meta name="theme-color" content="#0d0e12">
 <link rel="icon" href="icon.png">
-<meta name="description" content="조명 등록, 배치도, 장면, 컬러 맵핑, 음악 쇼 자동 셋팅까지 — 인터넷 없이 노트북 한 대로 쓰는 DMX 조명 콘솔">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-/* 레이아웃: 제품 페이지 — 첫 화면은 실제 프로그램 화면, 아래로 큰 기능(실제 화면과 함께) → 현장에서 믿고 쓰기 → 기본기 → 더 많은 기능 → 전체 기능 목록 */
-:root {
-  color-scheme: dark;
-  --stage: #0a0b11;
-  --deck: #12131c;
-  --panel: #171926;
-  --rig: #222536;
-  --text: #ecebf4;
-  --dim: #9896ad;
-  --pink: #ff4fb8;
-  --violet: #9a6bff;
-  --cyan: #3cd2ff;
-  --amber: #ffc850;
-  --go: #3ddc97;
-  --display: 'Black Han Sans', 'IBM Plex Sans KR', 'Malgun Gothic', sans-serif;
-  --body: 'IBM Plex Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+:root{
+  --bg:#0c0d11;--bg2:#111218;--card:#15161d;--line:rgba(231,201,137,.24);--line2:rgba(255,255,255,.07);
+  --gold:#e7c989;--gold2:#f6e2b0;--text:#f2eee6;--muted:#a49e94;--green:#6fd39a;--violet:#8f86ff;
 }
-* { box-sizing: border-box; }
-body { background: var(--stage); color: var(--text); font: 16px/1.7 var(--body); }
-.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { text-wrap: balance; margin: 0; }
-h2 { font: 400 clamp(1.7rem, 3.4vw, 2.3rem)/1.2 var(--display); }
-h3 { font-size: 1.05rem; font-weight: 700; }
-p { margin: 0; }
-.eyebrow { font: 500 0.74rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); }
-section { padding-block: clamp(56px, 8vw, 92px); border-top: 1px solid var(--rig); }
-:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+section,[id]{scroll-margin-top:76px}
+#top{scroll-margin-top:0}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all}
+a{color:var(--gold);text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.gold{color:var(--gold);text-shadow:0 0 26px rgba(231,201,137,.35)}
 
-/* ---- 윗줄 ---- */
-.nav { display: flex; align-items: center; gap: 10px; padding-block: 18px; flex-wrap: wrap; }
-.nav img { width: 28px; height: 28px; border-radius: 7px; }
-.nav b { font-weight: 700; }
-.nav .ver { font: 500 0.72rem/1 var(--mono); color: var(--dim); padding: 4px 8px; border: 1px solid var(--rig); border-radius: 999px; }
-.nav ul { display: flex; gap: 18px; list-style: none; margin: 0 0 0 auto; padding: 0; font-size: 0.9rem; flex-wrap: wrap; }
-.nav a { color: var(--dim); text-decoration: none; }
-.nav a:hover { color: var(--text); }
+/* 위쪽 줄 */
+nav{position:sticky;top:0;z-index:20;background:rgba(12,13,17,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--gold);font-size:17.5px;letter-spacing:-.2px}
+.logo img{width:34px;height:34px;border-radius:9px}
+nav .links{display:flex;gap:22px;margin-left:12px}
+nav .links a{color:var(--muted);font-size:14.5px}
+nav .links a:hover{color:var(--text)}
+nav .sp{flex:1}
+.navac{font-size:13.5px;color:var(--muted)}
+.navac:hover{color:var(--text)}
+.navdl{font-size:13.5px;font-weight:800;color:#17181e;background:var(--gold);border-radius:10px;padding:8px 15px}
 
-/* ---- 첫 화면 ---- */
-.hero { text-align: center; padding-block: clamp(28px, 6vw, 64px) 0; display: grid; gap: 16px; justify-items: center; }
-.hero h1 { font: 400 clamp(2.8rem, 7.5vw, 5.4rem)/1 var(--display); letter-spacing: 0.01em; }
-.hero .tag { font-size: clamp(1.05rem, 2.2vw, 1.35rem); color: var(--text); }
-.hero .lead { color: var(--dim); max-width: 42em; }
-.hero .soon { font: 500 0.78rem/1 var(--mono); padding: 9px 14px; border: 1px dashed var(--dim); border-radius: 999px; color: var(--dim); }
-.beam { height: 2px; width: min(560px, 80%); background: linear-gradient(90deg, transparent, var(--pink), var(--violet), var(--cyan), transparent); margin-top: 8px; }
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;gap:11px;padding:14px 24px;border-radius:14px;font-weight:800;font-size:16px;transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
+.btn svg{width:22px;height:22px;flex:none}
+.btn small{display:block;font-size:11px;font-weight:600;opacity:.75;line-height:1.1}
+.btn .t{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#17181e;box-shadow:0 8px 30px rgba(231,201,137,.28),inset 0 0 0 1px rgba(255,255,255,.2)}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 12px 38px rgba(231,201,137,.4)}
+.btn-line{border:1px solid var(--line);color:var(--text);background:rgba(231,201,137,.05)}
+.btn-line:hover{background:rgba(231,201,137,.1);transform:translateY(-1px)}
+.btn-line svg{stroke:var(--gold)}
 
-/* 실제 화면 틀 */
-.screen { margin: 0; border: 1px solid var(--rig); border-radius: 14px; background: var(--deck); overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); }
-.screen img { display: block; width: 100%; height: auto; }
-.screen figcaption { padding: 10px 14px; font-size: 0.8rem; color: var(--dim); border-top: 1px solid var(--rig); }
-.hero-shot { margin-top: clamp(28px, 5vw, 48px); }
+/* 첫 화면 */
+.hero{position:relative;padding:76px 0 90px;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-200px;top:-180px;width:900px;height:700px;background:radial-gradient(closest-side,rgba(231,201,137,.14),transparent);pointer-events:none}
+.hero:after{content:"";position:absolute;left:-260px;bottom:-260px;width:700px;height:600px;background:radial-gradient(closest-side,rgba(110,120,220,.12),transparent);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--gold);border:1px solid var(--line);border-radius:20px;padding:5px 13px;background:rgba(231,201,137,.06)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.hero h1{margin:20px 0 16px;font-size:clamp(34px,5.2vw,56px);line-height:1.16;letter-spacing:-1.5px;font-weight:800}
+.hero .lead{margin:0;max-width:520px;color:var(--muted);font-size:clamp(15.5px,1.8vw,18px)}
+.hero .btns{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+.hero .note{margin-top:14px;font-size:13px;color:var(--muted)}
+.stage{position:relative;padding:10px 0 30px}
+.stage .pc{border-radius:12px;overflow:hidden;border:1px solid rgba(231,201,137,.32);box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 70px rgba(231,201,137,.10);transform:perspective(1600px) rotateY(-8deg) rotateX(3deg);transform-origin:left center;max-width:640px;margin-left:auto}
+/* 장면이 나가는 모습 */
+.live{position:absolute;left:0;bottom:4%;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:rgba(21,22,29,.92);border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.live .dots{display:flex;gap:5px}
+.live .dots i{width:12px;height:12px;border-radius:3px;animation:chase 1.6s linear infinite}
+.live .dots i:nth-child(1){background:#ff4fb8}
+.live .dots i:nth-child(2){background:#9a6bff;animation-delay:.2s}
+.live .dots i:nth-child(3){background:#3cd2ff;animation-delay:.4s}
+.live .dots i:nth-child(4){background:var(--gold);animation-delay:.6s}
+.live b{display:block;font-size:14px}
+.live span{display:block;font-size:12.5px;color:var(--green)}
+@keyframes chase{0%,100%{opacity:.25}30%{opacity:1;box-shadow:0 0 10px currentColor}}
+@media (prefers-reduced-motion:reduce){.live .dots i{animation:none}}
 
-/* ---- 소개 숫자 ---- */
-.intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
-.intro p { color: var(--dim); font-size: 1.05rem; }
-.nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.num b { display: block; font: 400 clamp(1.8rem, 3.6vw, 2.5rem)/1.1 var(--display); color: var(--text); font-variant-numeric: tabular-nums; }
-.num span { color: var(--dim); font-size: 0.85rem; }
+/* 섹션 공통 */
+section{padding:90px 0;position:relative}
+.alt{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.sec-h{text-align:center;max-width:680px;margin:0 auto 56px}
+.sec-h small{color:var(--gold);font-weight:800;letter-spacing:1.5px;font-size:12.5px}
+.sec-h h2{margin:8px 0 10px;font-size:clamp(26px,3.6vw,38px);letter-spacing:-.8px;line-height:1.25}
+.sec-h p{margin:0;color:var(--muted)}
 
-/* ---- 큰 기능 ---- */
-.big { display: grid; gap: clamp(56px, 8vw, 96px); }
-.bigrow { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
-.bigrow.flip { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
-.bigrow.flip > .txt { order: 2; }
-.txt { display: grid; gap: 12px; min-width: 0; }
-.txt p { color: var(--dim); }
-.txt ul { margin: 0; padding-left: 1.1em; color: var(--dim); font-size: 0.95rem; display: grid; gap: 4px; }
-.say { display: flex; flex-wrap: wrap; gap: 6px; }
-.say span { font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(61, 220, 151, 0.5); color: var(--go); background: rgba(61, 220, 151, 0.08); }
-.shot { border: 1px solid var(--rig); border-radius: 14px; background: var(--deck); padding: 16px; min-width: 0; }
-/* 컬러 맵핑 그림 */
-.map-pic canvas { display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; }
-.fxnames { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.fxnames span { font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--rig); color: var(--dim); }
+/* 3단계 흐름 */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:980px;margin:0 auto}
+.fl{position:relative;text-align:center;padding:30px 22px 26px;border:1px solid var(--line2);border-radius:20px;background:var(--card)}
+.fl .em{font-size:38px;line-height:1;margin-bottom:14px;filter:drop-shadow(0 0 14px rgba(231,201,137,.35))}
+.fl b{display:block;font-size:18px;margin-bottom:6px}
+.fl span{font-size:14px;color:var(--muted)}
+.fl:not(:last-child):after{content:"";position:absolute;right:-14px;top:50%;width:10px;height:10px;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:translateY(-50%) rotate(45deg);z-index:2}
 
-/* ---- 믿고 쓰기 ---- */
-.trust { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
-.trust div { border: 1px solid var(--rig); border-radius: 12px; padding: 18px; display: grid; gap: 8px; align-content: start; background: var(--deck); }
-.trust b { font: 500 0.74rem/1 var(--mono); letter-spacing: 0.08em; color: var(--go); }
-.trust p { color: var(--dim); font-size: 0.92rem; }
+/* 숫자 */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:900px;margin:44px auto 0;text-align:center}
+.nums b{display:block;font-size:clamp(30px,4vw,42px);font-weight:800;letter-spacing:-1px;color:var(--gold);text-shadow:0 0 26px rgba(231,201,137,.3)}
+.nums span{font-size:14px;color:var(--muted)}
 
-/* ---- 핵심 6개 ---- */
-.core { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rig); border: 1px solid var(--rig); border-radius: 14px; overflow: hidden; margin-top: 32px; }
-.core div { background: var(--stage); padding: 22px; display: grid; gap: 6px; align-content: start; }
-.core .ic { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font: 500 0.8rem/1 var(--mono); color: var(--stage); }
-.core p { color: var(--dim); font-size: 0.92rem; }
+/* 기능 카드 */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{border:1px solid var(--line2);border-radius:16px;padding:22px 20px;background:var(--card);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--line)}
+.ico{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:14px;background:rgba(231,201,137,.05)}
+.ico svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(231,201,137,.6))}
+.card b{display:block;margin-bottom:4px;font-size:15.5px}
+.card span{font-size:13.5px;color:var(--muted)}
 
-/* ---- 더 많은 기능 ---- */
-.more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; margin-top: 32px; }
-.more div { display: grid; gap: 6px; padding-top: 16px; border-top: 1px solid var(--rig); }
-.more p { color: var(--dim); font-size: 0.95rem; }
+/* 화면 소개 */
+.pcrow{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:center;margin-bottom:90px}
+.pcrow:last-child{margin-bottom:0}
+.pcrow.rev{grid-template-columns:1.3fr 1fr}
+.pcrow.rev .txt{order:2}
+.pcrow h3{margin:0 0 10px;font-size:26px;letter-spacing:-.5px}
+.pcrow p{margin:0;color:var(--muted)}
+.shot{border-radius:12px;overflow:hidden;border:1px solid rgba(231,201,137,.3);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 50px rgba(231,201,137,.08);max-width:640px}
+.pcrow.rev .shot{margin-left:0}
+.pcrow:not(.rev) .shot{margin-left:auto}
+.shot canvas{display:block;width:100%;aspect-ratio:16/9}
+ul.chk{list-style:none;padding:0;margin:18px 0 0}
+ul.chk li{position:relative;padding-left:26px;margin:8px 0;font-size:15px}
+ul.chk li:before{content:"";position:absolute;left:3px;top:8px;width:10px;height:6px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.say{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.say span{font-size:12.5px;padding:3px 11px;border-radius:20px;border:1px solid rgba(111,211,154,.45);color:var(--green);background:rgba(111,211,154,.07)}
 
-/* ---- 전체 기능 목록 ---- */
-.list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px; margin-top: 32px; }
-.list h3 { font: 500 0.78rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan); margin-bottom: 10px; }
-.list ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 0.92rem; color: var(--dim); }
-.list li::before { content: '· '; color: var(--text); }
+/* 믿고 쓰기 */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.trust .card small{display:block;color:var(--gold);font-weight:800;font-size:12px;letter-spacing:.5px;margin-bottom:6px}
 
-.end { display: grid; gap: 14px; justify-items: start; }
-.end p { color: var(--dim); max-width: 38em; }
-.dl { display: inline-flex; align-items: center; gap: 8px; font: 700 1rem/1 var(--body); padding: 14px 22px; border-radius: 999px; color: #0a0b11; text-decoration: none; background: linear-gradient(90deg, var(--pink), var(--violet), var(--cyan)); box-shadow: 0 10px 30px rgba(154, 107, 255, 0.35); }
-.dl:hover { filter: brightness(1.08); }
-.end .pill { font: 500 0.8rem/1 var(--mono); padding: 10px 16px; border-radius: 999px; border: 1px dashed var(--dim); }
-footer { padding-block: 28px; border-top: 1px solid var(--rig); color: var(--dim); font-size: 0.82rem; }
+/* 전체 기능 */
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.list div{border:1px solid var(--line2);border-radius:16px;padding:22px 22px 14px;background:var(--card)}
+.list h3{margin:0;font-size:16px;color:var(--gold)}
+.list ul.chk li{font-size:14px;color:var(--muted);margin:6px 0}
 
-@media (max-width: 900px) {
-  .intro, .bigrow, .bigrow.flip { grid-template-columns: minmax(0, 1fr); }
-  .bigrow.flip > .txt { order: 0; }
-  .core, .list, .trust { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .more { grid-template-columns: minmax(0, 1fr); }
+/* 설치 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.step{position:relative;border:1px solid var(--line2);border-radius:16px;padding:24px 18px 18px;background:var(--card)}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-13px;left:18px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#17181e;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.step b{display:block;margin-bottom:4px}
+.step span{font-size:13.5px;color:var(--muted)}
+.ss{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.ssbox{border-radius:6px;background:#1f6fc5;color:#fff;padding:22px 24px;font-family:"Segoe UI","Malgun Gothic",sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.ssbox h4{margin:0 0 12px;font-size:22px;font-weight:400}
+.ssbox p{margin:0 0 10px;font-size:13px}
+.ssbox .more{display:inline-block;font-size:13px;text-decoration:underline;outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+.ssbox .bt{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}
+.ssbox .bt span{border:1px solid rgba(255,255,255,.85);padding:5px 22px;font-size:13px}
+.ssbox .bt .run{outline:2px solid var(--gold);outline-offset:3px}
+.ss h3{margin:0 0 8px;font-size:20px}
+.ss p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* 질문 */
+.faq{max-width:780px;margin:0 auto}
+details{border:1px solid var(--line2);border-radius:14px;background:var(--card);margin-bottom:10px}
+summary{cursor:pointer;list-style:none;padding:17px 20px;font-weight:700;display:flex;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";margin-left:auto;flex:none;width:8px;height:8px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);transition:transform .2s}
+details[open] summary:after{transform:rotate(-135deg)}
+details p{margin:0;padding:0 20px 17px;color:var(--muted);font-size:14.5px}
+
+.final{text-align:center;padding:72px 22px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(80% 120% at 50% 0%,rgba(231,201,137,.13),transparent),var(--bg2)}
+.final img{width:84px;height:84px;margin:0 auto 18px;border-radius:20px;filter:drop-shadow(0 0 24px rgba(231,201,137,.35))}
+.final h2{margin:0 0 8px;font-size:clamp(26px,3.6vw,36px);letter-spacing:-.6px}
+.final p{margin:0 0 28px;color:var(--muted)}
+.final .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+footer{padding:44px 0 54px;text-align:center;font-size:12.5px;color:var(--muted)}
+footer p{margin:4px 0}
+footer a{color:var(--muted);text-decoration:underline}
+
+/* 스크롤하면 살짝 떠오르기 */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr}
+  .stage{max-width:640px;margin:10px auto 0}
+  .pcrow,.pcrow.rev,.ss{grid-template-columns:1fr}
+  .pcrow.rev .txt{order:0}
+  .pcrow{gap:26px;margin-bottom:64px}
+  .shot,.pcrow:not(.rev) .shot{margin:0 auto}
+  .cards,.steps,.trust{grid-template-columns:1fr 1fr}
+  .list{grid-template-columns:1fr 1fr}
+  nav .links{display:none}
 }
-@media (max-width: 560px) {
-  .core, .list, .nums, .trust { grid-template-columns: minmax(0, 1fr); }
-  .nav ul { display: none; }
+@media (max-width:640px){
+  .flow{grid-template-columns:1fr}
+  .fl:not(:last-child):after{right:50%;top:auto;bottom:-14px;transform:translateX(50%) rotate(135deg)}
+  .list{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+@media (max-width:560px){
+  .cards,.steps,.trust,.nums{grid-template-columns:1fr}
+  .navdl,.navac{display:none}
+  .hero{padding:44px 0 60px}
+  .btn{width:100%;justify-content:center}
+  .live{transform:scale(.85);transform-origin:left bottom}
+}
 </style>
 </head>
-<body>
+<body id="top">
 
+<nav><div class="wrap">
+  <a class="logo" href="#top"><img src="icon.png" alt=""><span>스파클 DMX</span></a>
+  <div class="links"><a href="#how">사용법</a><a href="#feat">기능</a><a href="#trust">믿고 쓰기</a><a href="#install">설치</a><a href="#faq">자주 묻는 질문</a></div>
+  <span class="sp"></span>
+  <a class="navac" href="account/">내 PC 관리</a>
+  <a class="navdl dl" href="#">다운로드</a>
+</div></nav>
 
-<div class="wrap">
-  <header class="nav">
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="badge"><i></i>Windows 10 · 11 · 인터넷 없이 동작</span>
+    <h1>노트북 한 대로,<br><span class="gold">조명 콘솔 그대로</span></h1>
+    <p class="lead">조명을 등록하고, 배치도에서 고르고, 장면을 만들어 바로 내보내요. 노래를 넣으면 구간과 박자에 맞춰 조명 쇼를 알아서 짜 주고, 말로 적은 요청까지 알아들어요.</p>
+    <div class="btns">
+      <a class="btn btn-gold dl" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        <span class="t">다운로드<small>Windows 설치 파일</small></span>
+      </a>
+      <a class="btn btn-line" href="#how">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>
+        어떻게 쓰나요?
+      </a>
+    </div>
+    <p class="note">v1.4.26 · 새 버전은 프로그램이 알아서 업데이트해요</p>
+  </div>
+  <div class="stage">
+    <div class="pc"><img src="shots/main.jpg" width="2400" height="1500" alt="스파클 DMX 메인 화면: 장면 목록, 조명 배치도, 장면 편집, 그룹 조작칸"></div>
+    <div class="live">
+      <div class="dots"><i></i><i></i><i></i><i></i></div>
+      <div><b>장면 3 · 드롭</b><span>Art-Net 출력 중 · 120 BPM</span></div>
+    </div>
+  </div>
+</div></header>
+
+<section id="how" class="alt"><div class="wrap">
+  <div class="sec-h rv"><small>HOW IT WORKS</small><h2>세 단계면 불이 켜져요</h2><p>콘솔을 몰라도 돼요. 조명을 놓고, 장면을 누르면 돼요.</p></div>
+  <div class="flow rv">
+    <div class="fl"><div class="em">💡</div><b>조명 놓기</b><span>라이브러리에서 조명을 배치도로 끌어 놓으면 DMX 주소까지 정해져요.</span></div>
+    <div class="fl"><div class="em">🎨</div><b>장면 만들기</b><span>색·밝기를 고르고 컬러 맵핑 띠를 올려 움직이는 장면을 만들어요.</span></div>
+    <div class="fl"><div class="em">▶️</div><b>누르면 출력</b><span>장면 판에서 누르면 Art-Net·USB DMX로 바로 나가요.</span></div>
+  </div>
+  <div class="nums rv">
+    <div><b>99</b><span>조명 모델 내장 (DMX 모드 2,978개)</span></div>
+    <div><b>39</b><span>컬러 맵핑 이펙트</span></div>
+    <div><b>3</b><span>출력 방식 · Art-Net · USB DMX</span></div>
+  </div>
+</div></section>
+
+<section id="feat"><div class="wrap">
+  <div class="sec-h rv"><small>FEATURES</small><h2>공연과 촬영 현장을 위해</h2><p>필요한 건 다 넣고, 화면은 단순하게.</p></div>
+  <div class="cards rv">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg></div><b>조명 라이브러리</b><span>ARRI · Aputure · Astera · Nanlite 등 99개 모델을 설명서 기준 채널로.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><b>배치도</b><span>실제 자리대로 놓고, 네모로 또는 붓처럼 지나가며 골라요.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><b>장면 겹치기</b><span>장면을 여러 개 켜면 레이어 순서대로 섞여요.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17c3-6 6-6 9 0s6 6 9 0"/><path d="M3 9c3-6 6-6 9 0s6 6 9 0"/></svg></div><b>컬러 맵핑</b><span>띠를 놓으면 무지개 · 스캐너 · 체이스처럼 빛이 흘러요.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div><b>음악 쇼</b><span>노래 파형 위에 장면 블록을 놓으면 박자에 붙어요.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg></div><b>말로 요청</b><span>"키 100 필 50", "벌스2 스트로브만"처럼 적으면 알아들어요.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 11v2M10 11v2M14 11v2M18 11v2"/></svg></div><b>키보드 · MIDI</b><span>모든 단추와 슬라이더를 키나 MIDI 건반·페이더에 연결해요.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div><b>촬영장 도우미</b><span>카메라 fps에 맞는 스트로브, 깜빡임 없는 셔터를 알려 줘요.</span></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="pcrow rv">
+    <div class="txt">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div>
+      <h3>노래 위에 장면을 놓아요</h3>
+      <p>노래 파형 위에 장면 블록을 놓으면 박자에 붙고, 트랙을 겹치면 페이드로 섞여요. 음악을 들으며 키를 눌러 블록을 찍을 수도 있어요.</p>
+      <ul class="chk">
+        <li>박자 찾기 · 탭 템포 · 박자에 붙이기</li>
+        <li>마커로 구간 나누기, 파형·트랙 높이 조절</li>
+        <li>가사 뽑기, MIDI 타임코드(MTC) 따라가기</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="shots/music.jpg" width="2400" height="1500" alt="음악 쇼 화면" loading="lazy"></div>
+  </div>
+  <div class="pcrow rev rv">
+    <div class="txt">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg></div>
+      <h3>말로 적으면 알아서 짜 줘요</h3>
+      <p>노래의 구간과 박자, 가수가 들어오는 순간을 찾아 장면과 블록을 만들어요. 조명 자리와 역할을 보고 빌드업 → 스트로브 → 드롭까지 짜요.</p>
+      <div class="say" aria-label="알아듣는 요청 예시"><span>키 100 필 50</span><span>백조명은 흰색만</span><span>초록 쓰지 마</span><span>벌스2 스트로브만</span><span>꺼지는 구간 없이</span></div>
+      <ul class="chk">
+        <li>알아들은 말은 초록, 못 알아들은 말은 빨강으로 표시</li>
+        <li>띄어쓰기는 아무렇게나 적어도 돼요</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="shots/auto.jpg" width="2400" height="1500" alt="자동 셋팅 화면" loading="lazy"></div>
+  </div>
+  <div class="pcrow rv">
+    <div class="txt">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17c3-6 6-6 9 0s6 6 9 0"/><path d="M3 9c3-6 6-6 9 0s6 6 9 0"/></svg></div>
+      <h3>띠를 놓으면 빛이 흘러요</h3>
+      <p>배치도 위에 띠를 놓고 크기와 각도를 정하면 띠 안의 조명이 이펙트대로 움직여요. 띠마다 먹을 조명을 정해 백과 분위기를 따로 움직여요.</p>
+      <ul class="chk">
+        <li>색 맵핑 · 밝기 맵핑, 띠 여러 개 겹치기</li>
+        <li>¼박부터 4마디까지 박자에 맞추기</li>
+        <li>동그랗게 놓은 조명은 "둥글게" 체커로</li>
+      </ul>
+    </div>
+    <div class="shot"><canvas id="map-pic" width="800" height="450" aria-label="컬러 맵핑 띠가 조명 위를 흐르는 모습"></canvas></div>
+  </div>
+  <div class="pcrow rev rv">
+    <div class="txt">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg></div>
+      <h3>조명은 끌어다 놓으면 끝</h3>
+      <p>라이브러리에서 배치도로 끌어 놓으면 그 자리에 패치돼요. 겹치는 주소는 바로 알려 주고, 조명 테스트로 하나씩 켜 보며 확인해요.</p>
+      <ul class="chk">
+        <li>유니버스 · DMX 주소, 겹침 알림</li>
+        <li>격자 · 가로 줄 · 원형 정렬</li>
+        <li>테스트 끝 한 번이면 모든 조명이 원래대로</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="shots/patch.jpg" width="2400" height="1500" alt="조명 등록 화면" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section id="trust"><div class="wrap">
+  <div class="sec-h rv"><small>RELIABLE</small><h2>공연 중에 멈추면 안 되니까</h2><p>현장에서 믿고 켜 둘 수 있게 다듬었어요.</p></div>
+  <div class="trust rv">
+    <div class="card"><small>튕겨도 이어서</small><b>되살리기</b><span>갑자기 꺼져도 다음에 켤 때 마지막 작업을 그대로 되살려요. 화면이 멈춰도 조명 출력은 계속 나가요.</span></div>
+    <div class="card"><small>켤 때마다 한 벌</small><b>셋팅 보험</b><span>조명 라이브러리 · 이펙트 · 출력 장비를 켤 때마다 백업해요. 최근 30벌.</span></div>
+    <div class="card"><small>Ctrl + S</small><b>바로 저장</b><span>열었던 쇼 파일에 바로 덮어써요. 열기 전 쇼는 조용히 백업해 둬요.</span></div>
+    <div class="card"><small>오래 켜 둬도</small><b>가볍게</b><span>저사양 노트북과 장시간 현장을 기준으로 만들었어요.</span></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="sec-h rv"><small>ALL FEATURES</small><h2>전체 기능</h2></div>
+  <div class="list rv">
+    <div><h3>출력 · 설정</h3><ul class="chk"><li>Art-Net (랜) · 노드 자동 찾기</li><li>Enttec DMX USB Pro · Open DMX 호환</li><li>여러 유니버스 · 여러 장비 동시 출력</li><li>인터넷 없이 동작</li></ul></div>
+    <div><h3>조명 등록</h3><ul class="chk"><li>99개 모델 · 2,978개 DMX 모드</li><li>조명 종류 직접 만들기</li><li>판 나누기 (LED 패널 칸마다 색)</li><li>조명 테스트 · 하나씩 켜 보기</li></ul></div>
+    <div><h3>장면</h3><ul class="chk"><li>스텝 시퀀스 · 페이드 · 머물기</li><li>39가지 맵핑 이펙트 · GIF 이펙트</li><li>레이어 1 · 2 · 3 겹치기</li><li>미리보기 편집 · 실제 출력 보기</li></ul></div>
+    <div><h3>라이브</h3><ul class="chk"><li>그룹마다 밝기 · 색 · 색온도 · 스트로브</li><li>플래시 · 풀 · 블랙아웃 · 마스터</li><li>모든 단추 키보드 · MIDI 연결</li></ul></div>
+    <div><h3>음악</h3><ul class="chk"><li>타임라인 · 박자 찾기 · 탭 템포</li><li>라이브 녹화 · 테이크 기록</li><li>자동 셋팅 · 내 요청 · 가사 반응</li></ul></div>
+    <div><h3>도구</h3><ul class="chk"><li>무대 정보 (사람 · 카메라 · 역할)</li><li>공간 (장소마다 미리 셋팅)</li><li>DMX 레벨 보기 · 되돌리기</li></ul></div>
+  </div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <div class="sec-h rv"><small>INSTALL</small><h2>설치하고 한 번만 로그인</h2><p>로그인 전엔 체험판이에요 (켤 때마다 조명 출력 10분). 새 버전은 알아서 받아요.</p></div>
+  <div class="steps rv">
+    <div class="step"><b>내려받기</b><span>위의 [다운로드] 를 눌러 설치 파일을 받아요.</span></div>
+    <div class="step"><b>실행하기</b><span>받은 SparkleDMX-Setup.exe 를 더블클릭해요.</span></div>
+    <div class="step"><b>로그인</b><span>⚙ 셋팅 → 🔑 정품 인증에서 받은 계정으로 한 번만 로그인해요.</span></div>
+    <div class="step"><b>PC 옮기기</b><span>계정 하나에 PC 한 대. 다른 PC로 옮길 땐 <a href="account/">내 PC 관리</a>에서 풀어요.</span></div>
+  </div>
+  <div class="ss rv">
+    <div class="ssbox" aria-hidden="true">
+      <h4>Windows의 PC 보호</h4>
+      <p>Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다.</p>
+      <span class="more">추가 정보</span>
+      <div class="bt"><span class="run">실행</span><span>실행 안 함</span></div>
+    </div>
+    <div>
+      <h3>이 창이 나와도 괜찮아요</h3>
+      <p>새로 나온 프로그램이라 Windows가 아직 잘 몰라서 띄우는 창이에요. <b>[추가 정보]</b> 를 누른 뒤 <b>[실행]</b> 을 누르면 설치가 이어져요. 설치 파일은 꼭 이 페이지에서만 받아 주세요.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq" class="alt"><div class="wrap">
+  <div class="sec-h rv"><small>FAQ</small><h2>궁금한 점</h2></div>
+  <div class="faq rv">
+    <details><summary>인터넷이 없는 현장에서도 되나요?</summary><p>네. 처음 한 번 로그인만 인터넷이 필요하고, 그 뒤로는 인터넷 없이 계속 써요. 로그아웃하기 전까지 로그인이 남아 있어요.</p></details>
+    <details><summary>어떤 장비로 조명에 연결하나요?</summary><p>Art-Net 노드(랜선), Enttec DMX USB Pro 호환 장비, Open DMX(FTDI) 호환 장비를 쓸 수 있어요. 여러 장비를 동시에 써도 돼요.</p></details>
+    <details><summary>다른 PC에서 쓰고 싶어요</summary><p>계정 하나에 PC 한 대예요. 새 PC에서 로그인하면 지금 연결된 PC 이름이 보이고, [연동 취소하고 이 PC에서 쓰기] 를 누르면 옮겨져요. <a href="account/">내 PC 관리</a>에서 미리 풀어 둘 수도 있어요.</p></details>
+    <details><summary>우리 조명이 라이브러리에 없어요</summary><p>조명 종류를 직접 만들 수 있어요. 채널 순서만 설명서대로 적으면 돼요.</p></details>
+    <details><summary>공연 중에 프로그램이 꺼지면요?</summary><p>화면이 멈춰도 조명 출력은 계속 나가고, 다시 켜면 마지막 작업을 되살려요. 새 버전도 공연 중엔 묻기만 하고, 끌 때 적용돼요.</p></details>
+    <details><summary>어떤 PC에서 되나요?</summary><p>Windows 10 · 11 (64비트) 에서 돼요. 맥은 지원하지 않아요.</p></details>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="final rv">
     <img src="icon.png" alt="">
-    <b>SparkleDMX</b>
-    <span class="ver">v1.4.26</span>
-    <ul>
-      <li><a href="#features">기능</a></li>
-      <li><a href="#trust">믿고 쓰기</a></li>
-      <li><a href="#more">더 보기</a></li>
-      <li><a href="#list">전체 기능</a></li>
-      <li><a href="account/">내 PC 관리</a></li>
-      <li><a href="https://sparklekorea.com/">Sparkle Korea</a></li>
-    </ul>
-  </header>
-
-  <div class="hero">
-    <h1>SparkleDMX</h1>
-    <p class="tag">PC로 하는 DMX 조명 컨트롤</p>
-    <p class="lead">조명을 등록하고, 배치도에서 고르고, 장면을 만들어 바로 내보내요. 노래를 넣으면 구간과 박자에 맞춰 조명 쇼를 알아서 짜 주고, 말로 적은 요청("키 100 필 50", "벌스2 스트로브만")까지 알아들어요. 인터넷 없이 노트북 한 대로 현장에서 써요.</p>
-    <a class="dl" href="https://github.com/sparklekorea/dmx-pc/releases/latest/download/SparkleDMX-Setup.exe">⬇ Windows 용 내려받기</a>
-    <span class="soon">Windows 10·11 · v1.4.26 · 받은 뒤 ⚙ 셋팅 → 🔑 정품 인증에서 로그인</span>
-    <div class="beam" aria-hidden="true"></div>
-  </div>
-
-  <figure class="screen hero-shot">
-    <img src="shots/main.jpg" width="2400" height="1500" alt="SparkleDMX 메인 화면: 왼쪽 장면 목록, 가운데 조명 배치도 위로 불꽃 컬러 맵핑이 흐르고, 오른쪽 장면 편집, 아래 그룹 조작칸">
-    <figcaption>메인 화면 · 장면을 누르면 바로 바뀌고, 배치도 위 띠를 따라 불꽃이 흘러요</figcaption>
-  </figure>
-</div>
-
-<section style="margin-top:clamp(48px,7vw,80px)">
-  <div class="wrap intro">
-    <div style="display:grid;gap:12px">
-      <span class="eyebrow">DMX 조명 콘솔</span>
-      <h2>현장에서 바로 쓰는 조명 컨트롤</h2>
-      <p>장면 판에서 누르면 바로 전환되고, 장면을 여러 개 겹쳐 켜면 레이어 순서대로 섞여요. 다른 장면이 나가는 동안에도 고칠 장면은 화면에서만 미리 보고, 실제로 나가는 모습은 작은 "실제 출력" 화면으로 함께 봐요.</p>
-    </div>
-    <div class="nums">
-      <div class="num"><b>99</b><span>조명 모델 내장<br>(DMX 모드 2,978개)</span></div>
-      <div class="num"><b>39</b><span>컬러 맵핑<br>이펙트</span></div>
-      <div class="num"><b>3</b><span>출력 방식<br>Art-Net · USB DMX</span></div>
+    <h2>무대 조명을 노트북 한 대로</h2>
+    <p>지금 받아서 첫 장면을 켜 보세요.</p>
+    <div class="btns">
+      <a class="btn btn-gold dl" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        <span class="t">다운로드<small>Windows 10 · 11</small></span>
+      </a>
+      <a class="btn btn-line" href="account/">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        내 PC 관리
+      </a>
     </div>
   </div>
-</section>
+</div></section>
 
-<section id="features">
-  <div class="wrap big">
-    <div class="bigrow">
-      <div class="txt">
-        <span class="eyebrow">음악 쇼</span>
-        <h2>노래 위에 장면을 놓아요</h2>
-        <p>노래 파형 위에 장면 블록을 놓으면 박자에 붙고, 트랙을 겹치면 페이드로 섞여요. 라이브 녹화로 음악을 들으며 키를 눌러 블록을 찍고, 마커로 구간을 나눠요.</p>
-        <ul>
-          <li>박자 찾기 · 탭 템포 · 박자에 붙이기</li>
-          <li>마커 범위 고르기·끌기·지우기, 파형·트랙 높이 조절</li>
-          <li>가사 뽑기, MIDI 타임코드(MTC) 따라가기</li>
-        </ul>
-      </div>
-      <figure class="screen">
-        <img src="shots/music.jpg" width="2400" height="1500" loading="lazy" alt="음악 쇼 화면: 위에 장면 칩, 가운데 노래 파형과 마커, 아래 트랙 세 줄에 장면 블록">
-        <figcaption>음악 쇼 · 파형 위 마커와 트랙마다 놓인 장면 블록</figcaption>
-      </figure>
-    </div>
-
-    <div class="bigrow flip">
-      <div class="txt">
-        <span class="eyebrow">자동 셋팅 · 내 요청</span>
-        <h2>말로 적으면 알아서 짜 줘요</h2>
-        <p>노래의 구간과 박자, 가수가 들어오는 순간을 찾아 장면과 블록을 만들어요. 조명 수와 자리, 키·필·백·분위기 역할을 보고 시퀀스를 짜고, 마커를 촘촘히 찍은 곳은 빌드업 → 스트로브 → 드롭으로 터뜨려요. 바라는 것은 그냥 말로 적어요.</p>
-        <div class="say" aria-label="알아듣는 요청 예시">
-          <span>키 100 필 50</span><span>백조명은 흰색만</span><span>초록 쓰지 마</span><span>벌스2 스트로브만</span><span>구간63 빌드업</span><span>분위기 최소딤 30</span><span>꺼지는 구간 없이</span>
-        </div>
-        <ul>
-          <li>알아들은 말은 초록, 못 알아들은 말은 빨강으로 바로 표시</li>
-          <li>띄어쓰기는 아무렇게나 (색 금지 = 색사용금지)</li>
-          <li>마커 이름을 바꿔도 그 이름으로 알아들어요</li>
-        </ul>
-      </div>
-      <figure class="screen">
-        <img src="shots/auto.jpg" width="2400" height="1500" loading="lazy" alt="자동 셋팅 창: 분위기 고르기, 노래 구간 띠, 조명 역할, 내 요청 입력과 알아들은 말 목록">
-        <figcaption>자동 셋팅 · 적은 요청을 하나씩 알아듣고 초록으로 표시</figcaption>
-      </figure>
-    </div>
-
-    <div class="bigrow">
-      <div class="txt">
-        <span class="eyebrow">컬러 맵핑</span>
-        <h2>배치도 위에 띠를 놓으면 빛이 흘러요</h2>
-        <p>조명 배치도 위에 띠를 놓고 크기와 각도를 정하면, 띠 안의 조명이 무지개, 스캐너, 체이스, 충격파처럼 흘러요. 띠마다 먹을 조명을 정해서 백과 분위기를 따로 움직이고, 동그랗게 놓은 조명도 "둥글게" 체커로 이웃끼리 번갈아 켜요.</p>
-        <ul>
-          <li>색 맵핑과 밝기 맵핑, 띠 여러 개 겹치기·접기</li>
-          <li>박자에 맞추기: ¼박부터 4마디까지</li>
-          <li>마음에 드는 GIF를 기본 이펙트로 추가</li>
-        </ul>
-      </div>
-      <div class="shot map-pic">
-        <canvas id="map-pic" width="800" height="450" aria-label="컬러 맵핑 띠가 조명 위를 흐르는 모습"></canvas>
-        <div class="fxnames" aria-label="이펙트 예시"><span>무지개</span><span>스캐너</span><span>체이스</span><span>충격파</span><span>체커 번갈아</span><span>바람개비</span><span>불꽃</span><span>파파라치</span><span>번개</span><span>블라인더</span><span>빌드업</span><span>…</span></div>
-      </div>
-    </div>
-
-    <div class="bigrow flip">
-      <div class="txt">
-        <span class="eyebrow">조명 등록</span>
-        <h2>조명은 끌어다 놓으면 끝</h2>
-        <p>라이브러리에서 조명을 배치도로 끌어 놓으면 그 자리에 패치돼요. 유니버스와 DMX 주소를 정하고 겹치는 주소를 바로 알려 주고, 조명 테스트로 실제 조명을 하나씩 켜 보며 확인해요.</p>
-        <ul>
-          <li>ARRI · Aputure · Astera · Nanlite 설명서 기준 채널</li>
-          <li>격자 · 가로 줄 · 원형 정렬, 원 따라 자리 옮기기</li>
-          <li>테스트 끝 한 번이면 모든 조명이 원래대로</li>
-        </ul>
-      </div>
-      <figure class="screen">
-        <img src="shots/patch.jpg" width="2400" height="1500" loading="lazy" alt="조명 등록 화면: 왼쪽 조명 라이브러리, 가운데 DMX 주소가 적힌 조명 배치도, 아래 패치 칸">
-        <figcaption>조명 등록 · 칸마다 DMX 시작 주소, 지금 나가는 색이 그대로 보여요</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section id="trust">
-  <div class="wrap">
-    <span class="eyebrow">믿고 쓰기</span>
-    <h2 style="margin-top:12px">공연 중에 멈추면 안 되니까</h2>
-    <div class="trust">
-      <div><b>튕겨도 이어서</b><h3>되살리기</h3><p>프로그램이 갑자기 꺼지면 다음에 켤 때 마지막 작업을 그대로 되살려요. 화면이 멈춰도 조명 출력은 계속 나가요.</p></div>
-      <div><b>켤 때마다 한 벌</b><h3>셋팅 보험</h3><p>조명 라이브러리, 이펙트 기본값, 출력 장비까지 켤 때마다 백업 폴더에 통째로 남겨요. 최근 30벌.</p></div>
-      <div><b>Ctrl+S</b><h3>바로 저장</h3><p>열었던 쇼 파일에 창 없이 바로 덮어써요. 열기 전 지금 쇼는 조용히 백업해 두고, "지난 작업 되찾기"로 꺼내요.</p></div>
-      <div><b>오래 켜 둬도</b><h3>가볍게</h3><p>장시간 켜 두는 현장과 저사양 노트북을 기준으로 다듬었어요. 오래 돌려도 메모리가 늘지 않고 끊김이 없어요.</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <span class="eyebrow">기본기</span>
-    <h2 style="margin-top:12px">조명 콘솔에 필요한 것들</h2>
-    <div class="core">
-      <div><span class="ic" style="background:var(--cyan)">LIB</span><h3>조명 라이브러리</h3><p>99개 모델, 2,978개 DMX 모드를 설명서 기준 채널로 담아 뒀어요. 없는 조명은 직접 만들어요.</p></div>
-      <div><span class="ic" style="background:var(--violet)">L1·2·3</span><h3>장면 겹치기</h3><p>장면을 여러 개 켜면 레이어 순서대로 섞여요. 조명 둘레 색으로 어느 장면이 밝기를 냈는지 보여요.</p></div>
-      <div><span class="ic" style="background:var(--pink)">2D</span><h3>배치도</h3><p>조명을 실제 자리대로 놓고, 왼쪽 끌기는 네모로, 오른쪽 끌기는 붓처럼 지나간 자리 조명을 골라요.</p></div>
-      <div><span class="ic" style="background:var(--amber)">K</span><h3>색 · 색온도</h3><p>RGB 조명은 색으로, 흰빛 조명은 색온도(K)로. 조명마다 낼 수 있는 색온도 범위를 한눈에 봐요.</p></div>
-      <div><span class="ic" style="background:var(--go)">OUT</span><h3>실제 출력</h3><p>고치는 장면과 실제로 나가는 모습을 함께 봐요. "⇄ 크게"로 큰 화면과 작은 화면을 바꿔요.</p></div>
-      <div><span class="ic" style="background:#ffffff">DMX</span><h3>DMX 레벨</h3><p>채널마다 실제로 나가는 값을 숫자로 확인해요.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="more">
-  <div class="wrap">
-    <span class="eyebrow">더 많은 기능</span>
-    <h2 style="margin-top:12px">공연과 촬영을 위한 도구</h2>
-    <div class="more">
-      <div><h3>통합 조작칸</h3><p>그룹마다 줄이 하나씩 있어서 밝기, 색(색상·채도), 색온도를 돌리고, 플래시와 스트로브를 누르는 동안만 켜요. 폭을 줄여도 단추 크기는 그대로예요.</p></div>
-      <div><h3>키보드 · MIDI 연결</h3><p>누를 수 있는 단추와 슬라이더는 전부 키보드 키나 MIDI 건반·페이더에 연결돼요. 어느 탭에 있어도 그대로 먹어요.</p></div>
-      <div><h3>무대 정보 · 공간</h3><p>사람과 카메라 자리를 찍으면 조명 역할을 나눠요. 장소마다 공간을 따로 두고 미리 셋팅해 뒀다가 전환해요.</p></div>
-      <div><h3>촬영장 도우미</h3><p>카메라 fps에 맞춰 고르게 찍히는 스트로브 속도, 50/60Hz에서 깜빡임 없는 셔터를 알려 줘요. 테이크도 자동으로 기록해요.</p></div>
-      <div><h3>장면 찾기</h3><p>장면 이름 글자로 바로 찾고, 음악 쇼에서 "장면 편집하기"를 누르면 그 장면으로 가서 반짝 표시해요.</p></div>
-      <div><h3>랜 자동 설정</h3><p>Art-Net 노드를 찾고, 랜 카드 주소를 조명용으로 맞춰 줘요.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="list">
-  <div class="wrap">
-    <span class="eyebrow">전체 기능</span>
-    <h2 style="margin-top:12px">기능 목록</h2>
-    <div class="list">
-      <div><h3>출력 · 설정</h3><ul><li>Art-Net (랜)</li><li>Enttec DMX USB Pro 호환</li><li>Open DMX (FTDI) 호환</li><li>여러 유니버스, 여러 장비 동시 출력</li><li>인터넷 없이 동작, 한국어 화면</li><li>셋팅 파일로 저장 · 불러오기</li></ul></div>
-      <div><h3>조명 등록</h3><ul><li>99개 모델 · 2,978개 DMX 모드 내장</li><li>조명 종류 직접 만들기</li><li>유니버스 · 주소, 겹침 알림</li><li>판 나누기 (LED 패널 칸마다 색)</li><li>조명 테스트 · 하나씩 켜보기</li></ul></div>
-      <div><h3>장면</h3><ul><li>스텝 시퀀스, 페이드 · 머물기</li><li>컬러 맵핑 · 밝기 맵핑 띠</li><li>39가지 맵핑 이펙트 · GIF 이펙트</li><li>장면 겹치기 (레이어 1 · 2 · 3)</li><li>박자에 맞추기 (¼박 ~ 4마디)</li><li>미리보기 편집 · 실제 출력 보기</li></ul></div>
-      <div><h3>라이브</h3><ul><li>그룹마다 밝기 · 색 · 색온도 · 스트로브</li><li>플래시 · 풀 · 블랙아웃 · 마스터</li><li>장면 전환 · 이전 · 다음 · 정지</li><li>모든 단추 키보드 · MIDI 연결</li></ul></div>
-      <div><h3>음악</h3><ul><li>타임라인 · 박자 찾기 · 탭 템포</li><li>트랙 겹치기 · 페이드 인/아웃</li><li>라이브 녹화 · 테이크 기록</li><li>자동 셋팅 · 내 요청 · 가사 반응</li><li>MIDI 타임코드 따라가기</li></ul></div>
-      <div><h3>도구</h3><ul><li>무대 정보 (사람 · 카메라 · 조명 역할)</li><li>공간 (장소마다 미리 셋팅)</li><li>카메라 · 박자 계산기</li><li>DMX 레벨 보기</li><li>되돌리기 · 자동 백업 · 되살리기</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap end">
-    <h2>내려받기</h2>
-    <p>설치 파일을 받아 실행하세요. 윈도우가 "알 수 없는 게시자"라고 하면 <b>추가 정보 → 실행</b>을 누르면 돼요. 설치한 뒤 ⚙ 셋팅 → 🔑 정품 인증에서 받은 계정으로 한 번 로그인하면 정품으로 써요 (로그인 전엔 체험판 — 켤 때마다 조명 출력 10분). 인터넷이 되면 새 버전을 저절로 받아요.</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="dl" href="https://github.com/sparklekorea/dmx-pc/releases/latest/download/SparkleDMX-Setup.exe">⬇ Windows 용 내려받기</a><a class="pill" href="account/" style="text-decoration:none;color:var(--text)">내 PC 관리 (다른 PC 로 옮기기)</a></div>
-  </div>
-</section>
-
-<footer><div class="wrap">SparkleDMX v1.4.26 · PC로 하는 DMX 조명 컨트롤 · <a href="https://sparklekorea.com/" style="color:var(--dim)">© Sparkle Korea</a></div></footer>
+<footer><div class="wrap">
+  <p>© <a href="https://sparklekorea.com/">Sparkle Korea</a> · 스파클 DMX · <a href="https://github.com/sparklekorea/dmx-pc/releases">모든 버전</a></p>
+</div></footer>
 
 <script>
-// 컬러 맵핑 그림: 조명 판 위로 띠가 박자(120 BPM)에 맞춰 흐른다 (움직임 줄이기 설정이면 멈춘 그림)
-(() => {
-  const stops = [[255, 79, 184], [154, 107, 255], [60, 210, 255]]
-  const grad = (x) => {
-    x = ((x % 1) + 1) % 1
-    const p = x * stops.length, i = Math.floor(p), k = p - i
-    const a = stops[i % 3], b = stops[(i + 1) % 3]
-    return a.map((v, j) => v + (b[j] - v) * k)
+// 다운로드: 언제나 최신 설치 파일
+var DL = 'https://github.com/sparklekorea/dmx-pc/releases/latest/download/SparkleDMX-Setup.exe';
+document.querySelectorAll('.dl').forEach(function (a) { a.href = DL; });
+// 스크롤하면 살짝 떠오르기
+var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+  es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+}, { threshold: .12 }) : null;
+document.querySelectorAll('.rv').forEach(function (el) { io ? io.observe(el) : el.classList.add('on'); });
+// 컬러 맵핑 그림: 조명 판 위로 띠가 박자에 맞춰 흐른다
+(function () {
+  var stops = [[255, 79, 184], [154, 107, 255], [60, 210, 255], [231, 201, 137]];
+  function grad(x) {
+    x = ((x % 1) + 1) % 1;
+    var p = x * stops.length, i = Math.floor(p), k = p - i;
+    var a = stops[i % stops.length], b = stops[(i + 1) % stops.length];
+    return a.map(function (v, j) { return v + (b[j] - v) * k; });
   }
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const rig = []
-  for (let r = 0; r < 6; r++) for (let c = 0; c < 12; c++) rig.push({ x: 0.04 + c * 0.08, y: 0.07 + r * 0.15, w: 0.06, h: 0.11, c, r })
-  const cv = document.getElementById('map-pic')
-  const g = cv.getContext('2d')
-  const draw = (ms) => {
-    const t = (ms / 1000) * 2
-    const W = cv.width, H = cv.height
-    g.fillStyle = '#0d0e15'
-    g.fillRect(0, 0, W, H)
-    g.fillStyle = 'rgba(255,255,255,0.05)'
-    for (let x = 12; x < W; x += 24) for (let y = 12; y < H; y += 24) g.fillRect(x, y, 2, 2)
-    for (const f of rig) {
-      const x0 = f.c / 12 + f.r * 0.04
-      const rgb = grad(x0 - t / 6)
-      const lv = 0.25 + 0.75 * Math.max(0, Math.sin((x0 - t / 4) * Math.PI * 2))
-      const x = f.x * W, y = f.y * H, w = f.w * W, h = f.h * H
-      const col = `rgba(${rgb.map(Math.round).join(',')},${0.1 + lv * 0.9})`
-      g.shadowColor = col
-      g.shadowBlur = lv * 20
-      g.fillStyle = col
-      g.beginPath()
-      g.roundRect(x, y, w, h, 6)
-      g.fill()
-      g.shadowBlur = 0
-      g.strokeStyle = 'rgba(255,255,255,0.16)'
-      g.lineWidth = 1.5
-      g.stroke()
-    }
-    g.strokeStyle = 'rgba(255,255,255,0.7)'
-    g.setLineDash([8, 6])
-    g.lineWidth = 2
-    g.strokeRect(W * 0.025, H * 0.04, W * 0.95, H * 0.92)
-    g.setLineDash([])
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rig = [];
+  for (var r = 0; r < 6; r++) for (var c = 0; c < 12; c++) rig.push({ x: 0.04 + c * 0.08, y: 0.07 + r * 0.15, w: 0.06, h: 0.11, c: c, r: r });
+  var cv = document.getElementById('map-pic'), g = cv.getContext('2d');
+  function draw(ms) {
+    var t = (ms / 1000) * 2, W = cv.width, H = cv.height;
+    g.fillStyle = '#101117'; g.fillRect(0, 0, W, H);
+    g.fillStyle = 'rgba(255,255,255,0.05)';
+    for (var x = 12; x < W; x += 24) for (var y = 12; y < H; y += 24) g.fillRect(x, y, 2, 2);
+    rig.forEach(function (f) {
+      var x0 = f.c / 12 + f.r * 0.04;
+      var rgb = grad(x0 - t / 6);
+      var lv = 0.25 + 0.75 * Math.max(0, Math.sin((x0 - t / 4) * Math.PI * 2));
+      var col = 'rgba(' + rgb.map(Math.round).join(',') + ',' + (0.1 + lv * 0.9) + ')';
+      g.shadowColor = col; g.shadowBlur = lv * 20; g.fillStyle = col;
+      g.beginPath(); g.roundRect(f.x * W, f.y * H, f.w * W, f.h * H, 6); g.fill();
+      g.shadowBlur = 0; g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 1.5; g.stroke();
+    });
+    g.strokeStyle = 'rgba(231,201,137,0.75)'; g.setLineDash([8, 6]); g.lineWidth = 2;
+    g.strokeRect(W * 0.025, H * 0.04, W * 0.95, H * 0.92); g.setLineDash([]);
   }
-  if (still) return draw(1500)
-  const loop = (ms) => { draw(ms); requestAnimationFrame(loop) }
-  draw(0)
-  requestAnimationFrame(loop)
-})()
+  if (still) return draw(1500);
+  (function loop(ms) { draw(ms || 0); requestAnimationFrame(loop); })();
+})();
 </script>
-
 </body>
 </html>
