@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="de" data-sk-page="de">
+<head>
+<!-- 자동 생성: tools/site-lang/make-lang-pages.cjs (한국어 index.html 에서 만듦. 이 파일을 직접 고치지 마세요) -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<title>SparkleDMX — DMX-Lichtsteuerung am PC</title>
+<meta name="description" content="Geräte patchen, Bühnenplan, Szenen, Farb-Mapping und automatische Musikshows. Ein DMX-Lichtpult für Windows auf einem Laptop, ganz ohne Internet.">
+<link rel="canonical" href="https://dmx.sparklekorea.com/de/">
+<link rel="alternate" hreflang="ko" href="https://dmx.sparklekorea.com/">
+<link rel="alternate" hreflang="en" href="https://dmx.sparklekorea.com/en/">
+<link rel="alternate" hreflang="ja" href="https://dmx.sparklekorea.com/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://dmx.sparklekorea.com/zh/">
+<link rel="alternate" hreflang="es" href="https://dmx.sparklekorea.com/es/">
+<link rel="alternate" hreflang="pt" href="https://dmx.sparklekorea.com/pt/">
+<link rel="alternate" hreflang="de" href="https://dmx.sparklekorea.com/de/">
+<link rel="alternate" hreflang="x-default" href="https://dmx.sparklekorea.com/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="naver-site-verification" content="ea3603b24b669458bc153d7611747bbc3c1c218b" />
+<meta name="naver-site-verification" content="3b2aebe2d9a48f1d659768ca3a1edcfee66cca50" />
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmx.sparklekorea.com/de/">
+<meta property="og:title" content="SparkleDMX — DMX-Lichtsteuerung am PC">
+<meta property="og:description" content="Ein DMX-Lichtpult auf einem Laptop. Song rein, und die Lichtshow baut sich von selbst.">
+<meta property="og:image" content="https://dmx.sparklekorea.com/shots/main.jpg">
+<meta name="theme-color" content="#0d0e12">
+<link rel="icon" href="../icon.png">
+<style>
+:root{
+  --bg:#0c0d11;--bg2:#111218;--card:#15161d;--line:rgba(231,201,137,.24);--line2:rgba(255,255,255,.07);
+  --gold:#e7c989;--gold2:#f6e2b0;--text:#f2eee6;--muted:#a49e94;--green:#6fd39a;--violet:#8f86ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+section,[id]{scroll-margin-top:76px}
+#top{scroll-margin-top:0}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all}
+a{color:var(--gold);text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.gold{color:var(--gold);text-shadow:0 0 26px rgba(231,201,137,.35)}
+
+/* 위쪽 줄 */
+nav{position:sticky;top:0;z-index:20;background:rgba(12,13,17,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--gold);font-size:17.5px;letter-spacing:-.2px}
+.logo img{width:34px;height:34px;border-radius:9px}
+nav .links{display:flex;gap:22px;margin-left:12px}
+nav .links a{color:var(--muted);font-size:14.5px}
+nav .links a:hover{color:var(--text)}
+nav .sp{flex:1}
+.navac{font-size:13.5px;color:var(--muted)}
+.navac:hover{color:var(--text)}
+.lang{font-size:13px;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:20px;padding:5px 13px;background:transparent;font-family:inherit}
+.lang:hover{border-color:var(--gold)}
+.lang option{background:var(--bg);color:var(--text)}
+.navdl{font-size:13.5px;font-weight:800;color:#17181e;background:var(--gold);border-radius:10px;padding:8px 15px}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;gap:11px;padding:14px 24px;border-radius:14px;font-weight:800;font-size:16px;transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
+.btn svg{width:22px;height:22px;flex:none}
+.btn small{display:block;font-size:11px;font-weight:600;opacity:.75;line-height:1.1}
+.btn .t{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#17181e;box-shadow:0 8px 30px rgba(231,201,137,.28),inset 0 0 0 1px rgba(255,255,255,.2)}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 12px 38px rgba(231,201,137,.4)}
+.btn-line{border:1px solid var(--line);color:var(--text);background:rgba(231,201,137,.05)}
+.btn-line:hover{background:rgba(231,201,137,.1);transform:translateY(-1px)}
+.btn-line svg{stroke:var(--gold)}
+
+/* 첫 화면 */
+.hero{position:relative;padding:76px 0 90px;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-200px;top:-180px;width:900px;height:700px;background:radial-gradient(closest-side,rgba(231,201,137,.14),transparent);pointer-events:none}
+.hero:after{content:"";position:absolute;left:-260px;bottom:-260px;width:700px;height:600px;background:radial-gradient(closest-side,rgba(110,120,220,.12),transparent);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--gold);border:1px solid var(--line);border-radius:20px;padding:5px 13px;background:rgba(231,201,137,.06)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.hero h1{margin:20px 0 16px;font-size:clamp(34px,5.2vw,56px);line-height:1.16;letter-spacing:-1.5px;font-weight:800}
+.hero .lead{margin:0;max-width:520px;color:var(--muted);font-size:clamp(15.5px,1.8vw,18px)}
+.hero .btns{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+.hero .note{margin-top:14px;font-size:13px;color:var(--muted)}
+.stage{position:relative;padding:10px 0 30px}
+.stage .pc{border-radius:12px;overflow:hidden;border:1px solid rgba(231,201,137,.32);box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 70px rgba(231,201,137,.10);transform:perspective(1600px) rotateY(-8deg) rotateX(3deg);transform-origin:left center;max-width:640px;margin-left:auto}
+/* 장면이 나가는 모습 */
+.live{position:absolute;left:0;bottom:4%;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:rgba(21,22,29,.92);border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.live .dots{display:flex;gap:5px}
+.live .dots i{width:12px;height:12px;border-radius:3px;animation:chase 1.6s linear infinite}
+.live .dots i:nth-child(1){background:#ff4fb8}
+.live .dots i:nth-child(2){background:#9a6bff;animation-delay:.2s}
+.live .dots i:nth-child(3){background:#3cd2ff;animation-delay:.4s}
+.live .dots i:nth-child(4){background:var(--gold);animation-delay:.6s}
+.live b{display:block;font-size:14px}
+.live span{display:block;font-size:12.5px;color:var(--green)}
+@keyframes chase{0%,100%{opacity:.25}30%{opacity:1;box-shadow:0 0 10px currentColor}}
+@media (prefers-reduced-motion:reduce){.live .dots i{animation:none}}
+
+/* 섹션 공통 */
+section{padding:90px 0;position:relative}
+.alt{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.sec-h{text-align:center;max-width:680px;margin:0 auto 56px}
+.sec-h small{color:var(--gold);font-weight:800;letter-spacing:1.5px;font-size:12.5px}
+.sec-h h2{margin:8px 0 10px;font-size:clamp(26px,3.6vw,38px);letter-spacing:-.8px;line-height:1.25}
+.sec-h p{margin:0;color:var(--muted)}
+
+/* 3단계 흐름 */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:980px;margin:0 auto}
+.fl{position:relative;text-align:center;padding:30px 22px 26px;border:1px solid var(--line2);border-radius:20px;background:var(--card)}
+.fl .em{font-size:38px;line-height:1;margin-bottom:14px;filter:drop-shadow(0 0 14px rgba(231,201,137,.35))}
+.fl b{display:block;font-size:18px;margin-bottom:6px}
+.fl span{font-size:14px;color:var(--muted)}
+.fl:not(:last-child):after{content:"";position:absolute;right:-14px;top:50%;width:10px;height:10px;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:translateY(-50%) rotate(45deg);z-index:2}
+
+/* 숫자 */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:900px;margin:44px auto 0;text-align:center}
+.nums b{display:block;font-size:clamp(30px,4vw,42px);font-weight:800;letter-spacing:-1px;color:var(--gold);text-shadow:0 0 26px rgba(231,201,137,.3)}
+.nums span{font-size:14px;color:var(--muted)}
+
+/* 기능 카드 */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{border:1px solid var(--line2);border-radius:16px;padding:22px 20px;background:var(--card);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--line)}
+.ico{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:14px;background:rgba(231,201,137,.05)}
+.ico svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(231,201,137,.6))}
+.card b{display:block;margin-bottom:4px;font-size:15.5px}
+.card span{font-size:13.5px;color:var(--muted)}
+
+/* 화면 소개 */
+.pcrow{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:center;margin-bottom:90px}
+.pcrow:last-child{margin-bottom:0}
+.pcrow.rev{grid-template-columns:1.3fr 1fr}
+.pcrow.rev .txt{order:2}
+.pcrow h3{margin:0 0 10px;font-size:26px;letter-spacing:-.5px}
+.pcrow p{margin:0;color:var(--muted)}
+.shot{border-radius:12px;overflow:hidden;border:1px solid rgba(231,201,137,.3);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 50px rgba(231,201,137,.08);max-width:640px}
+.pcrow.rev .shot{margin-left:0}
+.pcrow:not(.rev) .shot{margin-left:auto}
+.shot canvas{display:block;width:100%;aspect-ratio:16/9}
+ul.chk{list-style:none;padding:0;margin:18px 0 0}
+ul.chk li{position:relative;padding-left:26px;margin:8px 0;font-size:15px}
+ul.chk li:before{content:"";position:absolute;left:3px;top:8px;width:10px;height:6px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.say{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.say span{font-size:12.5px;padding:3px 11px;border-radius:20px;border:1px solid rgba(111,211,154,.45);color:var(--green);background:rgba(111,211,154,.07)}
+
+/* 믿고 쓰기 */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.trust .card small{display:block;color:var(--gold);font-weight:800;font-size:12px;letter-spacing:.5px;margin-bottom:6px}
+
+/* 전체 기능 */
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.list div{border:1px solid var(--line2);border-radius:16px;padding:22px 22px 14px;background:var(--card)}
+.list h3{margin:0;font-size:16px;color:var(--gold)}
+.list ul.chk li{font-size:14px;color:var(--muted);margin:6px 0}
+
+/* 설치 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.step{position:relative;border:1px solid var(--line2);border-radius:16px;padding:24px 18px 18px;background:var(--card)}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-13px;left:18px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#17181e;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.step b{display:block;margin-bottom:4px}
+.step span{font-size:13.5px;color:var(--muted)}
+.ss{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.ssbox{border-radius:6px;background:#1f6fc5;color:#fff;padding:22px 24px;font-family:"Segoe UI","Malgun Gothic",sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.ssbox h4{margin:0 0 12px;font-size:22px;font-weight:400}
+.ssbox p{margin:0 0 10px;font-size:13px}
+.ssbox .more{display:inline-block;font-size:13px;text-decoration:underline;outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+.ssbox .bt{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}
+.ssbox .bt span{border:1px solid rgba(255,255,255,.85);padding:5px 22px;font-size:13px}
+.ssbox .bt .run{outline:2px solid var(--gold);outline-offset:3px}
+.ss h3{margin:0 0 8px;font-size:20px}
+.ss p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* 질문 */
+.faq{max-width:780px;margin:0 auto}
+details{border:1px solid var(--line2);border-radius:14px;background:var(--card);margin-bottom:10px}
+summary{cursor:pointer;list-style:none;padding:17px 20px;font-weight:700;display:flex;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";margin-left:auto;flex:none;width:8px;height:8px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);transition:transform .2s}
+details[open] summary:after{transform:rotate(-135deg)}
+details p{margin:0;padding:0 20px 17px;color:var(--muted);font-size:14.5px}
+
+.final{text-align:center;padding:72px 22px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(80% 120% at 50% 0%,rgba(231,201,137,.13),transparent),var(--bg2)}
+.final img{width:84px;height:84px;margin:0 auto 18px;border-radius:20px;filter:drop-shadow(0 0 24px rgba(231,201,137,.35))}
+.final h2{margin:0 0 8px;font-size:clamp(26px,3.6vw,36px);letter-spacing:-.6px}
+.final p{margin:0 0 28px;color:var(--muted)}
+.final .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+footer{padding:44px 0 54px;text-align:center;font-size:12.5px;color:var(--muted)}
+footer p{margin:4px 0}
+footer a{color:var(--muted);text-decoration:underline}
+
+/* 스크롤하면 살짝 떠오르기 */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr}
+  .stage{max-width:640px;margin:10px auto 0}
+  .pcrow,.pcrow.rev,.ss{grid-template-columns:1fr}
+  .pcrow.rev .txt{order:0}
+  .pcrow{gap:26px;margin-bottom:64px}
+  .shot,.pcrow:not(.rev) .shot{margin:0 auto}
+  .cards,.steps,.trust{grid-template-columns:1fr 1fr}
+  .list{grid-template-columns:1fr 1fr}
+  nav .links{display:none}
+}
+@media (max-width:640px){
+  .flow{grid-template-columns:1fr}
+  .fl:not(:last-child):after{right:50%;top:auto;bottom:-14px;transform:translateX(50%) rotate(135deg)}
+  .list{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .cards,.steps,.trust,.nums{grid-template-columns:1fr}
+  .navdl,.navac{display:none}
+  .hero{padding:44px 0 60px}
+  .btn{width:100%;justify-content:center}
+  .live{transform:scale(.85);transform-origin:left bottom}
+}
+</style>
+</head>
+<body id="top">
+
+<nav><div class="wrap">
+  <a class="logo" href="#top"><img src="../icon.png" alt=""><span data-t="brand">스파클 DMX</span></a>
+  <div class="links"><a href="#how" data-t="nav1">사용법</a><a href="#feat" data-t="nav2">기능</a><a href="#trust" data-t="nav3">믿고 쓰기</a><a href="#install" data-t="nav4">설치</a><a href="#faq" data-t="nav5">자주 묻는 질문</a></div>
+  <span class="sp"></span>
+  <select id="lang" class="lang" aria-label="Language"></select>
+  <a class="navac" href="../account/" data-t="navac">내 PC 관리</a>
+  <a class="navdl dl" href="#" data-t="navdl">다운로드</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="badge"><i></i><span data-t="badge">Windows 10 · 11 · 인터넷 없이 동작</span></span>
+    <h1 data-t="h1">노트북 한 대로,<br><span class="gold">조명 콘솔 그대로</span></h1>
+    <p class="lead" data-t="lead">조명을 등록하고, 배치도에서 고르고, 장면을 만들어 바로 내보내요. 노래를 넣으면 구간과 박자에 맞춰 조명 쇼를 알아서 짜 주고, 말로 적은 요청까지 알아들어요.</p>
+    <div class="btns">
+      <a class="btn btn-gold dl" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        <span class="t" data-t="dl1">다운로드<small>Windows 설치 파일</small></span>
+      </a>
+      <a class="btn btn-line" href="#how">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>
+        <span data-t="howBtn">어떻게 쓰나요?</span>
+      </a>
+    </div>
+    <p class="note" data-t="note">v1.4.29 · 새 버전은 프로그램이 알아서 업데이트해요</p>
+  </div>
+  <div class="stage">
+    <div class="pc"><img src="../shots/main.jpg" width="2400" height="1500" alt="스파클 DMX 메인 화면: 장면 목록, 조명 배치도, 장면 편집, 그룹 조작칸"></div>
+    <div class="live">
+      <div class="dots"><i></i><i></i><i></i><i></i></div>
+      <div><b data-t="live1">장면 3 · 드롭</b><span data-t="live2">Art-Net 출력 중 · 120 BPM</span></div>
+    </div>
+  </div>
+</div></header>
+
+<section id="how" class="alt"><div class="wrap">
+  <div class="sec-h rv"><small>HOW IT WORKS</small><h2 data-t="howH">세 단계면 불이 켜져요</h2><p data-t="howP">콘솔을 몰라도 돼요. 조명을 놓고, 장면을 누르면 돼요.</p></div>
+  <div class="flow rv">
+    <div class="fl"><div class="em">💡</div><b data-t="f1">조명 놓기</b><span data-t="f1d">라이브러리에서 조명을 배치도로 끌어 놓으면 DMX 주소까지 정해져요.</span></div>
+    <div class="fl"><div class="em">🎨</div><b data-t="f2">장면 만들기</b><span data-t="f2d">색·밝기를 고르고 컬러 맵핑 띠를 올려 움직이는 장면을 만들어요.</span></div>
+    <div class="fl"><div class="em">▶️</div><b data-t="f3">누르면 출력</b><span data-t="f3d">장면 판에서 누르면 Art-Net·USB DMX로 바로 나가요.</span></div>
+  </div>
+  <div class="nums rv">
+    <div><b>99</b><span data-t="num1">조명 모델 내장 (DMX 모드 2,978개)</span></div>
+    <div><b>39</b><span data-t="num2">컬러 맵핑 이펙트</span></div>
+    <div><b>3</b><span data-t="num3">출력 방식 · Art-Net · USB DMX</span></div>
+  </div>
+</div></section>
+
+<section id="feat"><div class="wrap">
+  <div class="sec-h rv"><small>FEATURES</small><h2 data-t="featH">공연과 촬영 현장을 위해</h2><p data-t="featP">필요한 건 다 넣고, 화면은 단순하게.</p></div>
+  <div class="cards rv">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg></div><b data-t="c1">조명 라이브러리</b><span data-t="c1d">ARRI · Aputure · Astera · Nanlite 등 99개 모델을 설명서 기준 채널로.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><b data-t="c2">배치도</b><span data-t="c2d">실제 자리대로 놓고, 네모로 또는 붓처럼 지나가며 골라요.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><b data-t="c3">장면 겹치기</b><span data-t="c3d">장면을 여러 개 켜면 레이어 순서대로 섞여요.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17c3-6 6-6 9 0s6 6 9 0"/><path d="M3 9c3-6 6-6 9 0s6 6 9 0"/></svg></div><b data-t="c4">컬러 맵핑</b><span data-t="c4d">띠를 놓으면 무지개 · 스캐너 · 체이스처럼 빛이 흘러요.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div><b data-t="c5">음악 쇼</b><span data-t="c5d">노래 파형 위에 장면 블록을 놓으면 박자에 붙어요.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg></div><b data-t="c6">말로 요청</b><span data-t="c6d">"키 100 필 50", "벌스2 스트로브만"처럼 적으면 알아들어요.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 11v2M10 11v2M14 11v2M18 11v2"/></svg></div><b data-t="c7">키보드 · MIDI</b><span data-t="c7d">모든 단추와 슬라이더를 키나 MIDI 건반·페이더에 연결해요.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div><b data-t="c8">촬영장 도우미</b><span data-t="c8d">카메라 fps에 맞는 스트로브, 깜빡임 없는 셔터를 알려 줘요.</span></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="pcrow rv">
+    <div class="txt">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div>
+      <h3 data-t="r1h">노래 위에 장면을 놓아요</h3>
+      <p data-t="r1p">노래 파형 위에 장면 블록을 놓으면 박자에 붙고, 트랙을 겹치면 페이드로 섞여요. 음악을 들으며 키를 눌러 블록을 찍을 수도 있어요.</p>
+      <ul class="chk">
+        <li data-t="r1a">박자 찾기 · 탭 템포 · 박자에 붙이기</li>
+        <li data-t="r1b">마커로 구간 나누기, 파형·트랙 높이 조절</li>
+        <li data-t="r1c">가사 뽑기, MIDI 타임코드(MTC) 따라가기</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="../shots/music.jpg" width="2400" height="1500" alt="음악 쇼 화면" loading="lazy"></div>
+  </div>
+  <div class="pcrow rev rv">
+    <div class="txt">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg></div>
+      <h3 data-t="r2h">말로 적으면 알아서 짜 줘요</h3>
+      <p data-t="r2p">노래의 구간과 박자, 가수가 들어오는 순간을 찾아 장면과 블록을 만들어요. 조명 자리와 역할을 보고 빌드업 → 스트로브 → 드롭까지 짜요.</p>
+      <div class="say" aria-label="알아듣는 요청 예시"><span data-t="say1">키 100 필 50</span><span data-t="say2">백조명은 흰색만</span><span data-t="say3">초록 쓰지 마</span><span data-t="say4">벌스2 스트로브만</span><span data-t="say5">꺼지는 구간 없이</span></div>
+      <ul class="chk">
+        <li data-t="r2a">알아들은 말은 초록, 못 알아들은 말은 빨강으로 표시</li>
+        <li data-t="r2b">띄어쓰기는 아무렇게나 적어도 돼요</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="../shots/auto.jpg" width="2400" height="1500" alt="자동 셋팅 화면" loading="lazy"></div>
+  </div>
+  <div class="pcrow rv">
+    <div class="txt">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17c3-6 6-6 9 0s6 6 9 0"/><path d="M3 9c3-6 6-6 9 0s6 6 9 0"/></svg></div>
+      <h3 data-t="r3h">띠를 놓으면 빛이 흘러요</h3>
+      <p data-t="r3p">배치도 위에 띠를 놓고 크기와 각도를 정하면 띠 안의 조명이 이펙트대로 움직여요. 띠마다 먹을 조명을 정해 백과 분위기를 따로 움직여요.</p>
+      <ul class="chk">
+        <li data-t="r3a">색 맵핑 · 밝기 맵핑, 띠 여러 개 겹치기</li>
+        <li data-t="r3b">¼박부터 4마디까지 박자에 맞추기</li>
+        <li data-t="r3c">동그랗게 놓은 조명은 "둥글게" 체커로</li>
+      </ul>
+    </div>
+    <div class="shot"><canvas id="map-pic" width="800" height="450" aria-label="컬러 맵핑 띠가 조명 위를 흐르는 모습"></canvas></div>
+  </div>
+  <div class="pcrow rev rv">
+    <div class="txt">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg></div>
+      <h3 data-t="r4h">조명은 끌어다 놓으면 끝</h3>
+      <p data-t="r4p">라이브러리에서 배치도로 끌어 놓으면 그 자리에 패치돼요. 겹치는 주소는 바로 알려 주고, 조명 테스트로 하나씩 켜 보며 확인해요.</p>
+      <ul class="chk">
+        <li data-t="r4a">유니버스 · DMX 주소, 겹침 알림</li>
+        <li data-t="r4b">격자 · 가로 줄 · 원형 정렬</li>
+        <li data-t="r4c">테스트 끝 한 번이면 모든 조명이 원래대로</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="../shots/patch.jpg" width="2400" height="1500" alt="조명 등록 화면" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section id="trust"><div class="wrap">
+  <div class="sec-h rv"><small>RELIABLE</small><h2 data-t="trH">공연 중에 멈추면 안 되니까</h2><p data-t="trP">현장에서 믿고 켜 둘 수 있게 다듬었어요.</p></div>
+  <div class="trust rv">
+    <div class="card"><small data-t="t1s">튕겨도 이어서</small><b data-t="t1">되살리기</b><span data-t="t1d">갑자기 꺼져도 다음에 켤 때 마지막 작업을 그대로 되살려요. 화면이 멈춰도 조명 출력은 계속 나가요.</span></div>
+    <div class="card"><small data-t="t2s">켤 때마다 한 벌</small><b data-t="t2">셋팅 보험</b><span data-t="t2d">조명 라이브러리 · 이펙트 · 출력 장비를 켤 때마다 백업해요. 최근 30벌.</span></div>
+    <div class="card"><small>Ctrl + S</small><b data-t="t3">바로 저장</b><span data-t="t3d">열었던 쇼 파일에 바로 덮어써요. 열기 전 쇼는 조용히 백업해 둬요.</span></div>
+    <div class="card"><small data-t="t4s">오래 켜 둬도</small><b data-t="t4">가볍게</b><span data-t="t4d">저사양 노트북과 장시간 현장을 기준으로 만들었어요.</span></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="sec-h rv"><small>ALL FEATURES</small><h2 data-t="allH">전체 기능</h2></div>
+  <div class="list rv">
+    <div><h3 data-t="l1h">출력 · 설정</h3><ul class="chk"><li data-t="l1a">Art-Net (랜) · 노드 자동 찾기</li><li data-t="l1b">Enttec DMX USB Pro · Open DMX 호환</li><li data-t="l1c">여러 유니버스 · 여러 장비 동시 출력</li><li data-t="l1d">인터넷 없이 동작</li></ul></div>
+    <div><h3 data-t="l2h">조명 등록</h3><ul class="chk"><li data-t="l2a">99개 모델 · 2,978개 DMX 모드</li><li data-t="l2b">조명 종류 직접 만들기</li><li data-t="l2c">판 나누기 (LED 패널 칸마다 색)</li><li data-t="l2d">조명 테스트 · 하나씩 켜 보기</li></ul></div>
+    <div><h3 data-t="l3h">장면</h3><ul class="chk"><li data-t="l3a">스텝 시퀀스 · 페이드 · 머물기</li><li data-t="l3b">39가지 맵핑 이펙트 · GIF 이펙트</li><li data-t="l3c">레이어 1 · 2 · 3 겹치기</li><li data-t="l3d">미리보기 편집 · 실제 출력 보기</li></ul></div>
+    <div><h3 data-t="l4h">라이브</h3><ul class="chk"><li data-t="l4a">그룹마다 밝기 · 색 · 색온도 · 스트로브</li><li data-t="l4b">플래시 · 풀 · 블랙아웃 · 마스터</li><li data-t="l4c">모든 단추 키보드 · MIDI 연결</li></ul></div>
+    <div><h3 data-t="l5h">음악</h3><ul class="chk"><li data-t="l5a">타임라인 · 박자 찾기 · 탭 템포</li><li data-t="l5b">라이브 녹화 · 테이크 기록</li><li data-t="l5c">자동 셋팅 · 내 요청 · 가사 반응</li></ul></div>
+    <div><h3 data-t="l6h">도구</h3><ul class="chk"><li data-t="l6a">무대 정보 (사람 · 카메라 · 역할)</li><li data-t="l6b">공간 (장소마다 미리 셋팅)</li><li data-t="l6c">DMX 레벨 보기 · 되돌리기</li></ul></div>
+  </div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <div class="sec-h rv"><small>INSTALL</small><h2 data-t="inH">설치하고 구글·카카오로 가입</h2><p data-t="inP">가입만 하면 체험판이에요 (켤 때마다 조명 출력 10분). 구매가 확인되면 정품이 켜지고, 새 버전은 알아서 받아요.</p></div>
+  <div class="steps rv">
+    <div class="step"><b data-t="st1">내려받기</b><span data-t="st1d">위의 [다운로드] 를 눌러 설치 파일을 받아요.</span></div>
+    <div class="step"><b data-t="st2">실행하기</b><span data-t="st2d">받은 SparkleDMX-Setup.exe 를 더블클릭해요.</span></div>
+    <div class="step"><b data-t="st3">가입</b><span data-t="st3d">🔑 정품 인증에서 <b>구글</b> 또는 <b>카카오</b>로 가입해요. 구매가 확인되면 정품이 켜져요.</span></div>
+    <div class="step"><b data-t="st4">PC 옮기기</b><span data-t="st4d">계정 하나에 PC 한 대. 다른 PC로 옮길 땐 <a href="../account/">내 PC 관리</a>에서 풀어요.</span></div>
+  </div>
+  <div class="ss rv">
+    <div class="ssbox" aria-hidden="true">
+      <h4 data-t="ssh">Windows의 PC 보호</h4>
+      <p data-t="ssp">Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다.</p>
+      <span class="more" data-t="ssm">추가 정보</span>
+      <div class="bt"><span class="run" data-t="ssr">실행</span><span data-t="ssn">실행 안 함</span></div>
+    </div>
+    <div>
+      <h3 data-t="wh">이 창이 나와도 괜찮아요</h3>
+      <p data-t="wp">새로 나온 프로그램이라 Windows가 아직 잘 몰라서 띄우는 창이에요. <b>[추가 정보]</b> 를 누른 뒤 <b>[실행]</b> 을 누르면 설치가 이어져요. 설치 파일은 꼭 이 페이지에서만 받아 주세요.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq" class="alt"><div class="wrap">
+  <div class="sec-h rv"><small>FAQ</small><h2 data-t="faqH">궁금한 점</h2></div>
+  <div class="faq rv">
+    <details><summary data-t="q1">인터넷이 없는 현장에서도 되나요?</summary><p data-t="a1">네. 처음 가입·정품 확인 때만 인터넷이 필요하고, 그 뒤로는 인터넷 없이 계속 써요. 로그아웃하기 전까지 로그인이 남아 있어요.</p></details>
+    <details><summary data-t="q2">어떤 장비로 조명에 연결하나요?</summary><p data-t="a2">Art-Net 노드(랜선), Enttec DMX USB Pro 호환 장비, Open DMX(FTDI) 호환 장비를 쓸 수 있어요. 여러 장비를 동시에 써도 돼요.</p></details>
+    <details><summary data-t="q3">다른 PC에서 쓰고 싶어요</summary><p data-t="a3">계정 하나에 PC 한 대예요. 새 PC에서 같은 구글·카카오로 로그인하면 지금 연결된 PC 이름이 보이고, [연동 취소하고 이 PC에서 쓰기] 를 누르면 옮겨져요. <a href="../account/">내 PC 관리</a>에서 미리 풀어 둘 수도 있어요.</p></details>
+    <details><summary data-t="q4">우리 조명이 라이브러리에 없어요</summary><p data-t="a4">조명 종류를 직접 만들 수 있어요. 채널 순서만 설명서대로 적으면 돼요.</p></details>
+    <details><summary data-t="q5">공연 중에 프로그램이 꺼지면요?</summary><p data-t="a5">화면이 멈춰도 조명 출력은 계속 나가고, 다시 켜면 마지막 작업을 되살려요. 새 버전도 공연 중엔 묻기만 하고, 끌 때 적용돼요.</p></details>
+    <details><summary data-t="q6">어떤 PC에서 되나요?</summary><p data-t="a6">Windows 10 · 11 (64비트) 에서 돼요. 맥은 지원하지 않아요.</p></details>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="final rv">
+    <img src="../icon.png" alt="">
+    <h2 data-t="fH">무대 조명을 노트북 한 대로</h2>
+    <p data-t="fP">지금 받아서 첫 장면을 켜 보세요.</p>
+    <div class="btns">
+      <a class="btn btn-gold dl" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        <span class="t" data-t="dl2">다운로드<small>Windows 10 · 11</small></span>
+      </a>
+      <a class="btn btn-line" href="../account/">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        <span data-t="acBtn">내 PC 관리</span>
+      </a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>© <a href="https://sparklekorea.com/">Sparkle Korea</a> · <span data-t="brand">스파클 DMX</span> · <a href="https://github.com/sparklekorea/dmx-pc/releases" data-t="ftAll">모든 버전</a> · <a href="../privacy.html" data-t="ftPriv">개인정보처리방침</a></p>
+</div></footer>
+
+<script>
+// ===== 스파클코리아 공통 언어 처리 (sparklekorea.com · calendar · macro · dmx 모두 같은 코드) =====
+// 고른 언어를 sparklekorea.com 전체가 함께 기억합니다 (쿠키 domain=.sparklekorea.com).
+// 다른 스파클코리아 사이트로 가는 링크에는 ?lang= 을 붙여서, 사이트를 옮겨도 언어가 그대로입니다.
+// 처음 오면 브라우저 언어 → 지원 안 하는 언어면 영어.
+var SK_LANGS = [['ko', '한국어'], ['en', 'English'], ['ja', '日本語'], ['zh', '中文'], ['es', 'Español'], ['pt', 'Português'], ['de', 'Deutsch']];
+function skOk(x) { return SK_LANGS.some(function (l) { return l[0] === x; }); }
+function skDetect() {
+  var q = null;
+  try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  if (skOk(q)) return q;
+  var pl = document.documentElement.getAttribute('data-sk-page');
+  if (skOk(pl)) return pl;
+  var m = document.cookie.match(/(?:^|; )sk_lang=([a-z]{2})/);
+  if (m && skOk(m[1])) return m[1];
+  try { var s = localStorage.getItem('lang'); if (skOk(s)) return s; } catch (e) {}
+  var n = String(navigator.language || 'en').slice(0, 2).toLowerCase();
+  return skOk(n) ? n : 'en';
+}
+function skSave(l) {
+  var dom = /(^|\.)sparklekorea\.com$/.test(location.hostname) ? '; domain=.sparklekorea.com' : '';
+  document.cookie = 'sk_lang=' + l + dom + '; path=/; max-age=31536000; SameSite=Lax';
+  try { localStorage.setItem('lang', l); } catch (e) {}
+}
+// 스파클코리아 사이트끼리 가는 링크에 지금 언어를 붙임 (?lang=xx)
+function skLinks(l) {
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    try {
+      var u = new URL(a.getAttribute('href'), location.href);
+      if (!/(^|\.)sparklekorea\.com$/.test(u.hostname) || u.hostname === location.hostname) return;
+      var p = u.pathname, lp = (p.length === 4 && p.charAt(0) === '/' && p.charAt(3) === '/') ? p.slice(1, 3) : null; if (p === '/' || (lp && skOk(lp))) { u.pathname = l === 'ko' ? '/' : '/' + l + '/'; u.searchParams.delete('lang'); if (l === 'ko') u.searchParams.set('lang', 'ko'); } /* sk-lang-path */ else u.searchParams.set('lang', l);
+      a.href = u.toString();
+    } catch (e) {}
+  });
+}
+// <select id="lang" class="lang"> 를 7개 언어로 채우고, 바꾸면 onChange(언어) 를 부름
+function skPicker(sel, cur, onChange) {
+  sel.innerHTML = SK_LANGS.map(function (l) { return '<option value="' + l[0] + '"' + (l[0] === cur ? ' selected' : '') + '>' + l[1] + '</option>'; }).join('');
+  sel.onchange = function () { skSave(sel.value); var pg = document.documentElement.getAttribute('data-sk-page'); if (pg) { try { history.replaceState(null, '', sel.value === 'ko' ? '../' : '../' + sel.value + '/'); document.documentElement.setAttribute('data-sk-page', sel.value === 'ko' ? '' : sel.value); } catch (e) {} } /* sk-lang-url */ onChange(sel.value); };
+}
+// ===== 공통 언어 처리 끝 =====
+// ===== 화면 글자 (한국어는 페이지에서 읽어 옴) =====
+var KO = {};
+document.querySelectorAll('[data-t]').forEach(function (e) { var k = e.getAttribute('data-t'); if (!(k in KO)) KO[k] = e.innerHTML; });
+var EN = {
+  brand: `SparkleDMX`, nav1: `How it works`, nav2: `Features`, nav3: `Reliability`, nav4: `Install`, nav5: `FAQ`, navac: `My PCs`, navdl: `Download`,
+  badge: `Windows 10 · 11 · Works offline`,
+  h1: `One laptop,<br><span class="gold">a full lighting console</span>`,
+  lead: `Add your fixtures, pick them on the stage plot, build scenes and send them out right away. Drop in a song and it builds a light show around the sections and beats, and it even understands requests you type in plain words.`,
+  dl1: `Download<small>Windows installer</small>`, howBtn: `How does it work?`,
+  note: `v1.4.29 · The program updates itself to new versions`,
+  live1: `Scene 3 · Drop`, live2: `Art-Net output on · 120 BPM`,
+  howH: `Lights on in three steps`, howP: `No console experience needed. Place your fixtures and tap a scene.`,
+  f1: `Place fixtures`, f1d: `Drag fixtures from the library onto the stage plot and the DMX address is set for you.`,
+  f2: `Build scenes`, f2d: `Pick color and intensity, then add a color-mapping band for scenes that move.`,
+  f3: `Tap to output`, f3d: `Tap a scene on the scene board and it goes straight out over Art-Net or USB DMX.`,
+  num1: `built-in fixture models (2,978 DMX modes)`, num2: `color-mapping effects`, num3: `output types · Art-Net · USB DMX`,
+  featH: `Built for live shows and film sets`, featP: `Everything you need, on a simple screen.`,
+  c1: `Fixture library`, c1d: `99 models from ARRI, Aputure, Astera, Nanlite and more, with channels taken from the manuals.`,
+  c2: `Stage plot`, c2d: `Place fixtures where they really hang, then select with a box or sweep over them like a brush.`,
+  c3: `Scene layering`, c3d: `Turn on several scenes and they blend in layer order.`,
+  c4: `Color mapping`, c4d: `Drop a band and light flows across like a rainbow, scanner or chase.`,
+  c5: `Music show`, c5d: `Place scene blocks on the song's waveform and they snap to the beat.`,
+  c6: `Plain-language requests`, c6d: `Type things like "key 100 fill 50" or "strobe only in verse 2" and it understands.`,
+  c7: `Keyboard · MIDI`, c7d: `Map every button and slider to a key, or to MIDI keys and faders.`,
+  c8: `Film-set helper`, c8d: `Suggests strobe rates that match your camera fps and flicker-free shutter settings.`,
+  r1h: `Place scenes on the song`, r1p: `Put scene blocks on the waveform and they snap to the beat; overlap tracks and they crossfade. You can also tap keys while the music plays to drop blocks in live.`,
+  r1a: `Beat detection · Tap tempo · Snap to beat`, r1b: `Split sections with markers, resize waveform and tracks`, r1c: `Lyrics extraction, follow MIDI timecode (MTC)`,
+  r2h: `Describe it, and it builds the show`, r2p: `It finds the song's sections, beats and the moment the vocals come in, then creates scenes and blocks. Based on each fixture's position and role, it programs everything from build-up → strobe → drop.`,
+  say1: `key 100 fill 50`, say2: `backlights white only`, say3: `no green`, say4: `strobe only in verse 2`, say5: `no blackout parts`,
+  r2a: `Understood words turn green, unknown ones turn red`, r2b: `Spacing doesn't matter`,
+  r3h: `Drop a band and light flows`, r3p: `Place a band on the stage plot, set its size and angle, and the fixtures inside follow the effect. Choose which fixtures each band drives, so backlights and ambience can move separately.`,
+  r3a: `Color mapping · intensity mapping, stack several bands`, r3b: `Lock to the beat, from ¼ beat to 4 bars`, r3c: `Fixtures placed in a circle get a "circular" checker`,
+  r4h: `Fixtures: just drag and drop`, r4p: `Drag from the library onto the stage plot and it's patched right there. Address overlaps are flagged instantly, and fixture test lets you check each light one by one.`,
+  r4a: `Universe · DMX address, overlap alerts`, r4b: `Grid · row · circle alignment`, r4c: `One "end test" puts every fixture back the way it was`,
+  trH: `Because it can't stop mid-show`, trP: `Polished so you can leave it running on site with confidence.`,
+  t1s: `Picks up after a crash`, t1: `Recovery`, t1d: `If it suddenly closes, your last work is restored the next time you open it. Even if the screen freezes, lighting output keeps going.`,
+  t2s: `A copy every launch`, t2: `Setup insurance`, t2d: `Backs up the fixture library, effects and output devices every time it starts. Keeps the last 30.`,
+  t3: `Instant save`, t3d: `Saves straight over the show file you opened. The show as it was before is quietly backed up.`,
+  t4s: `Even after long hours`, t4: `Lightweight`, t4d: `Built for low-spec laptops and long days on site.`,
+  allH: `All features`,
+  l1h: `Output · Setup`, l1a: `Art-Net (LAN) · automatic node discovery`, l1b: `Enttec DMX USB Pro · Open DMX compatible`, l1c: `Multiple universes · output to several devices at once`, l1d: `Works offline`,
+  l2h: `Fixture patch`, l2a: `99 models · 2,978 DMX modes`, l2b: `Create your own fixture types`, l2c: `Split into cells (color per LED panel cell)`, l2d: `Fixture test · turn on one at a time`,
+  l3h: `Scenes`, l3a: `Step sequences · fade · hold`, l3b: `39 mapping effects · GIF effects`, l3c: `Stack layers 1 · 2 · 3`, l3d: `Edit in preview · watch live output`,
+  l4h: `Live`, l4a: `Intensity · color · color temperature · strobe per group`, l4b: `Flash · Full · Blackout · Master`, l4c: `Every button mappable to keyboard · MIDI`,
+  l5h: `Music`, l5a: `Timeline · beat detection · tap tempo`, l5b: `Live recording · take log`, l5c: `Auto setup · my requests · lyric reactions`,
+  l6h: `Tools`, l6a: `Stage info (people · cameras · roles)`, l6b: `Venues (presets for each location)`, l6c: `DMX level view · undo`,
+  inH: `Install and sign up with Google or Kakao`, inP: `Signing up starts the trial (10 minutes of lighting output per launch). Once your purchase is confirmed, the full version unlocks, and new versions download on their own.`,
+  st1: `Download`, st1d: `Click [Download] above to get the installer.`,
+  st2: `Run it`, st2d: `Double-click the downloaded SparkleDMX-Setup.exe.`,
+  st3: `Sign up`, st3d: `🔑 In license activation, sign up with <b>Google</b> or <b>Kakao</b>. Once your purchase is confirmed, the full version turns on.`,
+  st4: `Move to another PC`, st4d: `One PC per account. To switch PCs, release it in <a href="../account/">My PCs</a>.`,
+  ssh: `Windows protected your PC`, ssp: `Microsoft Defender SmartScreen prevented an unrecognized app from starting.`, ssm: `More info`, ssr: `Run anyway`, ssn: `Don't run`,
+  wh: `It's OK if you see this window`, wp: `Windows shows this because the program is new and Windows doesn't know it well yet. Click <b>[More info]</b>, then <b>[Run anyway]</b> to continue installing. Only download the installer from this page.`,
+  faqH: `Questions`,
+  q1: `Does it work at venues without internet?`, a1: `Yes. You only need internet when you first sign up and verify your license; after that it keeps working offline. You stay signed in until you sign out.`,
+  q2: `What hardware connects it to the lights?`, a2: `Art-Net nodes (Ethernet), Enttec DMX USB Pro compatible interfaces, and Open DMX (FTDI) compatible interfaces. You can use several at the same time.`,
+  q3: `I want to use it on another PC`, a3: `One PC per account. Sign in on the new PC with the same Google or Kakao account and you'll see the name of the PC that's linked now; click [Unlink and use on this PC] to move it. You can also release it ahead of time in <a href="../account/">My PCs</a>.`,
+  q4: `My fixture isn't in the library`, a4: `You can create your own fixture type. Just enter the channel order from the manual.`,
+  q5: `What if the program closes during a show?`, a5: `Even if the screen freezes, lighting output keeps going, and reopening it restores your last work. During a show, new versions only ask and are applied when you close the program.`,
+  q6: `Which PCs does it run on?`, a6: `Windows 10 · 11 (64-bit). Mac is not supported.`,
+  fH: `Stage lighting from one laptop`, fP: `Download it now and bring up your first scene.`,
+  dl2: `Download<small>Windows 10 · 11</small>`, acBtn: `My PCs`, ftAll: `All versions`, ftPriv: `Privacy policy (Korean)`
+};
+var JA = {
+  brand: `SparkleDMX`, nav1: `使い方`, nav2: `機能`, nav3: `安心ポイント`, nav4: `インストール`, nav5: `よくある質問`, navac: `PCの管理`, navdl: `ダウンロード`,
+  badge: `Windows 10 · 11 · オフラインで動作`,
+  h1: `ノートPC 1台で、<br><span class="gold">照明卓そのもの</span>`,
+  lead: `灯体を登録して、配置図で選び、シーンを作ってすぐに出力。曲を入れればセクションとビートに合わせて照明ショーを自動で組み、言葉で書いたリクエストまで理解します。`,
+  dl1: `ダウンロード<small>Windows インストーラー</small>`, howBtn: `使い方を見る`,
+  note: `v1.4.29 · 新しいバージョンはプログラムが自動で更新します`,
+  live1: `シーン 3 · ドロップ`, live2: `Art-Net 出力中 · 120 BPM`,
+  howH: `3ステップで明かりがつきます`, howP: `照明卓を知らなくても大丈夫。灯体を置いて、シーンを押すだけ。`,
+  f1: `灯体を置く`, f1d: `ライブラリから配置図へドラッグすると、DMX アドレスまで自動で決まります。`,
+  f2: `シーンを作る`, f2d: `色と明るさを選び、カラーマッピングの帯を重ねて動きのあるシーンに。`,
+  f3: `押せば出力`, f3d: `シーンボードで押すと、Art-Net・USB DMX ですぐに出力されます。`,
+  num1: `灯体モデル内蔵（DMX モード 2,978 種）`, num2: `カラーマッピング エフェクト`, num3: `出力方式 · Art-Net · USB DMX`,
+  featH: `ライブと撮影の現場のために`, featP: `必要なものは全部入り、画面はシンプルに。`,
+  c1: `灯体ライブラリ`, c1d: `ARRI · Aputure · Astera · Nanlite など 99 モデルを、マニュアル通りのチャンネルで。`,
+  c2: `配置図`, c2d: `実際の位置どおりに置き、四角で囲むか、ブラシのようになぞって選択。`,
+  c3: `シーンの重ね合わせ`, c3d: `複数のシーンをオンにすると、レイヤー順にミックスされます。`,
+  c4: `カラーマッピング`, c4d: `帯を置くと、レインボー・スキャナー・チェイスのように光が流れます。`,
+  c5: `ミュージックショー`, c5d: `曲の波形の上にシーンブロックを置くと、ビートに吸着します。`,
+  c6: `言葉でリクエスト`, c6d: `「キー 100 フィル 50」「バース2 はストロボだけ」のように書けば理解します。`,
+  c7: `キーボード · MIDI`, c7d: `すべてのボタンとスライダーを、キーや MIDI の鍵盤・フェーダーに割り当てられます。`,
+  c8: `撮影現場アシスト`, c8d: `カメラの fps に合うストロボや、フリッカーの出ないシャッターを教えてくれます。`,
+  r1h: `曲の上にシーンを置く`, r1p: `波形の上にシーンブロックを置くとビートに吸着し、トラックを重ねるとフェードでミックスされます。曲を聴きながらキーを押してブロックを打ち込むこともできます。`,
+  r1a: `ビート検出 · タップテンポ · ビートに吸着`, r1b: `マーカーでセクション分け、波形・トラックの高さ調整`, r1c: `歌詞の抽出、MIDI タイムコード（MTC）追従`,
+  r2h: `言葉で書けば自動で組みます`, r2p: `曲のセクションとビート、ボーカルが入る瞬間を見つけてシーンとブロックを作ります。灯体の位置と役割を見て、ビルドアップ → ストロボ → ドロップまで組み上げます。`,
+  say1: `キー 100 フィル 50`, say2: `バックライトは白だけ`, say3: `緑は使わない`, say4: `バース2 はストロボだけ`, say5: `暗転なしで`,
+  r2a: `理解した言葉は緑、わからない言葉は赤で表示`, r2b: `スペースの入れ方は自由`,
+  r3h: `帯を置けば光が流れる`, r3p: `配置図の上に帯を置き、大きさと角度を決めると、帯の中の灯体がエフェクトどおりに動きます。帯ごとに対象の灯体を決めて、バックと雰囲気を別々に動かせます。`,
+  r3a: `カラーマッピング · 明るさマッピング、複数の帯を重ねる`, r3b: `¼拍から4小節までビートに同期`, r3c: `円形に置いた灯体は「円形」チェッカーで`,
+  r4h: `灯体はドラッグ&ドロップで完了`, r4p: `ライブラリから配置図へドラッグすると、その場でパッチされます。重複アドレスはすぐに知らせ、灯体テストで1台ずつ点灯して確認できます。`,
+  r4a: `ユニバース · DMX アドレス、重複のお知らせ`, r4b: `グリッド · 横一列 · 円形に整列`, r4c: `「テスト終了」1回で全灯体が元どおり`,
+  trH: `本番中に止まってはいけないから`, trP: `現場で安心してつけっぱなしにできるよう磨き上げました。`,
+  t1s: `落ちても続きから`, t1: `自動復元`, t1d: `突然終了しても、次に起動したとき最後の作業をそのまま復元します。画面が固まっても照明出力は止まりません。`,
+  t2s: `起動するたびに1セット`, t2: `設定の保険`, t2d: `灯体ライブラリ · エフェクト · 出力機器を起動のたびにバックアップ。最新 30 セット。`,
+  t3: `すぐ保存`, t3d: `開いたショーファイルにそのまま上書き。開く前のショーはそっとバックアップしておきます。`,
+  t4s: `長時間つけっぱなしでも`, t4: `軽快`, t4d: `低スペックのノートPCと長時間の現場を基準に作りました。`,
+  allH: `すべての機能`,
+  l1h: `出力 · 設定`, l1a: `Art-Net（LAN）· ノード自動検出`, l1b: `Enttec DMX USB Pro · Open DMX 互換`, l1c: `複数ユニバース · 複数機器へ同時出力`, l1d: `オフラインで動作`,
+  l2h: `灯体の登録`, l2a: `99 モデル · 2,978 DMX モード`, l2b: `灯体タイプを自作`, l2c: `セル分割（LED パネルのセルごとに色）`, l2d: `灯体テスト · 1台ずつ点灯`,
+  l3h: `シーン`, l3a: `ステップシーケンス · フェード · ホールド`, l3b: `39 種のマッピングエフェクト · GIF エフェクト`, l3c: `レイヤー 1 · 2 · 3 の重ね合わせ`, l3d: `プレビュー編集 · 実際の出力を表示`,
+  l4h: `ライブ`, l4a: `グループごとの明るさ · 色 · 色温度 · ストロボ`, l4b: `フラッシュ · フル · ブラックアウト · マスター`, l4c: `すべてのボタンをキーボード · MIDI に割り当て`,
+  l5h: `ミュージック`, l5a: `タイムライン · ビート検出 · タップテンポ`, l5b: `ライブ録画 · テイク記録`, l5c: `自動セッティング · マイリクエスト · 歌詞に反応`,
+  l6h: `ツール`, l6a: `ステージ情報（人 · カメラ · 役割）`, l6b: `会場（場所ごとにプリセット）`, l6c: `DMX レベル表示 · 元に戻す`,
+  inH: `インストールして Google・Kakao で登録`, inP: `登録するだけで体験版になります（起動ごとに照明出力 10 分）。購入が確認されると製品版が有効になり、新しいバージョンは自動で届きます。`,
+  st1: `ダウンロード`, st1d: `上の［ダウンロード］を押してインストーラーを入手します。`,
+  st2: `実行`, st2d: `ダウンロードした SparkleDMX-Setup.exe をダブルクリックします。`,
+  st3: `登録`, st3d: `🔑 ライセンス認証で <b>Google</b> または <b>Kakao</b> で登録します。購入が確認されると製品版が有効になります。`,
+  st4: `PC の移行`, st4d: `1アカウントにつき PC 1台。別の PC に移すときは <a href="../account/">PCの管理</a> で解除します。`,
+  ssh: `Windows によって PC が保護されました`, ssp: `Microsoft Defender SmartScreen は認識されないアプリの起動を停止しました。`, ssm: `詳細情報`, ssr: `実行`, ssn: `実行しない`,
+  wh: `この画面が出ても大丈夫`, wp: `新しいプログラムのため、Windows がまだよく知らずに表示する画面です。<b>［詳細情報］</b>を押してから<b>［実行］</b>を押すとインストールが続きます。インストーラーは必ずこのページから入手してください。`,
+  faqH: `よくある質問`,
+  q1: `インターネットがない現場でも使えますか？`, a1: `はい。最初の登録・ライセンス確認のときだけインターネットが必要で、その後はオフラインで使い続けられます。ログアウトするまでログイン状態が保たれます。`,
+  q2: `どんな機器で照明につなぎますか？`, a2: `Art-Net ノード（LAN ケーブル）、Enttec DMX USB Pro 互換機器、Open DMX（FTDI）互換機器が使えます。複数の機器を同時に使っても大丈夫です。`,
+  q3: `別の PC で使いたい`, a3: `1アカウントにつき PC 1台です。新しい PC で同じ Google・Kakao でログインすると今つながっている PC 名が表示され、［連携を解除してこの PC で使う］を押すと移せます。<a href="../account/">PCの管理</a> で先に解除しておくこともできます。`,
+  q4: `うちの灯体がライブラリにありません`, a4: `灯体タイプを自分で作れます。チャンネル順をマニュアルどおりに入力するだけです。`,
+  q5: `本番中にプログラムが終了したら？`, a5: `画面が固まっても照明出力は続き、再起動すると最後の作業を復元します。新しいバージョンも本番中は確認だけして、終了するときに適用されます。`,
+  q6: `どんな PC で動きますか？`, a6: `Windows 10 · 11（64 ビット）で動きます。Mac には対応していません。`,
+  fH: `舞台照明をノートPC 1台で`, fP: `今すぐダウンロードして、最初のシーンをつけてみましょう。`,
+  dl2: `ダウンロード<small>Windows 10 · 11</small>`, acBtn: `PCの管理`, ftAll: `すべてのバージョン`, ftPriv: `プライバシーポリシー（韓国語）`
+};
+var ZH = {
+  brand: `SparkleDMX`, nav1: `使用方法`, nav2: `功能`, nav3: `稳定可靠`, nav4: `安装`, nav5: `常见问题`, navac: `我的电脑`, navdl: `下载`,
+  badge: `Windows 10 · 11 · 无需联网`,
+  h1: `一台笔记本，<br><span class="gold">就是一台灯控台</span>`,
+  lead: `添加灯具、在灯位图上选择、制作场景并立即输出。放入一首歌，它会按段落和节拍自动编排灯光秀，连你用文字写的要求也能听懂。`,
+  dl1: `下载<small>Windows 安装程序</small>`, howBtn: `怎么用？`,
+  note: `v1.4.29 · 程序会自动更新到新版本`,
+  live1: `场景 3 · Drop`, live2: `Art-Net 输出中 · 120 BPM`,
+  howH: `三步就能亮灯`, howP: `不懂灯控台也没关系。放好灯具，点一下场景就行。`,
+  f1: `放置灯具`, f1d: `把灯具从灯库拖到灯位图上，DMX 地址也会自动设好。`,
+  f2: `制作场景`, f2d: `选好颜色和亮度，再加上颜色映射带，做出动态场景。`,
+  f3: `点击即输出`, f3d: `在场景面板上一点，就通过 Art-Net 或 USB DMX 立即输出。`,
+  num1: `内置灯具型号（2,978 种 DMX 模式）`, num2: `颜色映射效果`, num3: `输出方式 · Art-Net · USB DMX`,
+  featH: `为演出和拍摄现场而生`, featP: `该有的都有，界面保持简单。`,
+  c1: `灯库`, c1d: `ARRI · Aputure · Astera · Nanlite 等 99 个型号，通道按说明书设置。`,
+  c2: `灯位图`, c2d: `按实际位置摆放，框选或像画笔一样划过来选择。`,
+  c3: `场景叠加`, c3d: `同时打开多个场景，按图层顺序混合。`,
+  c4: `颜色映射`, c4d: `放一条映射带，光就像彩虹、扫描、追逐一样流动。`,
+  c5: `音乐秀`, c5d: `把场景块放在歌曲波形上，会自动吸附到节拍。`,
+  c6: `用文字下指令`, c6d: `写“主光 100 辅光 50”“主歌2 只要频闪”之类的话，它就能听懂。`,
+  c7: `键盘 · MIDI`, c7d: `所有按钮和推子都能映射到键盘按键或 MIDI 琴键、推子。`,
+  c8: `拍摄助手`, c8d: `告诉你适合相机 fps 的频闪速度和不闪烁的快门。`,
+  r1h: `把场景放在歌曲上`, r1p: `把场景块放在波形上会吸附到节拍，轨道重叠时以淡入淡出混合。也可以边听音乐边按键，实时打入场景块。`,
+  r1a: `节拍检测 · Tap Tempo · 吸附节拍`, r1b: `用标记划分段落，调整波形和轨道高度`, r1c: `提取歌词，跟随 MIDI 时间码（MTC）`,
+  r2h: `写下要求，自动编排`, r2p: `找出歌曲的段落、节拍和人声进入的时刻，生成场景和场景块。根据灯具的位置和作用，从 Build-up → 频闪 → Drop 一路编排好。`,
+  say1: `主光 100 辅光 50`, say2: `逆光只用白色`, say3: `不要绿色`, say4: `主歌2 只要频闪`, say5: `不要全暗段落`,
+  r2a: `听懂的词显示绿色，没听懂的显示红色`, r2b: `空格随便写都可以`,
+  r3h: `放一条带，光就流动起来`, r3p: `在灯位图上放映射带，设定大小和角度，带内的灯具就按效果运动。每条带可以指定作用的灯具，让逆光和氛围灯分开运动。`,
+  r3a: `颜色映射 · 亮度映射，多条带叠加`, r3b: `从 ¼ 拍到 4 小节对齐节拍`, r3c: `排成圆形的灯具可用“环形”棋盘效果`,
+  r4h: `灯具拖进去就完成`, r4p: `从灯库拖到灯位图上，就在那个位置配接好。地址冲突会立即提示，还能用灯具测试逐个点亮确认。`,
+  r4a: `Universe · DMX 地址，冲突提醒`, r4b: `网格 · 横排 · 圆形排列`, r4c: `点一次“结束测试”，所有灯具恢复原状`,
+  trH: `演出中绝不能停`, trP: `精心打磨，让你在现场放心一直开着。`,
+  t1s: `崩溃也能接着用`, t1: `自动恢复`, t1d: `即使突然关闭，下次打开时也会原样恢复上次的工作。就算画面卡住，灯光输出也不会中断。`,
+  t2s: `每次启动备份一份`, t2: `设置保险`, t2d: `每次启动都会备份灯库、效果和输出设备，保留最近 30 份。`,
+  t3: `快速保存`, t3d: `直接覆盖保存到打开的演出文件，打开前的版本会悄悄备份。`,
+  t4s: `长时间开着也`, t4: `轻快`, t4d: `以低配置笔记本和长时间现场为标准打造。`,
+  allH: `全部功能`,
+  l1h: `输出 · 设置`, l1a: `Art-Net（局域网）· 自动发现节点`, l1b: `兼容 Enttec DMX USB Pro · Open DMX`, l1c: `多个 Universe · 多台设备同时输出`, l1d: `无需联网`,
+  l2h: `灯具配接`, l2a: `99 个型号 · 2,978 种 DMX 模式`, l2b: `自己创建灯具类型`, l2c: `分格（LED 面板每格单独颜色）`, l2d: `灯具测试 · 逐个点亮`,
+  l3h: `场景`, l3a: `步进序列 · 淡入淡出 · 保持`, l3b: `39 种映射效果 · GIF 效果`, l3c: `图层 1 · 2 · 3 叠加`, l3d: `预览编辑 · 查看实际输出`,
+  l4h: `现场`, l4a: `每组亮度 · 颜色 · 色温 · 频闪`, l4b: `Flash · 全亮 · 全暗 · 总控`, l4c: `所有按钮可映射到键盘 · MIDI`,
+  l5h: `音乐`, l5a: `时间线 · 节拍检测 · Tap Tempo`, l5b: `现场录制 · Take 记录`, l5c: `自动编排 · 我的要求 · 歌词响应`,
+  l6h: `工具`, l6a: `舞台信息（人员 · 相机 · 角色）`, l6b: `场地（按地点预设）`, l6c: `DMX 电平查看 · 撤销`,
+  inH: `安装后用 Google 或 Kakao 注册`, inP: `注册即可使用试用版（每次启动可输出灯光 10 分钟）。确认购买后即开通正式版，新版本会自动下载。`,
+  st1: `下载`, st1d: `点击上方的［下载］获取安装程序。`,
+  st2: `运行`, st2d: `双击下载好的 SparkleDMX-Setup.exe。`,
+  st3: `注册`, st3d: `🔑 在正版激活中用 <b>Google</b> 或 <b>Kakao</b> 注册。确认购买后即开通正式版。`,
+  st4: `更换电脑`, st4d: `一个账号对应一台电脑。要换到另一台电脑时，在 <a href="../account/">我的电脑</a> 中解除绑定。`,
+  ssh: `Windows 已保护你的电脑`, ssp: `Microsoft Defender SmartScreen 阻止了无法识别的应用启动。`, ssm: `更多信息`, ssr: `仍要运行`, ssn: `不运行`,
+  wh: `出现这个窗口也没关系`, wp: `因为是新程序，Windows 还不太认识它，所以会弹出这个窗口。点 <b>［更多信息］</b>，再点 <b>［仍要运行］</b> 即可继续安装。请务必只从本页面下载安装程序。`,
+  faqH: `常见问题`,
+  q1: `没有网络的现场也能用吗？`, a1: `可以。只有首次注册和验证正版时需要联网，之后无需联网也能一直使用。退出登录之前会保持登录状态。`,
+  q2: `用什么设备连接灯具？`, a2: `可以使用 Art-Net 节点（网线）、兼容 Enttec DMX USB Pro 的设备、兼容 Open DMX（FTDI）的设备。也可以同时使用多台设备。`,
+  q3: `想在另一台电脑上用`, a3: `一个账号对应一台电脑。在新电脑上用同一个 Google 或 Kakao 账号登录，会显示当前绑定的电脑名称，点击［解除绑定并在此电脑上使用］即可转移。也可以提前在 <a href="../account/">我的电脑</a> 中解除绑定。`,
+  q4: `灯库里没有我们的灯`, a4: `可以自己创建灯具类型，只要按说明书填写通道顺序即可。`,
+  q5: `演出中程序关闭了怎么办？`, a5: `即使画面卡住，灯光输出也会继续，重新打开后会恢复上次的工作。演出中有新版本也只会询问，关闭程序时才安装。`,
+  q6: `支持哪些电脑？`, a6: `支持 Windows 10 · 11（64 位），不支持 Mac。`,
+  fH: `一台笔记本搞定舞台灯光`, fP: `现在就下载，点亮你的第一个场景。`,
+  dl2: `下载<small>Windows 10 · 11</small>`, acBtn: `我的电脑`, ftAll: `所有版本`, ftPriv: `隐私政策（韩语）`
+};
+var ES = {
+  brand: `SparkleDMX`, nav1: `Cómo funciona`, nav2: `Funciones`, nav3: `Fiabilidad`, nav4: `Instalar`, nav5: `Preguntas`, navac: `Mis PC`, navdl: `Descargar`,
+  badge: `Windows 10 · 11 · Funciona sin internet`,
+  h1: `Un portátil,<br><span class="gold">una consola de iluminación</span>`,
+  lead: `Añade tus aparatos, elígelos en el plano de luces, crea escenas y envíalas al instante. Carga una canción y monta solo un show de luces según sus partes y su ritmo; incluso entiende lo que le pides por escrito.`,
+  dl1: `Descargar<small>Instalador para Windows</small>`, howBtn: `¿Cómo se usa?`,
+  note: `v1.4.29 · El programa se actualiza solo a las nuevas versiones`,
+  live1: `Escena 3 · Drop`, live2: `Salida Art-Net activa · 120 BPM`,
+  howH: `Luces encendidas en tres pasos`, howP: `No hace falta saber de consolas. Coloca los aparatos y pulsa una escena.`,
+  f1: `Coloca los aparatos`, f1d: `Arrastra aparatos de la biblioteca al plano de luces y la dirección DMX se asigna sola.`,
+  f2: `Crea escenas`, f2d: `Elige color e intensidad y añade una banda de mapeo de color para escenas con movimiento.`,
+  f3: `Pulsa y sale`, f3d: `Pulsa una escena en el panel de escenas y sale al momento por Art-Net o USB DMX.`,
+  num1: `modelos de aparatos incluidos (2.978 modos DMX)`, num2: `efectos de mapeo de color`, num3: `tipos de salida · Art-Net · USB DMX`,
+  featH: `Hecho para conciertos y rodajes`, featP: `Todo lo necesario, en una pantalla sencilla.`,
+  c1: `Biblioteca de aparatos`, c1d: `99 modelos de ARRI, Aputure, Astera, Nanlite y más, con los canales del manual.`,
+  c2: `Plano de luces`, c2d: `Colócalos donde están de verdad y selecciónalos con un recuadro o pasando por encima como un pincel.`,
+  c3: `Capas de escenas`, c3d: `Activa varias escenas y se mezclan según el orden de capas.`,
+  c4: `Mapeo de color`, c4d: `Coloca una banda y la luz fluye como un arcoíris, un scanner o un chase.`,
+  c5: `Show musical`, c5d: `Pon bloques de escena sobre la forma de onda y se ajustan al ritmo.`,
+  c6: `Pídelo con palabras`, c6d: `Escribe cosas como "principal 100 relleno 50" o "solo estrobo en la estrofa 2" y lo entiende.`,
+  c7: `Teclado · MIDI`, c7d: `Asigna cada botón y fader a una tecla o a teclas y faders MIDI.`,
+  c8: `Ayuda para rodajes`, c8d: `Te indica el estrobo que encaja con los fps de la cámara y el obturador sin parpadeo.`,
+  r1h: `Coloca escenas sobre la canción`, r1p: `Pon bloques de escena sobre la forma de onda y se ajustan al ritmo; si solapas pistas, se mezclan con fundido. También puedes pulsar teclas mientras suena la música para grabar bloques en directo.`,
+  r1a: `Detección de tempo · Tap tempo · Ajuste al ritmo`, r1b: `Divide partes con marcadores, ajusta la altura de onda y pistas`, r1c: `Extracción de letras, seguimiento de código de tiempo MIDI (MTC)`,
+  r2h: `Escríbelo y lo programa solo`, r2p: `Detecta las partes, el ritmo y el momento en que entra la voz, y crea escenas y bloques. Según la posición y la función de cada aparato, lo programa todo: build-up → estrobo → drop.`,
+  say1: `principal 100 relleno 50`, say2: `contras solo en blanco`, say3: `sin verde`, say4: `solo estrobo en la estrofa 2`, say5: `sin partes a oscuras`,
+  r2a: `Lo que entiende sale en verde; lo que no, en rojo`, r2b: `Los espacios dan igual`,
+  r3h: `Coloca una banda y la luz fluye`, r3p: `Pon una banda en el plano, fija su tamaño y ángulo, y los aparatos de dentro siguen el efecto. Elige qué aparatos afecta cada banda para mover contras y ambiente por separado.`,
+  r3a: `Mapeo de color · mapeo de intensidad, varias bandas superpuestas`, r3b: `Sincroniza con el ritmo, de ¼ de tiempo a 4 compases`, r3c: `Los aparatos colocados en círculo, con damero "circular"`,
+  r4h: `Aparatos: arrastrar y listo`, r4p: `Arrástralos de la biblioteca al plano y quedan patcheados ahí mismo. Avisa al instante de direcciones solapadas, y con la prueba de aparatos los enciendes uno a uno para comprobar.`,
+  r4a: `Universo · dirección DMX, aviso de solapes`, r4b: `Alineación en cuadrícula · fila · círculo`, r4c: `Un solo "fin de prueba" deja todos los aparatos como estaban`,
+  trH: `Porque no puede pararse en pleno show`, trP: `Pulido para dejarlo encendido en el bolo con total confianza.`,
+  t1s: `Sigue tras un cierre`, t1: `Recuperación`, t1d: `Si se cierra de golpe, al abrirlo recupera tu último trabajo tal cual. Aunque la pantalla se congele, la salida de luces sigue.`,
+  t2s: `Una copia en cada inicio`, t2: `Seguro de configuración`, t2d: `Guarda copia de la biblioteca de aparatos, efectos y dispositivos de salida en cada inicio. Conserva las últimas 30.`,
+  t3: `Guardado rápido`, t3d: `Sobrescribe directamente el archivo de show abierto. El show anterior se guarda en silencio como copia.`,
+  t4s: `Aunque esté horas encendido`, t4: `Ligero`, t4d: `Pensado para portátiles modestos y jornadas largas.`,
+  allH: `Todas las funciones`,
+  l1h: `Salida · Ajustes`, l1a: `Art-Net (LAN) · búsqueda automática de nodos`, l1b: `Compatible con Enttec DMX USB Pro · Open DMX`, l1c: `Varios universos · salida a varios dispositivos a la vez`, l1d: `Funciona sin internet`,
+  l2h: `Patch de aparatos`, l2a: `99 modelos · 2.978 modos DMX`, l2b: `Crea tus propios tipos de aparato`, l2c: `División en celdas (color por celda de panel LED)`, l2d: `Prueba de aparatos · encender uno a uno`,
+  l3h: `Escenas`, l3a: `Secuencias por pasos · fundido · espera`, l3b: `39 efectos de mapeo · efectos GIF`, l3c: `Capas 1 · 2 · 3 superpuestas`, l3d: `Edición en vista previa · ver salida real`,
+  l4h: `Directo`, l4a: `Intensidad · color · temperatura de color · estrobo por grupo`, l4b: `Flash · Full · Blackout · Master`, l4c: `Todos los botones asignables a teclado · MIDI`,
+  l5h: `Música`, l5a: `Línea de tiempo · detección de tempo · tap tempo`, l5b: `Grabación en directo · registro de tomas`, l5c: `Programación automática · mis peticiones · reacción a la letra`,
+  l6h: `Herramientas`, l6a: `Info del escenario (personas · cámaras · funciones)`, l6b: `Espacios (preajustes por lugar)`, l6c: `Ver niveles DMX · deshacer`,
+  inH: `Instala y regístrate con Google o Kakao`, inP: `Al registrarte tienes la versión de prueba (10 minutos de salida de luces por inicio). Cuando se confirma la compra se activa la versión completa, y las nuevas versiones se descargan solas.`,
+  st1: `Descargar`, st1d: `Pulsa [Descargar] arriba para obtener el instalador.`,
+  st2: `Ejecutar`, st2d: `Haz doble clic en el SparkleDMX-Setup.exe descargado.`,
+  st3: `Registro`, st3d: `🔑 En la activación de licencia, regístrate con <b>Google</b> o <b>Kakao</b>. Cuando se confirma la compra, se activa la versión completa.`,
+  st4: `Cambiar de PC`, st4d: `Un PC por cuenta. Para pasar a otro PC, libéralo en <a href="../account/">Mis PC</a>.`,
+  ssh: `Windows protegió su PC`, ssp: `Microsoft Defender SmartScreen impidió el inicio de una aplicación no reconocida.`, ssm: `Más información`, ssr: `Ejecutar de todas formas`, ssn: `No ejecutar`,
+  wh: `Si ves esta ventana, no pasa nada`, wp: `Aparece porque el programa es nuevo y Windows aún no lo conoce bien. Pulsa <b>[Más información]</b> y luego <b>[Ejecutar de todas formas]</b> para seguir con la instalación. Descarga el instalador solo desde esta página.`,
+  faqH: `Preguntas frecuentes`,
+  q1: `¿Funciona en sitios sin internet?`, a1: `Sí. Solo necesitas internet al registrarte y verificar la licencia la primera vez; después sigue funcionando sin conexión. La sesión se mantiene hasta que la cierres.`,
+  q2: `¿Con qué equipo se conecta a las luces?`, a2: `Nodos Art-Net (cable de red), interfaces compatibles con Enttec DMX USB Pro e interfaces compatibles con Open DMX (FTDI). Puedes usar varios a la vez.`,
+  q3: `Quiero usarlo en otro PC`, a3: `Un PC por cuenta. Inicia sesión en el nuevo PC con la misma cuenta de Google o Kakao, verás el nombre del PC vinculado ahora y, al pulsar [Desvincular y usar en este PC], se traslada. También puedes liberarlo antes en <a href="../account/">Mis PC</a>.`,
+  q4: `Nuestro aparato no está en la biblioteca`, a4: `Puedes crear tu propio tipo de aparato. Solo introduce el orden de canales del manual.`,
+  q5: `¿Y si el programa se cierra en pleno show?`, a5: `Aunque la pantalla se congele, la salida de luces sigue, y al volver a abrirlo recupera tu último trabajo. Durante el show, las nuevas versiones solo preguntan y se aplican al cerrar.`,
+  q6: `¿En qué PC funciona?`, a6: `En Windows 10 · 11 (64 bits). No es compatible con Mac.`,
+  fH: `Iluminación de escenario con un portátil`, fP: `Descárgalo ahora y enciende tu primera escena.`,
+  dl2: `Descargar<small>Windows 10 · 11</small>`, acBtn: `Mis PC`, ftAll: `Todas las versiones`, ftPriv: `Política de privacidad (en coreano)`
+};
+var PT = {
+  brand: `SparkleDMX`, nav1: `Como funciona`, nav2: `Recursos`, nav3: `Confiabilidade`, nav4: `Instalar`, nav5: `Perguntas`, navac: `Meus PCs`, navdl: `Baixar`,
+  badge: `Windows 10 · 11 · Funciona sem internet`,
+  h1: `Um notebook,<br><span class="gold">uma mesa de luz completa</span>`,
+  lead: `Cadastre seus refletores, escolha no plano de luz, crie cenas e mande para a saída na hora. Coloque uma música e ele monta sozinho um show de luz seguindo as partes e as batidas; entende até pedidos escritos com suas palavras.`,
+  dl1: `Baixar<small>Instalador para Windows</small>`, howBtn: `Como usar?`,
+  note: `v1.4.29 · O programa se atualiza sozinho para novas versões`,
+  live1: `Cena 3 · Drop`, live2: `Saída Art-Net ativa · 120 BPM`,
+  howH: `Luz acesa em três passos`, howP: `Não precisa entender de mesa de luz. Posicione os refletores e toque numa cena.`,
+  f1: `Posicione os refletores`, f1d: `Arraste refletores da biblioteca para o plano de luz e o endereço DMX já fica definido.`,
+  f2: `Crie cenas`, f2d: `Escolha cor e intensidade e adicione uma faixa de mapeamento de cor para cenas com movimento.`,
+  f3: `Toque e sai`, f3d: `Toque numa cena no painel de cenas e ela sai na hora via Art-Net ou USB DMX.`,
+  num1: `modelos de refletores incluídos (2.978 modos DMX)`, num2: `efeitos de mapeamento de cor`, num3: `tipos de saída · Art-Net · USB DMX`,
+  featH: `Feito para shows e sets de filmagem`, featP: `Tudo o que você precisa, numa tela simples.`,
+  c1: `Biblioteca de refletores`, c1d: `99 modelos de ARRI, Aputure, Astera, Nanlite e outros, com canais conforme o manual.`,
+  c2: `Plano de luz`, c2d: `Posicione como no palco real e selecione com um retângulo ou passando por cima como um pincel.`,
+  c3: `Cenas em camadas`, c3d: `Ative várias cenas e elas se misturam na ordem das camadas.`,
+  c4: `Mapeamento de cor`, c4d: `Coloque uma faixa e a luz corre como arco-íris, scanner ou chase.`,
+  c5: `Show musical`, c5d: `Coloque blocos de cena sobre a forma de onda e eles se encaixam na batida.`,
+  c6: `Peça com palavras`, c6d: `Escreva coisas como "principal 100 preenchimento 50" ou "só strobo no verso 2" e ele entende.`,
+  c7: `Teclado · MIDI`, c7d: `Associe cada botão e fader a uma tecla ou a teclas e faders MIDI.`,
+  c8: `Ajudante de filmagem`, c8d: `Mostra o strobo que combina com o fps da câmera e o obturador sem flicker.`,
+  r1h: `Coloque cenas sobre a música`, r1p: `Coloque blocos de cena na forma de onda e eles se encaixam na batida; sobreponha faixas e elas se misturam com fade. Também dá para tocar teclas enquanto a música roda e gravar blocos ao vivo.`,
+  r1a: `Detecção de batida · Tap tempo · Encaixar na batida`, r1b: `Divida partes com marcadores, ajuste a altura da onda e das faixas`, r1c: `Extração de letra, acompanha timecode MIDI (MTC)`,
+  r2h: `Escreva e ele programa sozinho`, r2p: `Encontra as partes da música, as batidas e o momento em que a voz entra, e cria cenas e blocos. Pela posição e função de cada refletor, programa tudo: build-up → strobo → drop.`,
+  say1: `principal 100 preenchimento 50`, say2: `contras só em branco`, say3: `sem verde`, say4: `só strobo no verso 2`, say5: `sem partes no escuro`,
+  r2a: `O que ele entende fica verde; o que não entende, vermelho`, r2b: `Tanto faz como você usa os espaços`,
+  r3h: `Coloque uma faixa e a luz corre`, r3p: `Coloque uma faixa no plano de luz, defina tamanho e ângulo, e os refletores dentro dela seguem o efeito. Escolha quais refletores cada faixa controla para mover contras e ambiente separadamente.`,
+  r3a: `Mapeamento de cor · de intensidade, várias faixas sobrepostas`, r3b: `Sincronize com a batida, de ¼ de tempo a 4 compassos`, r3c: `Refletores em círculo ganham o xadrez "circular"`,
+  r4h: `Refletores: é só arrastar e soltar`, r4p: `Arraste da biblioteca para o plano de luz e ele já fica patcheado ali. Endereços sobrepostos são avisados na hora, e o teste de refletores acende um por um para conferir.`,
+  r4a: `Universo · endereço DMX, aviso de sobreposição`, r4b: `Alinhamento em grade · linha · círculo`, r4c: `Um só "fim do teste" volta todos os refletores ao normal`,
+  trH: `Porque não pode parar no meio do show`, trP: `Lapidado para você deixar ligado no evento com confiança.`,
+  t1s: `Continua depois de travar`, t1: `Recuperação`, t1d: `Se fechar de repente, na próxima abertura ele recupera seu último trabalho do jeito que estava. Mesmo se a tela congelar, a saída de luz continua.`,
+  t2s: `Uma cópia a cada abertura`, t2: `Seguro de configuração`, t2d: `Faz backup da biblioteca de refletores, efeitos e dispositivos de saída a cada abertura. Guarda os 30 mais recentes.`,
+  t3: `Salvar na hora`, t3d: `Salva direto por cima do arquivo de show aberto. O show de antes fica guardado em backup, sem alarde.`,
+  t4s: `Mesmo ligado por horas`, t4: `Leve`, t4d: `Feito pensando em notebooks simples e longos dias de evento.`,
+  allH: `Todos os recursos`,
+  l1h: `Saída · Configuração`, l1a: `Art-Net (rede) · busca automática de nodes`, l1b: `Compatível com Enttec DMX USB Pro · Open DMX`, l1c: `Vários universos · saída para vários dispositivos ao mesmo tempo`, l1d: `Funciona sem internet`,
+  l2h: `Patch de refletores`, l2a: `99 modelos · 2.978 modos DMX`, l2b: `Crie seus próprios tipos de refletor`, l2c: `Divisão em células (cor por célula do painel LED)`, l2d: `Teste de refletores · acender um por um`,
+  l3h: `Cenas`, l3a: `Sequências em passos · fade · espera`, l3b: `39 efeitos de mapeamento · efeitos GIF`, l3c: `Camadas 1 · 2 · 3 sobrepostas`, l3d: `Edição na prévia · ver saída real`,
+  l4h: `Ao vivo`, l4a: `Intensidade · cor · temperatura de cor · strobo por grupo`, l4b: `Flash · Full · Blackout · Master`, l4c: `Todos os botões associáveis a teclado · MIDI`,
+  l5h: `Música`, l5a: `Linha do tempo · detecção de batida · tap tempo`, l5b: `Gravação ao vivo · registro de takes`, l5c: `Programação automática · meus pedidos · reação à letra`,
+  l6h: `Ferramentas`, l6a: `Info do palco (pessoas · câmeras · funções)`, l6b: `Espaços (predefinições por local)`, l6c: `Ver níveis DMX · desfazer`,
+  inH: `Instale e cadastre-se com Google ou Kakao`, inP: `É só se cadastrar para usar a versão de teste (10 minutos de saída de luz por abertura). Quando a compra é confirmada, a versão completa é ativada, e as novas versões são baixadas sozinhas.`,
+  st1: `Baixar`, st1d: `Clique em [Baixar] acima para obter o instalador.`,
+  st2: `Executar`, st2d: `Dê um clique duplo no SparkleDMX-Setup.exe baixado.`,
+  st3: `Cadastro`, st3d: `🔑 Na ativação da licença, cadastre-se com <b>Google</b> ou <b>Kakao</b>. Quando a compra é confirmada, a versão completa é ativada.`,
+  st4: `Trocar de PC`, st4d: `Um PC por conta. Para passar para outro PC, libere em <a href="../account/">Meus PCs</a>.`,
+  ssh: `O Windows protegeu o computador`, ssp: `O Microsoft Defender SmartScreen impediu que um aplicativo desconhecido fosse iniciado.`, ssm: `Mais informações`, ssr: `Executar assim mesmo`, ssn: `Não executar`,
+  wh: `Tudo bem se aparecer esta janela`, wp: `Ela aparece porque o programa é novo e o Windows ainda não o conhece bem. Clique em <b>[Mais informações]</b> e depois em <b>[Executar assim mesmo]</b> para continuar a instalação. Baixe o instalador somente por esta página.`,
+  faqH: `Perguntas frequentes`,
+  q1: `Funciona em locais sem internet?`, a1: `Sim. A internet só é necessária no primeiro cadastro e na verificação da licença; depois ele continua funcionando offline. Você fica conectado até sair da conta.`,
+  q2: `Com que equipamento ele se conecta às luzes?`, a2: `Nodes Art-Net (cabo de rede), interfaces compatíveis com Enttec DMX USB Pro e interfaces compatíveis com Open DMX (FTDI). Dá para usar vários ao mesmo tempo.`,
+  q3: `Quero usar em outro PC`, a3: `Um PC por conta. Entre no novo PC com a mesma conta Google ou Kakao, você verá o nome do PC vinculado agora e, ao clicar em [Desvincular e usar neste PC], ele é transferido. Você também pode liberar antes em <a href="../account/">Meus PCs</a>.`,
+  q4: `Nosso refletor não está na biblioteca`, a4: `Você pode criar seu próprio tipo de refletor. Basta preencher a ordem dos canais conforme o manual.`,
+  q5: `E se o programa fechar no meio do show?`, a5: `Mesmo com a tela congelada, a saída de luz continua, e ao abrir de novo ele recupera seu último trabalho. Durante o show, novas versões só perguntam e são aplicadas quando você fecha o programa.`,
+  q6: `Em quais PCs funciona?`, a6: `Windows 10 · 11 (64 bits). Não há suporte para Mac.`,
+  fH: `Luz de palco com um notebook`, fP: `Baixe agora e acenda sua primeira cena.`,
+  dl2: `Baixar<small>Windows 10 · 11</small>`, acBtn: `Meus PCs`, ftAll: `Todas as versões`, ftPriv: `Política de privacidade (em coreano)`
+};
+var DE = {
+  brand: `SparkleDMX`, nav1: `So geht's`, nav2: `Funktionen`, nav3: `Zuverlässigkeit`, nav4: `Installation`, nav5: `FAQ`, navac: `Meine PCs`, navdl: `Download`,
+  badge: `Windows 10 · 11 · Läuft offline`,
+  h1: `Ein Laptop,<br><span class="gold">ein komplettes Lichtpult</span>`,
+  lead: `Scheinwerfer anlegen, im Bühnenplan auswählen, Szenen bauen und sofort ausgeben. Einen Song laden, und die Lichtshow entsteht passend zu Songteilen und Beats – sogar Wünsche in normalen Worten werden verstanden.`,
+  dl1: `Download<small>Windows-Installer</small>`, howBtn: `Wie funktioniert's?`,
+  note: `v1.4.29 · Das Programm aktualisiert sich selbst`,
+  live1: `Szene 3 · Drop`, live2: `Art-Net-Ausgabe läuft · 120 BPM`,
+  howH: `In drei Schritten ist Licht an`, howP: `Keine Pult-Kenntnisse nötig. Scheinwerfer platzieren, Szene antippen.`,
+  f1: `Scheinwerfer platzieren`, f1d: `Scheinwerfer aus der Bibliothek in den Bühnenplan ziehen – die DMX-Adresse wird gleich mit vergeben.`,
+  f2: `Szenen bauen`, f2d: `Farbe und Helligkeit wählen und mit einem Color-Mapping-Band bewegte Szenen erstellen.`,
+  f3: `Antippen, ausgeben`, f3d: `Szene im Szenen-Board antippen, und sie geht sofort über Art-Net oder USB DMX raus.`,
+  num1: `integrierte Scheinwerfermodelle (2.978 DMX-Modi)`, num2: `Color-Mapping-Effekte`, num3: `Ausgabearten · Art-Net · USB DMX`,
+  featH: `Für Live-Shows und Drehsets`, featP: `Alles, was man braucht – auf einer einfachen Oberfläche.`,
+  c1: `Scheinwerfer-Bibliothek`, c1d: `99 Modelle von ARRI, Aputure, Astera, Nanlite und mehr, mit Kanälen laut Handbuch.`,
+  c2: `Bühnenplan`, c2d: `Wie in echt platzieren und per Rahmen oder wie mit einem Pinsel darüberstreichen auswählen.`,
+  c3: `Szenen überlagern`, c3d: `Mehrere Szenen aktivieren – sie mischen sich in Layer-Reihenfolge.`,
+  c4: `Color Mapping`, c4d: `Ein Band setzen, und das Licht fließt als Regenbogen, Scanner oder Chase.`,
+  c5: `Musikshow`, c5d: `Szenenblöcke auf die Wellenform legen – sie rasten am Beat ein.`,
+  c6: `Wünsche in Worten`, c6d: `Einfach „Führung 100 Aufhellung 50“ oder „nur Strobe in Strophe 2“ schreiben – wird verstanden.`,
+  c7: `Tastatur · MIDI`, c7d: `Jeden Button und Fader auf eine Taste oder MIDI-Tasten und -Fader legen.`,
+  c8: `Dreh-Assistent`, c8d: `Zeigt Strobe-Raten passend zu den fps der Kamera und flimmerfreie Shutter-Werte.`,
+  r1h: `Szenen auf den Song legen`, r1p: `Szenenblöcke auf die Wellenform legen, und sie rasten am Beat ein; überlappende Spuren werden per Fade gemischt. Man kann auch zur laufenden Musik Tasten drücken und Blöcke live setzen.`,
+  r1a: `Beat-Erkennung · Tap Tempo · Am Beat einrasten`, r1b: `Songteile mit Markern trennen, Höhe von Wellenform und Spuren anpassen`, r1c: `Songtext-Extraktion, MIDI-Timecode (MTC) folgen`,
+  r2h: `Beschreiben – die Show baut sich selbst`, r2p: `Erkennt Songteile, Beats und den Einsatz des Gesangs und erstellt daraus Szenen und Blöcke. Anhand von Position und Rolle jedes Scheinwerfers programmiert es alles von Build-up → Strobe → Drop.`,
+  say1: `Führung 100 Aufhellung 50`, say2: `Gegenlicht nur weiß`, say3: `kein Grün`, say4: `nur Strobe in Strophe 2`, say5: `ohne Blackout-Stellen`,
+  r2a: `Verstandenes wird grün, Unverstandenes rot markiert`, r2b: `Leerzeichen sind egal`,
+  r3h: `Band setzen, Licht fließt`, r3p: `Ein Band in den Bühnenplan legen, Größe und Winkel festlegen, und die Scheinwerfer darin folgen dem Effekt. Pro Band die betroffenen Scheinwerfer wählen, um Gegenlicht und Atmo getrennt zu bewegen.`,
+  r3a: `Farb-Mapping · Helligkeits-Mapping, mehrere Bänder überlagern`, r3b: `Beat-synchron von ¼ Schlag bis 4 Takte`, r3c: `Kreisförmig platzierte Scheinwerfer mit „Kreis“-Checker`,
+  r4h: `Scheinwerfer: einfach reinziehen`, r4p: `Aus der Bibliothek in den Bühnenplan ziehen, und schon ist er an dieser Stelle gepatcht. Doppelte Adressen werden sofort gemeldet, und mit dem Scheinwerfertest prüft man jeden einzeln.`,
+  r4a: `Universum · DMX-Adresse, Warnung bei Überschneidung`, r4b: `Ausrichten im Raster · in Reihe · im Kreis`, r4c: `Ein Klick auf „Test beenden“ setzt alle Scheinwerfer zurück`,
+  trH: `Weil mitten in der Show nichts hängen darf`, trP: `Ausgefeilt, damit man es vor Ort mit gutem Gefühl laufen lassen kann.`,
+  t1s: `Weiter nach Absturz`, t1: `Wiederherstellung`, t1d: `Schließt es plötzlich, wird beim nächsten Start die letzte Arbeit genau so wiederhergestellt. Selbst wenn der Bildschirm einfriert, läuft die Lichtausgabe weiter.`,
+  t2s: `Ein Satz pro Start`, t2: `Setup-Versicherung`, t2d: `Sichert Scheinwerfer-Bibliothek, Effekte und Ausgabegeräte bei jedem Start. Die letzten 30 bleiben erhalten.`,
+  t3: `Sofort speichern`, t3d: `Speichert direkt in die geöffnete Showdatei. Der vorherige Stand wird still im Hintergrund gesichert.`,
+  t4s: `Auch nach Stunden`, t4: `Leichtgewichtig`, t4d: `Gebaut für schwächere Laptops und lange Tage vor Ort.`,
+  allH: `Alle Funktionen`,
+  l1h: `Ausgabe · Einstellungen`, l1a: `Art-Net (LAN) · automatische Node-Suche`, l1b: `Kompatibel mit Enttec DMX USB Pro · Open DMX`, l1c: `Mehrere Universen · Ausgabe an mehrere Geräte gleichzeitig`, l1d: `Läuft offline`,
+  l2h: `Scheinwerfer-Patch`, l2a: `99 Modelle · 2.978 DMX-Modi`, l2b: `Eigene Scheinwerfertypen anlegen`, l2c: `Zellen aufteilen (Farbe pro LED-Panel-Zelle)`, l2d: `Scheinwerfertest · einzeln einschalten`,
+  l3h: `Szenen`, l3a: `Step-Sequenzen · Fade · Hold`, l3b: `39 Mapping-Effekte · GIF-Effekte`, l3c: `Layer 1 · 2 · 3 überlagern`, l3d: `In der Vorschau bearbeiten · echte Ausgabe ansehen`,
+  l4h: `Live`, l4a: `Helligkeit · Farbe · Farbtemperatur · Strobe pro Gruppe`, l4b: `Flash · Full · Blackout · Master`, l4c: `Alle Buttons auf Tastatur · MIDI legbar`,
+  l5h: `Musik`, l5a: `Timeline · Beat-Erkennung · Tap Tempo`, l5b: `Live-Aufnahme · Take-Protokoll`, l5c: `Auto-Setup · eigene Wünsche · Reaktion auf Songtext`,
+  l6h: `Werkzeuge`, l6a: `Bühneninfo (Personen · Kameras · Rollen)`, l6b: `Räume (Voreinstellungen pro Location)`, l6c: `DMX-Pegel ansehen · Rückgängig`,
+  inH: `Installieren und mit Google oder Kakao registrieren`, inP: `Nach der Registrierung läuft die Testversion (10 Minuten Lichtausgabe pro Start). Sobald der Kauf bestätigt ist, wird die Vollversion freigeschaltet; neue Versionen kommen automatisch.`,
+  st1: `Herunterladen`, st1d: `Oben auf [Download] klicken und den Installer laden.`,
+  st2: `Ausführen`, st2d: `Die geladene SparkleDMX-Setup.exe doppelklicken.`,
+  st3: `Registrieren`, st3d: `🔑 In der Lizenzaktivierung mit <b>Google</b> oder <b>Kakao</b> registrieren. Sobald der Kauf bestätigt ist, wird die Vollversion aktiv.`,
+  st4: `PC wechseln`, st4d: `Ein PC pro Konto. Für einen anderen PC die Verknüpfung unter <a href="../account/">Meine PCs</a> lösen.`,
+  ssh: `Der Computer wurde durch Windows geschützt`, ssp: `Von Microsoft Defender SmartScreen wurde der Start einer unbekannten App verhindert.`, ssm: `Weitere Informationen`, ssr: `Trotzdem ausführen`, ssn: `Nicht ausführen`,
+  wh: `Dieses Fenster ist kein Problem`, wp: `Es erscheint, weil das Programm neu ist und Windows es noch nicht gut kennt. Auf <b>[Weitere Informationen]</b> und dann auf <b>[Trotzdem ausführen]</b> klicken, um die Installation fortzusetzen. Den Installer bitte nur von dieser Seite laden.`,
+  faqH: `Häufige Fragen`,
+  q1: `Funktioniert es auch an Orten ohne Internet?`, a1: `Ja. Internet braucht es nur bei der ersten Registrierung und Lizenzprüfung, danach läuft es dauerhaft offline. Man bleibt angemeldet, bis man sich abmeldet.`,
+  q2: `Womit wird es mit den Scheinwerfern verbunden?`, a2: `Mit Art-Net-Nodes (Netzwerkkabel), Enttec-DMX-USB-Pro-kompatiblen Interfaces und Open-DMX-(FTDI)-kompatiblen Interfaces. Mehrere gleichzeitig sind möglich.`,
+  q3: `Ich möchte es auf einem anderen PC nutzen`, a3: `Ein PC pro Konto. Auf dem neuen PC mit demselben Google- oder Kakao-Konto anmelden; dann wird der Name des aktuell verknüpften PCs angezeigt, und mit [Verknüpfung lösen und auf diesem PC nutzen] zieht es um. Man kann die Verknüpfung auch vorab unter <a href="../account/">Meine PCs</a> lösen.`,
+  q4: `Unser Scheinwerfer fehlt in der Bibliothek`, a4: `Eigene Scheinwerfertypen lassen sich anlegen. Einfach die Kanalreihenfolge laut Handbuch eintragen.`,
+  q5: `Was, wenn das Programm mitten in der Show schließt?`, a5: `Selbst wenn der Bildschirm einfriert, läuft die Lichtausgabe weiter, und beim Neustart wird die letzte Arbeit wiederhergestellt. Neue Versionen fragen während der Show nur nach und werden beim Beenden installiert.`,
+  q6: `Auf welchen PCs läuft es?`, a6: `Auf Windows 10 · 11 (64 Bit). Mac wird nicht unterstützt.`,
+  fH: `Bühnenlicht mit einem Laptop`, fP: `Jetzt laden und die erste Szene einschalten.`,
+  dl2: `Download<small>Windows 10 · 11</small>`, acBtn: `Meine PCs`, ftAll: `Alle Versionen`, ftPriv: `Datenschutzerklärung (Koreanisch)`
+};
+var T = { ko: KO, en: EN, ja: JA, zh: ZH, es: ES, pt: PT, de: DE };
+var TITLE = { ko: '스파클 DMX — PC로 하는 DMX 조명 컨트롤', en: 'SparkleDMX — DMX lighting control on your PC', ja: 'SparkleDMX — PC で DMX 照明コントロール', zh: 'SparkleDMX — 用电脑控制 DMX 灯光', es: 'SparkleDMX — Control de iluminación DMX en tu PC', pt: 'SparkleDMX — Controle de luz DMX no seu PC', de: 'SparkleDMX — DMX-Lichtsteuerung am PC' };
+var lang = skDetect();
+function apply() {
+  var d = T[lang] || EN;
+  document.documentElement.lang = lang;
+  document.title = TITLE[lang] || TITLE.en;
+  document.querySelectorAll('[data-t]').forEach(function (e) { var k = e.getAttribute('data-t'); if (d[k] != null) e.innerHTML = d[k]; });
+  skLinks(lang);
+}
+skPicker(document.getElementById('lang'), lang, function (l) { lang = l; apply(); });
+apply();
+// 다운로드: 언제나 최신 설치 파일
+var DL = 'https://github.com/sparklekorea/dmx-pc/releases/latest/download/SparkleDMX-Setup.exe';
+document.querySelectorAll('.dl').forEach(function (a) { a.href = DL; });
+// 스크롤하면 살짝 떠오르기
+var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+  es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+}, { threshold: .12 }) : null;
+document.querySelectorAll('.rv').forEach(function (el) { io ? io.observe(el) : el.classList.add('on'); });
+// 컬러 맵핑 그림: 조명 판 위로 띠가 박자에 맞춰 흐른다
+(function () {
+  var stops = [[255, 79, 184], [154, 107, 255], [60, 210, 255], [231, 201, 137]];
+  function grad(x) {
+    x = ((x % 1) + 1) % 1;
+    var p = x * stops.length, i = Math.floor(p), k = p - i;
+    var a = stops[i % stops.length], b = stops[(i + 1) % stops.length];
+    return a.map(function (v, j) { return v + (b[j] - v) * k; });
+  }
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rig = [];
+  for (var r = 0; r < 6; r++) for (var c = 0; c < 12; c++) rig.push({ x: 0.04 + c * 0.08, y: 0.07 + r * 0.15, w: 0.06, h: 0.11, c: c, r: r });
+  var cv = document.getElementById('map-pic'), g = cv.getContext('2d');
+  function draw(ms) {
+    var t = (ms / 1000) * 2, W = cv.width, H = cv.height;
+    g.fillStyle = '#101117'; g.fillRect(0, 0, W, H);
+    g.fillStyle = 'rgba(255,255,255,0.05)';
+    for (var x = 12; x < W; x += 24) for (var y = 12; y < H; y += 24) g.fillRect(x, y, 2, 2);
+    rig.forEach(function (f) {
+      var x0 = f.c / 12 + f.r * 0.04;
+      var rgb = grad(x0 - t / 6);
+      var lv = 0.25 + 0.75 * Math.max(0, Math.sin((x0 - t / 4) * Math.PI * 2));
+      var col = 'rgba(' + rgb.map(Math.round).join(',') + ',' + (0.1 + lv * 0.9) + ')';
+      g.shadowColor = col; g.shadowBlur = lv * 20; g.fillStyle = col;
+      g.beginPath(); g.roundRect(f.x * W, f.y * H, f.w * W, f.h * H, 6); g.fill();
+      g.shadowBlur = 0; g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 1.5; g.stroke();
+    });
+    g.strokeStyle = 'rgba(231,201,137,0.75)'; g.setLineDash([8, 6]); g.lineWidth = 2;
+    g.strokeRect(W * 0.025, H * 0.04, W * 0.95, H * 0.92); g.setLineDash([]);
+  }
+  if (still) return draw(1500);
+  (function loop(ms) { draw(ms || 0); requestAnimationFrame(loop); })();
+})();
+</script>
+</body>
+</html>
