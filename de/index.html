@@ -109,6 +109,20 @@ section{padding:90px 0;position:relative}
 .sec-h h2{margin:8px 0 10px;font-size:clamp(26px,3.6vw,38px);letter-spacing:-.8px;line-height:1.25}
 .sec-h p{margin:0;color:var(--muted)}
 
+/* 케이스 3D */
+.case3d{max-width:980px;margin:-20px auto 40px;text-align:center}
+.case-stage{position:relative;height:clamp(280px,44vw,440px);border-radius:24px;background:radial-gradient(60% 70% at 50% 45%,rgba(231,201,137,.10),rgba(231,201,137,0) 70%);touch-action:pan-y;cursor:grab;overflow:hidden}
+.case-stage.grab{cursor:grabbing}
+.case-stage canvas{display:block;width:100%;height:100%}
+.case-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13.5px;color:var(--muted)}
+.case-sw{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:6px}
+.case-sw button{font:inherit;font-size:13.5px;color:var(--text);background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:6px 14px 6px 8px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.case-sw button:hover{border-color:var(--line)}
+.case-sw button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.case-sw button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.case-sw i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+.case-hint{display:block;margin-top:8px;font-size:12.5px;color:var(--muted)}
+
 /* 3단계 흐름 */
 .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:980px;margin:0 auto}
 .fl{position:relative;text-align:center;padding:30px 22px 26px;border:1px solid var(--line2);border-radius:20px;background:var(--card)}
@@ -261,6 +275,15 @@ footer a{color:var(--muted);text-decoration:underline}
 </div></header>
 
 <section id="how" class="alt"><div class="wrap">
+  <div class="case3d rv">
+    <div id="caseStage" class="case-stage" aria-label="SPARKLE KOREA DMX4 3D"><div class="case-msg" data-t="caseLoad">3D 불러오는 중…</div></div>
+    <div class="case-sw" role="group" aria-label="color">
+      <button type="button" data-c="black" aria-pressed="true"><i style="background:#17171a"></i><span data-t="caseBlack">블랙</span></button>
+      <button type="button" data-c="white" aria-pressed="false"><i style="background:#ecebe6"></i><span data-t="caseWhite">화이트</span></button>
+      <button type="button" data-c="gold" aria-pressed="false"><i style="background:#c8a45e"></i><span data-t="caseGold">골드</span></button>
+    </div>
+    <small class="case-hint" data-t="caseHint">끌어서 돌려 보세요</small>
+  </div>
   <div class="sec-h rv"><small>HOW IT WORKS</small><h2 data-t="howH">세 단계면 불이 켜져요</h2><p data-t="howP">콘솔을 몰라도 돼요. 조명을 놓고, 장면을 누르면 돼요.</p></div>
   <div class="flow rv">
     <div class="fl"><div class="em">💡</div><b data-t="f1">조명 놓기</b><span data-t="f1d">라이브러리에서 조명을 배치도로 끌어 놓으면 DMX 주소까지 정해져요.</span></div>
@@ -474,6 +497,7 @@ var EN = {
   note: `v1.4.29 · The program updates itself to new versions`,
   live1: `Scene 3 · Drop`, live2: `Art-Net output on · 120 BPM`,
   howH: `Lights on in three steps`, howP: `No console experience needed. Place your fixtures and tap a scene.`,
+  caseBlack: `Black`, caseWhite: `White`, caseGold: `Gold`, caseHint: `Drag to rotate`, caseLoad: `Loading 3D…`,
   f1: `Place fixtures`, f1d: `Drag fixtures from the library onto the stage plot and the DMX address is set for you.`,
   f2: `Build scenes`, f2d: `Pick color and intensity, then add a color-mapping band for scenes that move.`,
   f3: `Tap to output`, f3d: `Tap a scene on the scene board and it goes straight out over Art-Net or USB DMX.`,
@@ -534,6 +558,7 @@ var JA = {
   note: `v1.4.29 · 新しいバージョンはプログラムが自動で更新します`,
   live1: `シーン 3 · ドロップ`, live2: `Art-Net 出力中 · 120 BPM`,
   howH: `3ステップで明かりがつきます`, howP: `照明卓を知らなくても大丈夫。灯体を置いて、シーンを押すだけ。`,
+  caseBlack: `ブラック`, caseWhite: `ホワイト`, caseGold: `ゴールド`, caseHint: `ドラッグで回せます`, caseLoad: `3D を読み込み中…`,
   f1: `灯体を置く`, f1d: `ライブラリから配置図へドラッグすると、DMX アドレスまで自動で決まります。`,
   f2: `シーンを作る`, f2d: `色と明るさを選び、カラーマッピングの帯を重ねて動きのあるシーンに。`,
   f3: `押せば出力`, f3d: `シーンボードで押すと、Art-Net・USB DMX ですぐに出力されます。`,
@@ -594,6 +619,7 @@ var ZH = {
   note: `v1.4.29 · 程序会自动更新到新版本`,
   live1: `场景 3 · Drop`, live2: `Art-Net 输出中 · 120 BPM`,
   howH: `三步就能亮灯`, howP: `不懂灯控台也没关系。放好灯具，点一下场景就行。`,
+  caseBlack: `黑色`, caseWhite: `白色`, caseGold: `金色`, caseHint: `拖动即可旋转`, caseLoad: `正在加载 3D…`,
   f1: `放置灯具`, f1d: `把灯具从灯库拖到灯位图上，DMX 地址也会自动设好。`,
   f2: `制作场景`, f2d: `选好颜色和亮度，再加上颜色映射带，做出动态场景。`,
   f3: `点击即输出`, f3d: `在场景面板上一点，就通过 Art-Net 或 USB DMX 立即输出。`,
@@ -654,6 +680,7 @@ var ES = {
   note: `v1.4.29 · El programa se actualiza solo a las nuevas versiones`,
   live1: `Escena 3 · Drop`, live2: `Salida Art-Net activa · 120 BPM`,
   howH: `Luces encendidas en tres pasos`, howP: `No hace falta saber de consolas. Coloca los aparatos y pulsa una escena.`,
+  caseBlack: `Negro`, caseWhite: `Blanco`, caseGold: `Dorado`, caseHint: `Arrastra para girar`, caseLoad: `Cargando 3D…`,
   f1: `Coloca los aparatos`, f1d: `Arrastra aparatos de la biblioteca al plano de luces y la dirección DMX se asigna sola.`,
   f2: `Crea escenas`, f2d: `Elige color e intensidad y añade una banda de mapeo de color para escenas con movimiento.`,
   f3: `Pulsa y sale`, f3d: `Pulsa una escena en el panel de escenas y sale al momento por Art-Net o USB DMX.`,
@@ -714,6 +741,7 @@ var PT = {
   note: `v1.4.29 · O programa se atualiza sozinho para novas versões`,
   live1: `Cena 3 · Drop`, live2: `Saída Art-Net ativa · 120 BPM`,
   howH: `Luz acesa em três passos`, howP: `Não precisa entender de mesa de luz. Posicione os refletores e toque numa cena.`,
+  caseBlack: `Preto`, caseWhite: `Branco`, caseGold: `Dourado`, caseHint: `Arraste para girar`, caseLoad: `Carregando 3D…`,
   f1: `Posicione os refletores`, f1d: `Arraste refletores da biblioteca para o plano de luz e o endereço DMX já fica definido.`,
   f2: `Crie cenas`, f2d: `Escolha cor e intensidade e adicione uma faixa de mapeamento de cor para cenas com movimento.`,
   f3: `Toque e sai`, f3d: `Toque numa cena no painel de cenas e ela sai na hora via Art-Net ou USB DMX.`,
@@ -774,6 +802,7 @@ var DE = {
   note: `v1.4.29 · Das Programm aktualisiert sich selbst`,
   live1: `Szene 3 · Drop`, live2: `Art-Net-Ausgabe läuft · 120 BPM`,
   howH: `In drei Schritten ist Licht an`, howP: `Keine Pult-Kenntnisse nötig. Scheinwerfer platzieren, Szene antippen.`,
+  caseBlack: `Schwarz`, caseWhite: `Weiß`, caseGold: `Gold`, caseHint: `Zum Drehen ziehen`, caseLoad: `3D wird geladen…`,
   f1: `Scheinwerfer platzieren`, f1d: `Scheinwerfer aus der Bibliothek in den Bühnenplan ziehen – die DMX-Adresse wird gleich mit vergeben.`,
   f2: `Szenen bauen`, f2d: `Farbe und Helligkeit wählen und mit einem Color-Mapping-Band bewegte Szenen erstellen.`,
   f3: `Antippen, ausgeben`, f3d: `Szene im Szenen-Board antippen, und sie geht sofort über Art-Net oder USB DMX raus.`,
@@ -877,6 +906,96 @@ document.querySelectorAll('.rv').forEach(function (el) { io ? io.observe(el) : e
   }
   if (still) return draw(1500);
   (function loop(ms) { draw(ms || 0); requestAnimationFrame(loop); })();
+})();
+</script>
+<script>
+// 케이스 3D: 화면 근처에 오면 불러오고, 안 보이면 멈춘다
+(function () {
+  var stage = document.getElementById('caseStage'); if (!stage) return;
+  var started = false;
+  function go() { if (started) return; started = true; run().catch(function (e) { var m = stage.querySelector('.case-msg'); if (m) m.textContent = '3D: ' + e.message; }); }
+  if ('IntersectionObserver' in window) { var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); go(); } }, { rootMargin: '400px' }); o.observe(stage); } else go();
+  async function run() {
+    var THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+    var W = function () { return stage.clientWidth; }, H = function () { return stage.clientHeight; };
+    var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(W(), H()); renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    stage.appendChild(renderer.domElement); var m = stage.querySelector('.case-msg'); if (m) m.remove();
+    var scene = new THREE.Scene(); var cam = new THREE.PerspectiveCamera(30, W() / H(), 1, 3000);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.6));
+    var key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(160, 260, 220); scene.add(key);
+    var rim = new THREE.DirectionalLight(0xffe2a8, 1.4); rim.position.set(-200, 120, -200); scene.add(rim);
+    var fill = new THREE.DirectionalLight(0xffffff, 0.8); fill.position.set(-180, 60, 200); scene.add(fill);
+    var THEMES = {
+      black: { body: [0x17171a, 0.55, 0.15], accent: [0xe7c989, 0.22, 0.95], text: '#e7c989', sub: '#8f8d86', feet: 0x0c0c0c },
+      white: { body: [0xecebe6, 0.45, 0.05], accent: [0xc9a35a, 0.25, 0.95], text: '#b38c45', sub: '#9a978e', feet: 0x2a2a2a },
+      gold: { body: [0xc8a45e, 0.32, 0.85], accent: [0x161616, 0.4, 0.3], text: '#1b1a17', sub: '#4a4030', feet: 0x141414 }
+    };
+    function rr(w, d, r) { var s = new THREE.Shape(), x = -w / 2, y = -d / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + d - r); s.quadraticCurveTo(x + w, y + d, x + w - r, y + d); s.lineTo(x + r, y + d); s.quadraticCurveTo(x, y + d, x, y + d - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; }
+    function rrPath(w, d, r) { var p = new THREE.Path(), x = -w / 2, y = -d / 2; p.moveTo(x + r, y); p.lineTo(x, y + r); p.lineTo(x, y + d - r); p.quadraticCurveTo(x, y + d, x + r, y + d); p.lineTo(x + w - r, y + d); p.quadraticCurveTo(x + w, y + d, x + w, y + d - r); p.lineTo(x + w, y + r); p.quadraticCurveTo(x + w, y, x + w - r, y); p.lineTo(x + r, y); return p; }
+    function up(g) { g.rotateX(-Math.PI / 2); return g; }
+    function tex(draw, w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); var t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+    var ringMat = new THREE.MeshStandardMaterial({ color: 0xcfcfd2, metalness: 1, roughness: 0.22 });
+    var holeMat = new THREE.MeshStandardMaterial({ color: 0x050505, roughness: 0.8 });
+    var shTex = tex(function (g) { var gr = g.createRadialGradient(256, 256, 20, 256, 256, 250); gr.addColorStop(0, 'rgba(0,0,0,0.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 512, 512); }, 512, 512);
+    var SP = 34, BD = 96, R = 12, BV = 3, WT = 2.5, BASEH = 35, LIDH = 6, FZ = BD / 2;
+    var root = null, theme = 'black';
+    function build() {
+      var T = THEMES[theme];
+      if (root) scene.remove(root); root = new THREE.Group(); scene.add(root);
+      var bodyMat = new THREE.MeshStandardMaterial({ color: T.body[0], roughness: T.body[1], metalness: T.body[2], side: THREE.DoubleSide });
+      var accent = new THREE.MeshStandardMaterial({ color: T.accent[0], roughness: T.accent[1], metalness: T.accent[2] });
+      var UX = [-1.5, -0.5, 0.5, 1.5].map(function (k) { return k * SP; }); var BW = Math.max(112, Math.ceil(2 * (1.5 * SP + 11.8 + WT + 1.5)));
+      var wallS = rr(BW - 2 * BV, BD - 2 * BV, R - BV); wallS.holes.push(rrPath(BW - 2 * WT - 2 * BV - 1, BD - 2 * WT - 2 * BV - 1, R - WT - BV));
+      var base = new THREE.Mesh(up(new THREE.ExtrudeGeometry(wallS, { depth: BASEH - 2 * BV, bevelEnabled: true, bevelThickness: BV, bevelSize: BV, bevelSegments: 6, curveSegments: 24 })), bodyMat); base.position.y = BV; root.add(base);
+      var fl = new THREE.Mesh(up(new THREE.ExtrudeGeometry(rr(BW - 8, BD - 8, R - 4), { depth: WT, bevelEnabled: false, curveSegments: 24 })), bodyMat); fl.position.y = 0.6; root.add(fl);
+      var seamS = rr(BW - 1.2, BD - 1.2, R - 0.6); seamS.holes.push(rrPath(BW - 6, BD - 6, R - 3));
+      var seam = new THREE.Mesh(up(new THREE.ExtrudeGeometry(seamS, { depth: 0.9, bevelEnabled: false, curveSegments: 24 })), accent); seam.position.y = BASEH - 0.45; root.add(seam);
+      var UY = WT + 16.5;
+      UX.forEach(function (x) {
+        var ring = new THREE.Mesh(new THREE.TorusGeometry(10, 1.4, 16, 48), ringMat); ring.position.set(x, UY, FZ + 0.6); root.add(ring);
+        var face = new THREE.Mesh(new THREE.CircleGeometry(9, 40), holeMat); face.position.set(x, UY, FZ + 0.3); root.add(face);
+        var led = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 0.6, 20), new THREE.MeshStandardMaterial({ color: 0x222222, emissive: 0xf0c060, emissiveIntensity: 1.8 })); led.rotation.x = Math.PI / 2; led.position.set(x, BASEH - 2.6, FZ + 0.3); root.add(led);
+      });
+      var nums = new THREE.Mesh(new THREE.PlaneGeometry(BW, 8), new THREE.MeshBasicMaterial({ transparent: true, map: tex(function (g) { g.fillStyle = T.text; g.font = '500 46px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; UX.forEach(function (x, i) { g.fillText(String(i + 1), BW * 5 + x * 10, 40); }); }, BW * 10, 80) })); nums.position.set(0, 4, FZ + 0.25); root.add(nums);
+      var rjh = new THREE.Mesh(new THREE.BoxGeometry(0.6, 13, 16), holeMat); rjh.position.set(-BW / 2 - 0.1, 15.3, -26); root.add(rjh);
+      var usbH = new THREE.Mesh(new THREE.CapsuleGeometry(1.6, 6, 6, 12), holeMat); usbH.rotation.x = Math.PI / 2; usbH.position.set(BW / 2 + 0.1, 15, -26); root.add(usbH);
+      var feetMat = new THREE.MeshStandardMaterial({ color: T.feet, roughness: 0.9 });
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (ab) { var f = new THREE.Mesh(new THREE.CylinderGeometry(5, 5, 1.6, 24), feetMat); f.position.set(ab[0] * (BW / 2 - 14), -0.8, ab[1] * 34); root.add(f); });
+      var lid = new THREE.Group(); lid.position.y = BASEH; root.add(lid);
+      var lidBody = new THREE.Mesh(up(new THREE.ExtrudeGeometry(rr(BW - 2 * BV, BD - 2 * BV, R - BV), { depth: LIDH - 2 * BV + 0.01, bevelEnabled: true, bevelThickness: BV, bevelSize: BV, bevelSegments: 6, curveSegments: 24 })), bodyMat); lidBody.position.y = BV; lid.add(lidBody);
+      var starS = new THREE.Shape(); [[12, 1.5], [14.3, 9.7], [22.5, 12], [14.3, 14.3], [12, 22.5], [9.7, 14.3], [1.5, 12], [9.7, 9.7]].forEach(function (p, i) { var X = (p[0] - 12) * 1.25, Y = (p[1] - 12) * 1.25; i ? starS.lineTo(X, Y) : starS.moveTo(X, Y); }); starS.closePath();
+      var star = new THREE.Mesh(up(new THREE.ExtrudeGeometry(starS, { depth: 1.2, bevelEnabled: true, bevelThickness: 0.6, bevelSize: 0.5, bevelSegments: 3 })), accent); star.position.set(0, LIDH + 0.1, -7); lid.add(star);
+      var tp = new THREE.Mesh(new THREE.PlaneGeometry(BW - 6, 90), new THREE.MeshBasicMaterial({ transparent: true, map: tex(function (g) { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = T.text; g.font = '500 50px sans-serif'; g.letterSpacing = '14px'; g.fillText('SPARKLE KOREA', (BW - 6) * 5 + 7, 580); g.fillStyle = T.sub; g.font = '400 24px sans-serif'; g.letterSpacing = '12px'; g.fillText('DMX4', (BW - 6) * 5 + 6, 645); }, (BW - 6) * 10, 900) })); tp.rotation.x = -Math.PI / 2; tp.position.y = LIDH + 0.05; lid.add(tp);
+      var shadow = new THREE.Mesh(new THREE.PlaneGeometry(BW * 1.9, 190), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; shadow.position.y = -1.7; root.add(shadow);
+      root.position.y = -(BASEH + LIDH) / 2;
+    }
+    build();
+    document.querySelectorAll('.case-sw [data-c]').forEach(function (b) {
+      b.onclick = function () { theme = b.getAttribute('data-c'); document.querySelectorAll('.case-sw [data-c]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); build(); };
+    });
+    var rx = 0.42, ry = -0.55, drag = null, idle = 0;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    stage.addEventListener('pointerdown', function (e) { drag = [e.clientX, e.clientY]; stage.setPointerCapture(e.pointerId); stage.classList.add('grab'); });
+    stage.addEventListener('pointermove', function (e) { if (!drag) return; ry -= (e.clientX - drag[0]) * 0.008; if (e.pointerType === 'mouse') rx = Math.max(-0.3, Math.min(1.35, rx + (e.clientY - drag[1]) * 0.008)); drag = [e.clientX, e.clientY]; idle = 0; });
+    function end() { drag = null; stage.classList.remove('grab'); }
+    stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+    var visible = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) loop(); }).observe(stage);
+    var running = false;
+    function loop() {
+      if (running) return; running = true;
+      (function f() {
+        if (!visible) { running = false; return; }
+        if (!drag && !reduce && ++idle > 90) ry += 0.0035;
+        var dist = 300 * Math.max(1, 1.45 / (W() / H()));
+        cam.position.set(dist * Math.sin(ry) * Math.cos(rx), dist * Math.sin(rx) + 10, dist * Math.cos(ry) * Math.cos(rx)); cam.lookAt(0, 0, 8);
+        renderer.render(scene, cam); requestAnimationFrame(f);
+      })();
+    }
+    loop();
+    new ResizeObserver(function () { renderer.setSize(W(), H()); cam.aspect = W() / H(); cam.updateProjectionMatrix(); }).observe(stage);
+  }
 })();
 </script>
 </body>
