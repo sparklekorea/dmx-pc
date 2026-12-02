@@ -234,6 +234,21 @@ footer a{color:var(--muted);text-decoration:underline}
   .btn{width:100%;justify-content:center}
   .live{transform:scale(.85);transform-origin:left bottom}
 }
+
+/* 실제 화면으로 따라 하기 (2026-12) */
+#guide .gd-note{margin:6px auto 0;max-width:720px;font-size:.88rem;color:var(--muted);text-align:center}
+#guide .gd-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+#guide .gd-card{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+#guide .gd-card img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+
+#guide .gd-card h3{margin:2px 0 0;font-size:1.12rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#guide .gd-tag{font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--gold)}
+#guide .gd-card ol{margin:0;padding-left:1.25em;color:var(--text);line-height:1.7;font-size:.95rem}
+#guide .gd-card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.6}
+#guide .gd-card .gd-more{margin-top:auto;display:inline-block;color:var(--gold2);font-weight:700;font-size:.95rem}
+#guide .gd-card .gd-more:hover{text-decoration:underline}
+@media (max-width:980px){#guide .gd-cards{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){#guide .gd-cards{grid-template-columns:1fr}}
 </style>
 </head>
 <body id="top">
@@ -295,6 +310,29 @@ footer a{color:var(--muted);text-decoration:underline}
     <div><b>3</b><span data-t="num3">출력 방식 · Art-Net · USB DMX</span></div>
   </div>
 </div></section>
+<section id="guide"><div class="wrap">
+<div class="sec-h rv"><small>STEP BY STEP</small><h2>실제 화면으로 따라 해 보세요</h2><p>프로그램을 직접 열어 한 단계씩 눌러 보며 찍은 화면이에요. 조명 연결부터 음악 쇼, 자동 조명까지 순서대로 보여 드려요.</p></div>
+<div class="gd-note rv">※ 조명 장비 없이 프로그램 화면만으로 확인했어요. 실제 조명이 켜지는 모습은 장비를 연결한 뒤 확인해 주세요. 사진의 빨간 번호는 블로그 글의 설명 순서와 같아요.</div>
+<div class="gd-cards">
+<div class="gd-card rv"><img src="shots/guide-patch.webp" alt="스파클DMX 조명 등록 화면: 조명 종류를 고르고 패치한 배치도" loading="lazy" width="960" height="600">
+<h3>조명 연결(패치)</h3>
+<ol><li>[조명 등록] 탭을 열고 조명 라이브러리를 펼쳐요</li><li>조명 종류를 고르고 갯수·이름을 넣어요</li><li>[패치]를 누르고 배치도에서 확인해요</li><li>DMX 채널 띠에서 주소를 한눈에 확인해요</li></ol>
+<p>주소가 이미 쓰는 번호와 겹치면 안내가 뜨고 [패치] 버튼이 눌리지 않아요.</p>
+<a class="gd-more" href="https://sobmh.tistory.com/category/%EC%8A%A4%ED%8C%8C%ED%81%B4%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/SparkleDMX" target="_blank" rel="noopener">블로그에서 자세히 보기 →</a></div>
+<div class="gd-card rv"><img src="shots/guide-music.webp" alt="스파클DMX 음악 쇼 화면: 타임라인에 장면 블록을 놓고 재생" loading="lazy" width="960" height="600">
+<h3>음악 쇼 만들기</h3>
+<ol><li>메인 화면에서 장면을 만들어요</li><li>[음악 쇼] 탭에서 음악을 불러와요</li><li>박자(BPM)를 찾아요</li><li>장면 블록을 트랙에 놓고 재생해요</li></ol>
+<p>재생하는 동안 지금 켜진 장면과 조명 미리보기가 바뀌어요.</p>
+<a class="gd-more" href="https://sobmh.tistory.com/category/%EC%8A%A4%ED%8C%8C%ED%81%B4%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/SparkleDMX" target="_blank" rel="noopener">블로그에서 자세히 보기 →</a></div>
+<div class="gd-card rv"><img src="shots/guide-auto.webp" alt="스파클DMX 자동 조명: 노래를 분석해 장면과 블록을 만든 결과" loading="lazy" width="960" height="600">
+<h3>자동 조명 만들기</h3>
+<ol><li>음악을 불러오고 [자동 셋팅]을 열어요</li><li>노래 분석 결과(박자·구간·조명 역할)를 확인해요</li><li>분위기를 고르고 요청을 말로 적어요</li><li>[만들기]를 누르고 타임라인 결과를 확인해요</li></ol>
+<p>마음에 안 들면 [🎲 다른 조합으로 다시 만들기]로 무늬와 색 조합을 바꿀 수 있어요.</p>
+<a class="gd-more" href="https://sobmh.tistory.com/category/%EC%8A%A4%ED%8C%8C%ED%81%B4%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/SparkleDMX" target="_blank" rel="noopener">블로그에서 자세히 보기 →</a></div>
+</div>
+<p class="gd-note rv" style="margin-top:26px">전체 화면 설명은 <a href="https://sobmh.tistory.com/255" target="_blank" rel="noopener" style="color:var(--gold2);text-decoration:underline">스파클DMX 소개 글</a>에 있어요.</p>
+</div></section>
+
 
 <section id="feat"><div class="wrap">
   <div class="sec-h rv"><small>FEATURES</small><h2 data-t="featH">공연과 촬영 현장을 위해</h2><p data-t="featP">필요한 건 다 넣고, 화면은 단순하게.</p></div>
@@ -418,7 +456,10 @@ footer a{color:var(--muted);text-decoration:underline}
     <details><summary data-t="q4">우리 조명이 라이브러리에 없어요</summary><p data-t="a4">조명 종류를 직접 만들 수 있어요. 채널 순서만 설명서대로 적으면 돼요.</p></details>
     <details><summary data-t="q5">공연 중에 프로그램이 꺼지면요?</summary><p data-t="a5">화면이 멈춰도 조명 출력은 계속 나가고, 다시 켜면 마지막 작업을 되살려요. 새 버전도 공연 중엔 묻기만 하고, 끌 때 적용돼요.</p></details>
     <details><summary data-t="q6">어떤 PC에서 되나요?</summary><p data-t="a6">Windows 10 · 11 (64비트) 에서 돼요. 맥은 지원하지 않아요.</p></details>
-  </div>
+  <details><summary>조명 장비 없이도 써 볼 수 있나요?</summary><p>네. 장비 없이 화면만 보는 가상 출력이 있어서 조명 등록, 장면 만들기, 음악 쇼 편집은 장비 없이도 해 볼 수 있어요. 로그인 전 체험판은 켤 때마다 실제 조명 출력이 10분 나가고, 그 뒤에는 출력만 꺼지며 화면·편집·저장은 그대로 써요.</p></details>
+<details><summary>패치할 때 주소가 겹치면 어떻게 되나요?</summary><p>시작 주소를 이미 다른 조명이 쓰는 번호로 넣으면 "이미 쓰고 있어요" 안내가 뜨고 [패치] 버튼이 눌리지 않아요. [자동] 버튼을 누르면 비어 있는 가장 앞 주소로 바뀌어요.</p></details>
+<details><summary>[자동 셋팅]이나 [만들기] 버튼이 눌리지 않아요.</summary><p>[자동 셋팅]은 음악 파형이 있어야 켜지니, [음악 쇼] 탭에서 [음악 불러오기]로 노래를 먼저 불러와 주세요. [만들기]는 조명이 한 대도 없으면 눌리지 않으니 [조명 등록]에서 조명을 먼저 연결해 주세요.</p></details>
+</div>
 </div></section>
 
 <section><div class="wrap">
