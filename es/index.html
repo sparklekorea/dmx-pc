@@ -235,79 +235,96 @@ footer a{color:var(--muted);text-decoration:underline}
   .btn{width:100%;justify-content:center}
   .live{transform:scale(.85);transform-origin:left bottom}
 }
+
+/* 실제 화면으로 따라 하기 (2026-12) */
+#guide .gd-note{margin:6px auto 0;max-width:720px;font-size:.88rem;color:var(--muted);text-align:center}
+#guide .gd-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+#guide .gd-card{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+#guide .gd-card img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+
+#guide .gd-card h3{margin:2px 0 0;font-size:1.12rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#guide .gd-tag{font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--gold)}
+#guide .gd-card ol{margin:0;padding-left:1.25em;color:var(--text);line-height:1.7;font-size:.95rem}
+#guide .gd-card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.6}
+#guide .gd-card .gd-more{margin-top:auto;display:inline-block;color:var(--gold2);font-weight:700;font-size:.95rem}
+#guide .gd-card .gd-more:hover{text-decoration:underline}
+@media (max-width:980px){#guide .gd-cards{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){#guide .gd-cards{grid-template-columns:1fr}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SparkleDMX","url":"https://dmx.sparklekorea.com/es/","description":"Patch de aparatos, plano de luces, escenas, mapeo de color y shows musicales automáticos. Una consola de iluminación DMX para Windows en un solo portátil, sin internet.","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","inLanguage":"es","publisher":{"@type":"Organization","@id":"https://sparklekorea.com/#org","name":"스파클코리아","alternateName":"Sparkle Korea","url":"https://sparklekorea.com/","email":"contact@sparklekorea.com"}}]}</script>
 </head>
 <body id="top">
 
 <nav><div class="wrap">
-  <a class="logo" href="#top"><img src="../icon.png" alt=""><span data-t="brand">스파클 DMX</span></a>
-  <div class="links"><a href="#how" data-t="nav1">사용법</a><a href="#feat" data-t="nav2">기능</a><a href="#trust" data-t="nav3">믿고 쓰기</a><a href="#install" data-t="nav4">설치</a><a href="#faq" data-t="nav5">자주 묻는 질문</a></div>
+  <a class="logo" href="#top"><img src="../icon.png" alt=""><span data-t="brand">SparkleDMX</span></a>
+  <div class="links"><a href="#how" data-t="nav1">Cómo funciona</a><a href="#feat" data-t="nav2">Funciones</a><a href="#trust" data-t="nav3">Fiabilidad</a><a href="#install" data-t="nav4">Instalar</a><a href="#faq" data-t="nav5">Preguntas</a></div>
   <span class="sp"></span>
   <select id="lang" class="lang" aria-label="Language"></select>
-  <a class="navac" href="../account/" data-t="navac">내 PC 관리</a>
-  <a class="navdl dl" href="#" data-t="navdl">다운로드</a>
+  <a class="navac" href="../account/" data-t="navac">Mis PC</a>
+  <a class="navdl dl" href="#" data-t="navdl">Descargar</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
   <div>
-    <span class="badge"><i></i><span data-t="badge">Windows 10 · 11 · 인터넷 없이 동작</span></span>
-    <h1 data-t="h1">노트북 한 대로,<br><span class="gold">조명 콘솔 그대로</span></h1>
-    <p class="lead" data-t="lead">조명을 등록하고, 배치도에서 고르고, 장면을 만들어 바로 내보내요. 노래를 넣으면 구간과 박자에 맞춰 조명 쇼를 알아서 짜 주고, 말로 적은 요청까지 알아들어요.</p>
+    <span class="badge"><i></i><span data-t="badge">Windows 10 · 11 · Funciona sin internet</span></span>
+    <h1 data-t="h1">Un portátil,<br><span class="gold">una consola de iluminación</span></h1>
+    <p class="lead" data-t="lead">Añade tus aparatos, elígelos en el plano de luces, crea escenas y envíalas al instante. Carga una canción y monta solo un show de luces según sus partes y su ritmo; incluso entiende lo que le pides por escrito.</p>
     <div class="btns">
       <a class="btn btn-gold dl" href="#">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-        <span class="t" data-t="dl1">다운로드<small>Windows 설치 파일</small></span>
+        <span class="t" data-t="dl1">Descargar<small>Instalador para Windows</small></span>
       </a>
       <a class="btn btn-line" href="#how">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>
-        <span data-t="howBtn">어떻게 쓰나요?</span>
+        <span data-t="howBtn">¿Cómo se usa?</span>
       </a>
     </div>
-    <p class="note" data-t="note">v1.4.29 · 새 버전은 프로그램이 알아서 업데이트해요</p>
+    <p class="note" data-t="note">v1.4.29 · El programa se actualiza solo a las nuevas versiones</p>
   </div>
   <div class="stage">
-    <div class="pc"><img src="../shots/main.jpg" width="2400" height="1500" alt="스파클 DMX 메인 화면: 장면 목록, 조명 배치도, 장면 편집, 그룹 조작칸"></div>
+    <div class="pc"><img src="../shots/main.webp" width="1600" height="1000" alt="Pantalla principal: escenas, plano de luces, editor y grupos"></div>
     <div class="live">
       <div class="dots"><i></i><i></i><i></i><i></i></div>
-      <div><b data-t="live1">장면 3 · 드롭</b><span data-t="live2">Art-Net 출력 중 · 120 BPM</span></div>
+      <div><b data-t="live1">Escena 3 · Drop</b><span data-t="live2">Salida Art-Net activa · 120 BPM</span></div>
     </div>
   </div>
 </div></header>
 
 <section id="how" class="alt"><div class="wrap">
   <div class="case3d rv">
-    <div id="caseStage" class="case-stage" aria-label="SPARKLE KOREA DMX4 3D"><div class="case-msg" data-t="caseLoad">3D 불러오는 중…</div></div>
+    <div id="caseStage" class="case-stage" aria-label="SPARKLE KOREA DMX4 3D"><div class="case-msg" data-t="caseLoad">Cargando 3D…</div></div>
     <div class="case-sw" role="group" aria-label="color">
-      <button type="button" data-c="black" aria-pressed="true"><i style="background:#17171a"></i><span data-t="caseBlack">블랙</span></button>
-      <button type="button" data-c="white" aria-pressed="false"><i style="background:#ecebe6"></i><span data-t="caseWhite">화이트</span></button>
-      <button type="button" data-c="gold" aria-pressed="false"><i style="background:#c8a45e"></i><span data-t="caseGold">골드</span></button>
+      <button type="button" data-c="black" aria-pressed="true"><i style="background:#17171a"></i><span data-t="caseBlack">Negro</span></button>
+      <button type="button" data-c="white" aria-pressed="false"><i style="background:#ecebe6"></i><span data-t="caseWhite">Blanco</span></button>
+      <button type="button" data-c="gold" aria-pressed="false"><i style="background:#c8a45e"></i><span data-t="caseGold">Dorado</span></button>
     </div>
-    <small class="case-hint" data-t="caseHint">끌어서 돌려 보세요</small>
+    <small class="case-hint" data-t="caseHint">Arrastra para girar</small>
   </div>
-  <div class="sec-h rv"><small>HOW IT WORKS</small><h2 data-t="howH">세 단계면 불이 켜져요</h2><p data-t="howP">콘솔을 몰라도 돼요. 조명을 놓고, 장면을 누르면 돼요.</p></div>
+  <div class="sec-h rv"><small>HOW IT WORKS</small><h2 data-t="howH">Luces encendidas en tres pasos</h2><p data-t="howP">No hace falta saber de consolas. Coloca los aparatos y pulsa una escena.</p></div>
   <div class="flow rv">
-    <div class="fl"><div class="em">💡</div><b data-t="f1">조명 놓기</b><span data-t="f1d">라이브러리에서 조명을 배치도로 끌어 놓으면 DMX 주소까지 정해져요.</span></div>
-    <div class="fl"><div class="em">🎨</div><b data-t="f2">장면 만들기</b><span data-t="f2d">색·밝기를 고르고 컬러 맵핑 띠를 올려 움직이는 장면을 만들어요.</span></div>
-    <div class="fl"><div class="em">▶️</div><b data-t="f3">누르면 출력</b><span data-t="f3d">장면 판에서 누르면 Art-Net·USB DMX로 바로 나가요.</span></div>
+    <div class="fl"><div class="em">💡</div><b data-t="f1">Coloca los aparatos</b><span data-t="f1d">Arrastra aparatos de la biblioteca al plano de luces y la dirección DMX se asigna sola.</span></div>
+    <div class="fl"><div class="em">🎨</div><b data-t="f2">Crea escenas</b><span data-t="f2d">Elige color e intensidad y añade una banda de mapeo de color para escenas con movimiento.</span></div>
+    <div class="fl"><div class="em">▶️</div><b data-t="f3">Pulsa y sale</b><span data-t="f3d">Pulsa una escena en el panel de escenas y sale al momento por Art-Net o USB DMX.</span></div>
   </div>
   <div class="nums rv">
-    <div><b>99</b><span data-t="num1">조명 모델 내장 (DMX 모드 2,978개)</span></div>
-    <div><b>39</b><span data-t="num2">컬러 맵핑 이펙트</span></div>
-    <div><b>3</b><span data-t="num3">출력 방식 · Art-Net · USB DMX</span></div>
+    <div><b>99</b><span data-t="num1">modelos de aparatos incluidos (2.978 modos DMX)</span></div>
+    <div><b>39</b><span data-t="num2">efectos de mapeo de color</span></div>
+    <div><b>3</b><span data-t="num3">tipos de salida · Art-Net · USB DMX</span></div>
   </div>
 </div></section>
 
+
 <section id="feat"><div class="wrap">
-  <div class="sec-h rv"><small>FEATURES</small><h2 data-t="featH">공연과 촬영 현장을 위해</h2><p data-t="featP">필요한 건 다 넣고, 화면은 단순하게.</p></div>
+  <div class="sec-h rv"><small>FEATURES</small><h2 data-t="featH">Hecho para conciertos y rodajes</h2><p data-t="featP">Todo lo necesario, en una pantalla sencilla.</p></div>
   <div class="cards rv">
-    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg></div><b data-t="c1">조명 라이브러리</b><span data-t="c1d">ARRI · Aputure · Astera · Nanlite 등 99개 모델을 설명서 기준 채널로.</span></div>
-    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><b data-t="c2">배치도</b><span data-t="c2d">실제 자리대로 놓고, 네모로 또는 붓처럼 지나가며 골라요.</span></div>
-    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><b data-t="c3">장면 겹치기</b><span data-t="c3d">장면을 여러 개 켜면 레이어 순서대로 섞여요.</span></div>
-    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17c3-6 6-6 9 0s6 6 9 0"/><path d="M3 9c3-6 6-6 9 0s6 6 9 0"/></svg></div><b data-t="c4">컬러 맵핑</b><span data-t="c4d">띠를 놓으면 무지개 · 스캐너 · 체이스처럼 빛이 흘러요.</span></div>
-    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div><b data-t="c5">음악 쇼</b><span data-t="c5d">노래 파형 위에 장면 블록을 놓으면 박자에 붙어요.</span></div>
-    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg></div><b data-t="c6">말로 요청</b><span data-t="c6d">"키 100 필 50", "벌스2 스트로브만"처럼 적으면 알아들어요.</span></div>
-    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 11v2M10 11v2M14 11v2M18 11v2"/></svg></div><b data-t="c7">키보드 · MIDI</b><span data-t="c7d">모든 단추와 슬라이더를 키나 MIDI 건반·페이더에 연결해요.</span></div>
-    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div><b data-t="c8">촬영장 도우미</b><span data-t="c8d">카메라 fps에 맞는 스트로브, 깜빡임 없는 셔터를 알려 줘요.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg></div><b data-t="c1">Biblioteca de aparatos</b><span data-t="c1d">99 modelos de ARRI, Aputure, Astera, Nanlite y más, con los canales del manual.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><b data-t="c2">Plano de luces</b><span data-t="c2d">Colócalos donde están de verdad y selecciónalos con un recuadro o pasando por encima como un pincel.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><b data-t="c3">Capas de escenas</b><span data-t="c3d">Activa varias escenas y se mezclan según el orden de capas.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17c3-6 6-6 9 0s6 6 9 0"/><path d="M3 9c3-6 6-6 9 0s6 6 9 0"/></svg></div><b data-t="c4">Mapeo de color</b><span data-t="c4d">Coloca una banda y la luz fluye como un arcoíris, un scanner o un chase.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div><b data-t="c5">Show musical</b><span data-t="c5d">Pon bloques de escena sobre la forma de onda y se ajustan al ritmo.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg></div><b data-t="c6">Pídelo con palabras</b><span data-t="c6d">Escribe cosas como "principal 100 relleno 50" o "solo estrobo en la estrofa 2" y lo entiende.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 11v2M10 11v2M14 11v2M18 11v2"/></svg></div><b data-t="c7">Teclado · MIDI</b><span data-t="c7d">Asigna cada botón y fader a una tecla o a teclas y faders MIDI.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div><b data-t="c8">Ayuda para rodajes</b><span data-t="c8d">Te indica el estrobo que encaja con los fps de la cámara y el obturador sin parpadeo.</span></div>
   </div>
 </div></section>
 
@@ -315,180 +332,204 @@ footer a{color:var(--muted);text-decoration:underline}
   <div class="pcrow rv">
     <div class="txt">
       <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div>
-      <h3 data-t="r1h">노래 위에 장면을 놓아요</h3>
-      <p data-t="r1p">노래 파형 위에 장면 블록을 놓으면 박자에 붙고, 트랙을 겹치면 페이드로 섞여요. 음악을 들으며 키를 눌러 블록을 찍을 수도 있어요.</p>
+      <h3 data-t="r1h">Coloca escenas sobre la canción</h3>
+      <p data-t="r1p">Pon bloques de escena sobre la forma de onda y se ajustan al ritmo; si solapas pistas, se mezclan con fundido. También puedes pulsar teclas mientras suena la música para grabar bloques en directo.</p>
       <ul class="chk">
-        <li data-t="r1a">박자 찾기 · 탭 템포 · 박자에 붙이기</li>
-        <li data-t="r1b">마커로 구간 나누기, 파형·트랙 높이 조절</li>
-        <li data-t="r1c">가사 뽑기, MIDI 타임코드(MTC) 따라가기</li>
+        <li data-t="r1a">Detección de tempo · Tap tempo · Ajuste al ritmo</li>
+        <li data-t="r1b">Divide partes con marcadores, ajusta la altura de onda y pistas</li>
+        <li data-t="r1c">Extracción de letras, seguimiento de código de tiempo MIDI (MTC)</li>
       </ul>
     </div>
-    <div class="shot"><img src="../shots/music.jpg" width="2400" height="1500" alt="음악 쇼 화면" loading="lazy"></div>
+    <div class="shot"><img src="../shots/music.webp" width="1600" height="1000" alt="Pantalla de show musical" loading="lazy"></div>
   </div>
   <div class="pcrow rev rv">
     <div class="txt">
       <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg></div>
-      <h3 data-t="r2h">말로 적으면 알아서 짜 줘요</h3>
-      <p data-t="r2p">노래의 구간과 박자, 가수가 들어오는 순간을 찾아 장면과 블록을 만들어요. 조명 자리와 역할을 보고 빌드업 → 스트로브 → 드롭까지 짜요.</p>
-      <div class="say" aria-label="알아듣는 요청 예시"><span data-t="say1">키 100 필 50</span><span data-t="say2">백조명은 흰색만</span><span data-t="say3">초록 쓰지 마</span><span data-t="say4">벌스2 스트로브만</span><span data-t="say5">꺼지는 구간 없이</span></div>
+      <h3 data-t="r2h">Escríbelo y lo programa solo</h3>
+      <p data-t="r2p">Detecta las partes, el ritmo y el momento en que entra la voz, y crea escenas y bloques. Según la posición y la función de cada aparato, lo programa todo: build-up → estrobo → drop.</p>
+      <div class="say" aria-label="Ejemplos de peticiones que entiende"><span data-t="say1">principal 100 relleno 50</span><span data-t="say2">contras solo en blanco</span><span data-t="say3">sin verde</span><span data-t="say4">solo estrobo en la estrofa 2</span><span data-t="say5">sin partes a oscuras</span></div>
       <ul class="chk">
-        <li data-t="r2a">알아들은 말은 초록, 못 알아들은 말은 빨강으로 표시</li>
-        <li data-t="r2b">띄어쓰기는 아무렇게나 적어도 돼요</li>
+        <li data-t="r2a">Lo que entiende sale en verde; lo que no, en rojo</li>
+        <li data-t="r2b">Los espacios dan igual</li>
       </ul>
     </div>
-    <div class="shot"><img src="../shots/auto.jpg" width="2400" height="1500" alt="자동 셋팅 화면" loading="lazy"></div>
+    <div class="shot"><img src="../shots/auto.webp" width="1600" height="1000" alt="Pantalla de ajuste automático" loading="lazy"></div>
   </div>
   <div class="pcrow rv">
     <div class="txt">
       <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17c3-6 6-6 9 0s6 6 9 0"/><path d="M3 9c3-6 6-6 9 0s6 6 9 0"/></svg></div>
-      <h3 data-t="r3h">띠를 놓으면 빛이 흘러요</h3>
-      <p data-t="r3p">배치도 위에 띠를 놓고 크기와 각도를 정하면 띠 안의 조명이 이펙트대로 움직여요. 띠마다 먹을 조명을 정해 백과 분위기를 따로 움직여요.</p>
+      <h3 data-t="r3h">Coloca una banda y la luz fluye</h3>
+      <p data-t="r3p">Pon una banda en el plano, fija su tamaño y ángulo, y los aparatos de dentro siguen el efecto. Elige qué aparatos afecta cada banda para mover contras y ambiente por separado.</p>
       <ul class="chk">
-        <li data-t="r3a">색 맵핑 · 밝기 맵핑, 띠 여러 개 겹치기</li>
-        <li data-t="r3b">¼박부터 4마디까지 박자에 맞추기</li>
-        <li data-t="r3c">동그랗게 놓은 조명은 "둥글게" 체커로</li>
+        <li data-t="r3a">Mapeo de color · mapeo de intensidad, varias bandas superpuestas</li>
+        <li data-t="r3b">Sincroniza con el ritmo, de ¼ de tiempo a 4 compases</li>
+        <li data-t="r3c">Los aparatos colocados en círculo, con damero "circular"</li>
       </ul>
     </div>
-    <div class="shot"><canvas id="map-pic" width="800" height="450" aria-label="컬러 맵핑 띠가 조명 위를 흐르는 모습"></canvas></div>
+    <div class="shot"><canvas id="map-pic" width="800" height="450" aria-label="Franjas de color que recorren los aparatos"></canvas></div>
   </div>
   <div class="pcrow rev rv">
     <div class="txt">
       <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg></div>
-      <h3 data-t="r4h">조명은 끌어다 놓으면 끝</h3>
-      <p data-t="r4p">라이브러리에서 배치도로 끌어 놓으면 그 자리에 패치돼요. 겹치는 주소는 바로 알려 주고, 조명 테스트로 하나씩 켜 보며 확인해요.</p>
+      <h3 data-t="r4h">Aparatos: arrastrar y listo</h3>
+      <p data-t="r4p">Arrástralos de la biblioteca al plano y quedan patcheados ahí mismo. Avisa al instante de direcciones solapadas, y con la prueba de aparatos los enciendes uno a uno para comprobar.</p>
       <ul class="chk">
-        <li data-t="r4a">유니버스 · DMX 주소, 겹침 알림</li>
-        <li data-t="r4b">격자 · 가로 줄 · 원형 정렬</li>
-        <li data-t="r4c">테스트 끝 한 번이면 모든 조명이 원래대로</li>
+        <li data-t="r4a">Universo · dirección DMX, aviso de solapes</li>
+        <li data-t="r4b">Alineación en cuadrícula · fila · círculo</li>
+        <li data-t="r4c">Un solo "fin de prueba" deja todos los aparatos como estaban</li>
       </ul>
     </div>
-    <div class="shot"><img src="../shots/patch.jpg" width="2400" height="1500" alt="조명 등록 화면" loading="lazy"></div>
+    <div class="shot"><img src="../shots/patch.webp" width="1600" height="1000" alt="Pantalla de patch de aparatos" loading="lazy"></div>
   </div>
 </div></section>
 
 <section id="trust"><div class="wrap">
-  <div class="sec-h rv"><small>RELIABLE</small><h2 data-t="trH">공연 중에 멈추면 안 되니까</h2><p data-t="trP">현장에서 믿고 켜 둘 수 있게 다듬었어요.</p></div>
+  <div class="sec-h rv"><small>RELIABLE</small><h2 data-t="trH">Porque no puede pararse en pleno show</h2><p data-t="trP">Pulido para dejarlo encendido en el bolo con total confianza.</p></div>
   <div class="trust rv">
-    <div class="card"><small data-t="t1s">튕겨도 이어서</small><b data-t="t1">되살리기</b><span data-t="t1d">갑자기 꺼져도 다음에 켤 때 마지막 작업을 그대로 되살려요. 화면이 멈춰도 조명 출력은 계속 나가요.</span></div>
-    <div class="card"><small data-t="t2s">켤 때마다 한 벌</small><b data-t="t2">셋팅 보험</b><span data-t="t2d">조명 라이브러리 · 이펙트 · 출력 장비를 켤 때마다 백업해요. 최근 30벌.</span></div>
-    <div class="card"><small>Ctrl + S</small><b data-t="t3">바로 저장</b><span data-t="t3d">열었던 쇼 파일에 바로 덮어써요. 열기 전 쇼는 조용히 백업해 둬요.</span></div>
-    <div class="card"><small data-t="t4s">오래 켜 둬도</small><b data-t="t4">가볍게</b><span data-t="t4d">저사양 노트북과 장시간 현장을 기준으로 만들었어요.</span></div>
+    <div class="card"><small data-t="t1s">Sigue tras un cierre</small><b data-t="t1">Recuperación</b><span data-t="t1d">Si se cierra de golpe, al abrirlo recupera tu último trabajo tal cual. Aunque la pantalla se congele, la salida de luces sigue.</span></div>
+    <div class="card"><small data-t="t2s">Una copia en cada inicio</small><b data-t="t2">Seguro de configuración</b><span data-t="t2d">Guarda copia de la biblioteca de aparatos, efectos y dispositivos de salida en cada inicio. Conserva las últimas 30.</span></div>
+    <div class="card"><small>Ctrl + S</small><b data-t="t3">Guardado rápido</b><span data-t="t3d">Sobrescribe directamente el archivo de show abierto. El show anterior se guarda en silencio como copia.</span></div>
+    <div class="card"><small data-t="t4s">Aunque esté horas encendido</small><b data-t="t4">Ligero</b><span data-t="t4d">Pensado para portátiles modestos y jornadas largas.</span></div>
   </div>
 </div></section>
 
 <section class="alt"><div class="wrap">
-  <div class="sec-h rv"><small>ALL FEATURES</small><h2 data-t="allH">전체 기능</h2></div>
+  <div class="sec-h rv"><small>ALL FEATURES</small><h2 data-t="allH">Todas las funciones</h2></div>
   <div class="list rv">
-    <div><h3 data-t="l1h">출력 · 설정</h3><ul class="chk"><li data-t="l1a">Art-Net (랜) · 노드 자동 찾기</li><li data-t="l1b">Enttec DMX USB Pro · Open DMX 호환</li><li data-t="l1c">여러 유니버스 · 여러 장비 동시 출력</li><li data-t="l1d">인터넷 없이 동작</li></ul></div>
-    <div><h3 data-t="l2h">조명 등록</h3><ul class="chk"><li data-t="l2a">99개 모델 · 2,978개 DMX 모드</li><li data-t="l2b">조명 종류 직접 만들기</li><li data-t="l2c">판 나누기 (LED 패널 칸마다 색)</li><li data-t="l2d">조명 테스트 · 하나씩 켜 보기</li></ul></div>
-    <div><h3 data-t="l3h">장면</h3><ul class="chk"><li data-t="l3a">스텝 시퀀스 · 페이드 · 머물기</li><li data-t="l3b">39가지 맵핑 이펙트 · GIF 이펙트</li><li data-t="l3c">레이어 1 · 2 · 3 겹치기</li><li data-t="l3d">미리보기 편집 · 실제 출력 보기</li></ul></div>
-    <div><h3 data-t="l4h">라이브</h3><ul class="chk"><li data-t="l4a">그룹마다 밝기 · 색 · 색온도 · 스트로브</li><li data-t="l4b">플래시 · 풀 · 블랙아웃 · 마스터</li><li data-t="l4c">모든 단추 키보드 · MIDI 연결</li></ul></div>
-    <div><h3 data-t="l5h">음악</h3><ul class="chk"><li data-t="l5a">타임라인 · 박자 찾기 · 탭 템포</li><li data-t="l5b">라이브 녹화 · 테이크 기록</li><li data-t="l5c">자동 셋팅 · 내 요청 · 가사 반응</li></ul></div>
-    <div><h3 data-t="l6h">도구</h3><ul class="chk"><li data-t="l6a">무대 정보 (사람 · 카메라 · 역할)</li><li data-t="l6b">공간 (장소마다 미리 셋팅)</li><li data-t="l6c">DMX 레벨 보기 · 되돌리기</li></ul></div>
+    <div><h3 data-t="l1h">Salida · Ajustes</h3><ul class="chk"><li data-t="l1a">Art-Net (LAN) · búsqueda automática de nodos</li><li data-t="l1b">Compatible con Enttec DMX USB Pro · Open DMX</li><li data-t="l1c">Varios universos · salida a varios dispositivos a la vez</li><li data-t="l1d">Funciona sin internet</li></ul></div>
+    <div><h3 data-t="l2h">Patch de aparatos</h3><ul class="chk"><li data-t="l2a">99 modelos · 2.978 modos DMX</li><li data-t="l2b">Crea tus propios tipos de aparato</li><li data-t="l2c">División en celdas (color por celda de panel LED)</li><li data-t="l2d">Prueba de aparatos · encender uno a uno</li></ul></div>
+    <div><h3 data-t="l3h">Escenas</h3><ul class="chk"><li data-t="l3a">Secuencias por pasos · fundido · espera</li><li data-t="l3b">39 efectos de mapeo · efectos GIF</li><li data-t="l3c">Capas 1 · 2 · 3 superpuestas</li><li data-t="l3d">Edición en vista previa · ver salida real</li></ul></div>
+    <div><h3 data-t="l4h">Directo</h3><ul class="chk"><li data-t="l4a">Intensidad · color · temperatura de color · estrobo por grupo</li><li data-t="l4b">Flash · Full · Blackout · Master</li><li data-t="l4c">Todos los botones asignables a teclado · MIDI</li></ul></div>
+    <div><h3 data-t="l5h">Música</h3><ul class="chk"><li data-t="l5a">Línea de tiempo · detección de tempo · tap tempo</li><li data-t="l5b">Grabación en directo · registro de tomas</li><li data-t="l5c">Programación automática · mis peticiones · reacción a la letra</li></ul></div>
+    <div><h3 data-t="l6h">Herramientas</h3><ul class="chk"><li data-t="l6a">Info del escenario (personas · cámaras · funciones)</li><li data-t="l6b">Espacios (preajustes por lugar)</li><li data-t="l6c">Ver niveles DMX · deshacer</li></ul></div>
   </div>
 </div></section>
 
 <section id="install"><div class="wrap">
-  <div class="sec-h rv"><small>INSTALL</small><h2 data-t="inH">설치하고 구글·카카오로 가입</h2><p data-t="inP">가입만 하면 체험판이에요 (켤 때마다 조명 출력 10분). 구매가 확인되면 정품이 켜지고, 새 버전은 알아서 받아요.</p></div>
+  <div class="sec-h rv"><small>INSTALL</small><h2 data-t="inH">Instala y regístrate con Google o Kakao</h2><p data-t="inP">Al registrarte tienes la versión de prueba (10 minutos de salida de luces por inicio). Cuando se confirma la compra se activa la versión completa, y las nuevas versiones se descargan solas.</p></div>
   <div class="steps rv">
-    <div class="step"><b data-t="st1">내려받기</b><span data-t="st1d">위의 [다운로드] 를 눌러 설치 파일을 받아요.</span></div>
-    <div class="step"><b data-t="st2">실행하기</b><span data-t="st2d">받은 SparkleDMX-Setup.exe 를 더블클릭해요.</span></div>
-    <div class="step"><b data-t="st3">가입</b><span data-t="st3d">🔑 정품 인증에서 <b>구글</b> 또는 <b>카카오</b>로 가입해요. 구매가 확인되면 정품이 켜져요.</span></div>
-    <div class="step"><b data-t="st4">PC 옮기기</b><span data-t="st4d">계정 하나에 PC 한 대. 다른 PC로 옮길 땐 <a href="../account/">내 PC 관리</a>에서 풀어요.</span></div>
+    <div class="step"><b data-t="st1">Descargar</b><span data-t="st1d">Pulsa [Descargar] arriba para obtener el instalador.</span></div>
+    <div class="step"><b data-t="st2">Ejecutar</b><span data-t="st2d">Haz doble clic en el SparkleDMX-Setup.exe descargado.</span></div>
+    <div class="step"><b data-t="st3">Registro</b><span data-t="st3d">🔑 En la activación de licencia, regístrate con <b>Google</b> o <b>Kakao</b>. Cuando se confirma la compra, se activa la versión completa.</span></div>
+    <div class="step"><b data-t="st4">Cambiar de PC</b><span data-t="st4d">Un PC por cuenta. Para pasar a otro PC, libéralo en <a href="../account/">Mis PC</a>.</span></div>
   </div>
   <div class="ss rv">
     <div class="ssbox" aria-hidden="true">
-      <h4 data-t="ssh">Windows의 PC 보호</h4>
-      <p data-t="ssp">Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다.</p>
-      <span class="more" data-t="ssm">추가 정보</span>
-      <div class="bt"><span class="run" data-t="ssr">실행</span><span data-t="ssn">실행 안 함</span></div>
+      <h4 data-t="ssh">Windows protegió su PC</h4>
+      <p data-t="ssp">Microsoft Defender SmartScreen impidió el inicio de una aplicación no reconocida.</p>
+      <span class="more" data-t="ssm">Más información</span>
+      <div class="bt"><span class="run" data-t="ssr">Ejecutar de todas formas</span><span data-t="ssn">No ejecutar</span></div>
     </div>
     <div>
-      <h3 data-t="wh">이 창이 나와도 괜찮아요</h3>
-      <p data-t="wp">새로 나온 프로그램이라 Windows가 아직 잘 몰라서 띄우는 창이에요. <b>[추가 정보]</b> 를 누른 뒤 <b>[실행]</b> 을 누르면 설치가 이어져요. 설치 파일은 꼭 이 페이지에서만 받아 주세요.</p>
+      <h3 data-t="wh">Si ves esta ventana, no pasa nada</h3>
+      <p data-t="wp">Aparece porque el programa es nuevo y Windows aún no lo conoce bien. Pulsa <b>[Más información]</b> y luego <b>[Ejecutar de todas formas]</b> para seguir con la instalación. Descarga el instalador solo desde esta página.</p>
     </div>
   </div>
 </div></section>
 
 <section id="faq" class="alt"><div class="wrap">
-  <div class="sec-h rv"><small>FAQ</small><h2 data-t="faqH">궁금한 점</h2></div>
+  <div class="sec-h rv"><small>FAQ</small><h2 data-t="faqH">Preguntas frecuentes</h2></div>
   <div class="faq rv">
-    <details><summary data-t="q1">인터넷이 없는 현장에서도 되나요?</summary><p data-t="a1">네. 처음 가입·정품 확인 때만 인터넷이 필요하고, 그 뒤로는 인터넷 없이 계속 써요. 로그아웃하기 전까지 로그인이 남아 있어요.</p></details>
-    <details><summary data-t="q2">어떤 장비로 조명에 연결하나요?</summary><p data-t="a2">Art-Net 노드(랜선), Enttec DMX USB Pro 호환 장비, Open DMX(FTDI) 호환 장비를 쓸 수 있어요. 여러 장비를 동시에 써도 돼요.</p></details>
-    <details><summary data-t="q3">다른 PC에서 쓰고 싶어요</summary><p data-t="a3">계정 하나에 PC 한 대예요. 새 PC에서 같은 구글·카카오로 로그인하면 지금 연결된 PC 이름이 보이고, [연동 취소하고 이 PC에서 쓰기] 를 누르면 옮겨져요. <a href="../account/">내 PC 관리</a>에서 미리 풀어 둘 수도 있어요.</p></details>
-    <details><summary data-t="q4">우리 조명이 라이브러리에 없어요</summary><p data-t="a4">조명 종류를 직접 만들 수 있어요. 채널 순서만 설명서대로 적으면 돼요.</p></details>
-    <details><summary data-t="q5">공연 중에 프로그램이 꺼지면요?</summary><p data-t="a5">화면이 멈춰도 조명 출력은 계속 나가고, 다시 켜면 마지막 작업을 되살려요. 새 버전도 공연 중엔 묻기만 하고, 끌 때 적용돼요.</p></details>
-    <details><summary data-t="q6">어떤 PC에서 되나요?</summary><p data-t="a6">Windows 10 · 11 (64비트) 에서 돼요. 맥은 지원하지 않아요.</p></details>
+    <details><summary data-t="q1">¿Funciona en sitios sin internet?</summary><p data-t="a1">Sí. Solo necesitas internet al registrarte y verificar la licencia la primera vez; después sigue funcionando sin conexión. La sesión se mantiene hasta que la cierres.</p></details>
+    <details><summary data-t="q2">¿Con qué equipo se conecta a las luces?</summary><p data-t="a2">Nodos Art-Net (cable de red), interfaces compatibles con Enttec DMX USB Pro e interfaces compatibles con Open DMX (FTDI). Puedes usar varios a la vez.</p></details>
+    <details><summary data-t="q3">Quiero usarlo en otro PC</summary><p data-t="a3">Un PC por cuenta. Inicia sesión en el nuevo PC con la misma cuenta de Google o Kakao, verás el nombre del PC vinculado ahora y, al pulsar [Desvincular y usar en este PC], se traslada. También puedes liberarlo antes en <a href="../account/">Mis PC</a>.</p></details>
+    <details><summary data-t="q4">Nuestro aparato no está en la biblioteca</summary><p data-t="a4">Puedes crear tu propio tipo de aparato. Solo introduce el orden de canales del manual.</p></details>
+    <details><summary data-t="q5">¿Y si el programa se cierra en pleno show?</summary><p data-t="a5">Aunque la pantalla se congele, la salida de luces sigue, y al volver a abrirlo recupera tu último trabajo. Durante el show, las nuevas versiones solo preguntan y se aplican al cerrar.</p></details>
+    <details><summary data-t="q6">¿En qué PC funciona?</summary><p data-t="a6">En Windows 10 · 11 (64 bits). No es compatible con Mac.</p></details>
   </div>
 </div></section>
 
 <section><div class="wrap">
   <div class="final rv">
     <img src="../icon.png" alt="">
-    <h2 data-t="fH">무대 조명을 노트북 한 대로</h2>
-    <p data-t="fP">지금 받아서 첫 장면을 켜 보세요.</p>
+    <h2 data-t="fH">Iluminación de escenario con un portátil</h2>
+    <p data-t="fP">Descárgalo ahora y enciende tu primera escena.</p>
     <div class="btns">
       <a class="btn btn-gold dl" href="#">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-        <span class="t" data-t="dl2">다운로드<small>Windows 10 · 11</small></span>
+        <span class="t" data-t="dl2">Descargar<small>Windows 10 · 11</small></span>
       </a>
       <a class="btn btn-line" href="../account/">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-        <span data-t="acBtn">내 PC 관리</span>
+        <span data-t="acBtn">Mis PC</span>
       </a>
     </div>
   </div>
 </div></section>
 
 <footer><div class="wrap">
-  <p>© <a href="https://sparklekorea.com/">Sparkle Korea</a> · <span data-t="brand">스파클 DMX</span> · <a href="https://github.com/sparklekorea/dmx-pc/releases" data-t="ftAll">모든 버전</a> · <a href="../privacy.html" data-t="ftPriv">개인정보처리방침</a></p>
+  <p>© <a href="https://sparklekorea.com/es/">Sparkle Korea</a> · <span data-t="brand">SparkleDMX</span> · <a href="https://github.com/sparklekorea/dmx-pc/releases" data-t="ftAll">Todas las versiones</a> · <a href="../privacy.html" data-t="ftPriv">Política de privacidad (en coreano)</a> · <a href="https://sobmh.tistory.com/" target="_blank" rel="noopener" data-t="ftBlog">Blog (en coreano)</a></p>
 </div></footer>
 
 <script>
 // ===== 스파클코리아 공통 언어 처리 (sparklekorea.com · calendar · macro · dmx 모두 같은 코드) =====
 // 고른 언어를 sparklekorea.com 전체가 함께 기억합니다 (쿠키 domain=.sparklekorea.com).
 // 다른 스파클코리아 사이트로 가는 링크에는 ?lang= 을 붙여서, 사이트를 옮겨도 언어가 그대로입니다.
-// 처음 오면 브라우저 언어 → 지원 안 하는 언어면 영어.
+// 언어는 주소가 정함(/ = 한국어, /en/ 등). 다른 언어 사용자에게는 선택 안내만.
 var SK_LANGS = [['ko', '한국어'], ['en', 'English'], ['ja', '日本語'], ['zh', '中文'], ['es', 'Español'], ['pt', 'Português'], ['de', 'Deutsch']];
 function skOk(x) { return SK_LANGS.some(function (l) { return l[0] === x; }); }
+function skPage() { var pl = document.documentElement.getAttribute('data-sk-page'); return skOk(pl) ? pl : 'ko'; }
+// 지금 페이지에서 본 l 언어 첫 페이지 주소 (lang 이 아닌 다른 ?값과 #위치는 그대로)
+function skUrl(l) {
+  var base = skPage() === 'ko' ? './' : '../';
+  var rest = '';
+  try { var p = new URLSearchParams(location.search); p.delete('lang'); rest = p.toString(); } catch (e) {}
+  return (l === 'ko' ? base : base + l + '/') + (rest ? '?' + rest : '') + location.hash;
+}
+/* sk-lang-fixed */
 function skDetect() {
   var q = null;
   try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
-  if (skOk(q)) return q;
-  var pl = document.documentElement.getAttribute('data-sk-page');
-  if (skOk(pl)) return pl;
-  var m = document.cookie.match(/(?:^|; )sk_lang=([a-z]{2})/);
-  if (m && skOk(m[1])) return m[1];
-  try { var s = localStorage.getItem('lang'); if (skOk(s)) return s; } catch (e) {}
-  var n = String(navigator.language || 'en').slice(0, 2).toLowerCase();
-  return skOk(n) ? n : 'en';
+  if (skOk(q)) { skSave(q); try { location.replace(skUrl(q)); } catch (e) {} }
+  return skPage();
 }
 function skSave(l) {
   var dom = /(^|\.)sparklekorea\.com$/.test(location.hostname) ? '; domain=.sparklekorea.com' : '';
   document.cookie = 'sk_lang=' + l + dom + '; path=/; max-age=31536000; SameSite=Lax';
   try { localStorage.setItem('lang', l); } catch (e) {}
 }
-// 스파클코리아 사이트끼리 가는 링크에 지금 언어를 붙임 (?lang=xx)
+// 다른 스파클코리아 사이트 첫 페이지 링크는 언어 폴더 주소로. 설명서·약관(.html)은 한국어뿐이라 그대로
 function skLinks(l) {
   document.querySelectorAll('a[href]').forEach(function (a) {
     try {
       var u = new URL(a.getAttribute('href'), location.href);
-      if (!/(^|\.)sparklekorea\.com$/.test(u.hostname) || u.hostname === location.hostname) return;
-      var p = u.pathname, lp = (p.length === 4 && p.charAt(0) === '/' && p.charAt(3) === '/') ? p.slice(1, 3) : null; if (p === '/' || (lp && skOk(lp))) { u.pathname = l === 'ko' ? '/' : '/' + l + '/'; u.searchParams.delete('lang'); if (l === 'ko') u.searchParams.set('lang', 'ko'); } /* sk-lang-path */ else u.searchParams.set('lang', l);
+      if (!/(^|\.)sparklekorea\.com$/.test(u.hostname) || u.hostname === location.hostname) return; if (u.hostname.indexOf('quote.') === 0) return; // 견적서 사이트는 언어 폴더가 없음
+      var p = u.pathname, lp = (p.length === 4 && p.charAt(0) === '/' && p.charAt(3) === '/') ? p.slice(1, 3) : null;
+      if (p === '/' || (lp && skOk(lp))) { u.pathname = l === 'ko' ? '/' : '/' + l + '/'; u.searchParams.delete('lang'); }
+      else if (!/\.html$/.test(p)) u.searchParams.set('lang', l);
       a.href = u.toString();
     } catch (e) {}
   });
 }
-// <select id="lang" class="lang"> 를 7개 언어로 채우고, 바꾸면 onChange(언어) 를 부름
-function skPicker(sel, cur, onChange) {
+// <select id="lang" class="lang"> 를 7개 언어로 채우고, 바꾸면 그 언어 주소로 이동
+function skPicker(sel, cur) {
   sel.innerHTML = SK_LANGS.map(function (l) { return '<option value="' + l[0] + '"' + (l[0] === cur ? ' selected' : '') + '>' + l[1] + '</option>'; }).join('');
-  sel.onchange = function () { skSave(sel.value); var pg = document.documentElement.getAttribute('data-sk-page'); if (pg) { try { history.replaceState(null, '', sel.value === 'ko' ? '../' : '../' + sel.value + '/'); document.documentElement.setAttribute('data-sk-page', sel.value === 'ko' ? '' : sel.value); } catch (e) {} } /* sk-lang-url */ onChange(sel.value); };
+  sel.onchange = function () { skSave(sel.value); if (sel.value !== skPage()) location.href = skUrl(sel.value); };
+  skSuggest();
+}
+// 한국어 첫 페이지에 온 다른 언어 사용자에게는 자동으로 바꾸지 않고 안내만
+function skSuggest() {
+  if (skPage() !== 'ko' || /[?&]lang=/.test(location.search)) return;
+  var w = null, m = document.cookie.match(/(?:^|; )sk_lang=([a-z]{2})/);
+  if (m) w = m[1];
+  try { if (!skOk(w)) w = localStorage.getItem('lang'); if (sessionStorage.getItem('sk_hint')) return; } catch (e) {}
+  if (!skOk(w)) { w = String(navigator.language || 'ko').slice(0, 2).toLowerCase(); if (!skOk(w)) w = 'en'; }
+  if (w === 'ko') return;
+  var T = { en: ['This page is also available in English', 'View'], ja: ['このページは日本語でもご覧いただけます', '日本語で見る'], zh: ['本页面也有中文版', '查看中文版'], es: ['Esta página también está en español', 'Ver'], pt: ['Esta página também está em português', 'Ver'], de: ['Diese Seite gibt es auch auf Deutsch', 'Ansehen'] };
+  var box = document.createElement('div');
+  box.id = 'sk-hint'; box.setAttribute('lang', w === 'zh' ? 'zh-CN' : w);
+  box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:200;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#17181e;color:#f2ede3;border:1px solid rgba(231,201,137,.45);box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:14px;line-height:1.4';
+  var t = document.createElement('span'); t.style.flex = '1'; t.textContent = T[w][0];
+  var go = document.createElement('a'); go.href = skUrl(w); go.textContent = T[w][1]; go.style.cssText = 'color:#17181e;background:#e7c989;border-radius:999px;padding:6px 14px;font-weight:800;white-space:nowrap'; go.onclick = function () { skSave(w); };
+  var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.textContent = '\u00d7'; x.style.cssText = 'background:none;border:0;color:inherit;font-size:20px;cursor:pointer;padding:0 2px'; x.onclick = function () { try { sessionStorage.setItem('sk_hint', '1'); } catch (e) {} box.remove(); };
+  box.appendChild(t); box.appendChild(go); box.appendChild(x); document.body.appendChild(box);
 }
 // ===== 공통 언어 처리 끝 =====
 // ===== 화면 글자 (한국어는 페이지에서 읽어 옴) =====
 var KO = {};
 document.querySelectorAll('[data-t]').forEach(function (e) { var k = e.getAttribute('data-t'); if (!(k in KO)) KO[k] = e.innerHTML; });
 var EN = {
+  ftBlog: "Blog (Korean)",
   brand: `SparkleDMX`, nav1: `How it works`, nav2: `Features`, nav3: `Reliability`, nav4: `Install`, nav5: `FAQ`, navac: `My PCs`, navdl: `Download`,
   badge: `Windows 10 · 11 · Works offline`,
   h1: `One laptop,<br><span class="gold">a full lighting console</span>`,
@@ -550,6 +591,7 @@ var EN = {
   dl2: `Download<small>Windows 10 · 11</small>`, acBtn: `My PCs`, ftAll: `All versions`, ftPriv: `Privacy policy (Korean)`
 };
 var JA = {
+  ftBlog: "ブログ（韓国語）",
   brand: `SparkleDMX`, nav1: `使い方`, nav2: `機能`, nav3: `安心ポイント`, nav4: `インストール`, nav5: `よくある質問`, navac: `PCの管理`, navdl: `ダウンロード`,
   badge: `Windows 10 · 11 · オフラインで動作`,
   h1: `ノートPC 1台で、<br><span class="gold">照明卓そのもの</span>`,
@@ -611,6 +653,7 @@ var JA = {
   dl2: `ダウンロード<small>Windows 10 · 11</small>`, acBtn: `PCの管理`, ftAll: `すべてのバージョン`, ftPriv: `プライバシーポリシー（韓国語）`
 };
 var ZH = {
+  ftBlog: "博客（韩语）",
   brand: `SparkleDMX`, nav1: `使用方法`, nav2: `功能`, nav3: `稳定可靠`, nav4: `安装`, nav5: `常见问题`, navac: `我的电脑`, navdl: `下载`,
   badge: `Windows 10 · 11 · 无需联网`,
   h1: `一台笔记本，<br><span class="gold">就是一台灯控台</span>`,
@@ -672,6 +715,7 @@ var ZH = {
   dl2: `下载<small>Windows 10 · 11</small>`, acBtn: `我的电脑`, ftAll: `所有版本`, ftPriv: `隐私政策（韩语）`
 };
 var ES = {
+  ftBlog: "Blog (en coreano)",
   brand: `SparkleDMX`, nav1: `Cómo funciona`, nav2: `Funciones`, nav3: `Fiabilidad`, nav4: `Instalar`, nav5: `Preguntas`, navac: `Mis PC`, navdl: `Descargar`,
   badge: `Windows 10 · 11 · Funciona sin internet`,
   h1: `Un portátil,<br><span class="gold">una consola de iluminación</span>`,
@@ -733,6 +777,7 @@ var ES = {
   dl2: `Descargar<small>Windows 10 · 11</small>`, acBtn: `Mis PC`, ftAll: `Todas las versiones`, ftPriv: `Política de privacidad (en coreano)`
 };
 var PT = {
+  ftBlog: "Blog (em coreano)",
   brand: `SparkleDMX`, nav1: `Como funciona`, nav2: `Recursos`, nav3: `Confiabilidade`, nav4: `Instalar`, nav5: `Perguntas`, navac: `Meus PCs`, navdl: `Baixar`,
   badge: `Windows 10 · 11 · Funciona sem internet`,
   h1: `Um notebook,<br><span class="gold">uma mesa de luz completa</span>`,
@@ -794,6 +839,7 @@ var PT = {
   dl2: `Baixar<small>Windows 10 · 11</small>`, acBtn: `Meus PCs`, ftAll: `Todas as versões`, ftPriv: `Política de privacidade (em coreano)`
 };
 var DE = {
+  ftBlog: "Blog (Koreanisch)",
   brand: `SparkleDMX`, nav1: `So geht's`, nav2: `Funktionen`, nav3: `Zuverlässigkeit`, nav4: `Installation`, nav5: `FAQ`, navac: `Meine PCs`, navdl: `Download`,
   badge: `Windows 10 · 11 · Läuft offline`,
   h1: `Ein Laptop,<br><span class="gold">ein komplettes Lichtpult</span>`,
@@ -855,12 +901,11 @@ var DE = {
   dl2: `Download<small>Windows 10 · 11</small>`, acBtn: `Meine PCs`, ftAll: `Alle Versionen`, ftPriv: `Datenschutzerklärung (Koreanisch)`
 };
 var T = { ko: KO, en: EN, ja: JA, zh: ZH, es: ES, pt: PT, de: DE };
-var TITLE = { ko: '스파클 DMX — PC로 하는 DMX 조명 컨트롤', en: 'SparkleDMX — DMX lighting control on your PC', ja: 'SparkleDMX — PC で DMX 照明コントロール', zh: 'SparkleDMX — 用电脑控制 DMX 灯光', es: 'SparkleDMX — Control de iluminación DMX en tu PC', pt: 'SparkleDMX — Controle de luz DMX no seu PC', de: 'SparkleDMX — DMX-Lichtsteuerung am PC' };
+var TITLE = { ko: '스파클 DMX - 윈도우 DMX 조명 컨트롤 프로그램', en: 'SparkleDMX — DMX lighting control on your PC', ja: 'SparkleDMX — PC で DMX 照明コントロール', zh: 'SparkleDMX — 用电脑控制 DMX 灯光', es: 'SparkleDMX — Control de iluminación DMX en tu PC', pt: 'SparkleDMX — Controle de luz DMX no seu PC', de: 'SparkleDMX — DMX-Lichtsteuerung am PC' };
 var lang = skDetect();
 function apply() {
   var d = T[lang] || EN;
   document.documentElement.lang = lang;
-  document.title = TITLE[lang] || TITLE.en;
   document.querySelectorAll('[data-t]').forEach(function (e) { var k = e.getAttribute('data-t'); if (d[k] != null) e.innerHTML = d[k]; });
   skLinks(lang);
 }

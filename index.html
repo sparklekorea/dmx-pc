@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="darkreader-lock">
-<title>스파클 DMX — PC로 하는 DMX 조명 컨트롤</title>
+<title>스파클 DMX - 윈도우 DMX 조명 컨트롤 프로그램</title>
 <meta name="description" content="조명 등록, 배치도, 장면, 컬러 맵핑, 음악 쇼 자동 셋팅까지. 인터넷 없이 노트북 한 대로 쓰는 윈도우 DMX 조명 콘솔.">
 <link rel="canonical" href="https://dmx.sparklekorea.com/">
 <link rel="alternate" hreflang="ko" href="https://dmx.sparklekorea.com/">
@@ -27,7 +27,7 @@
 <meta name="naver-site-verification" content="3b2aebe2d9a48f1d659768ca3a1edcfee66cca50" />
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dmx.sparklekorea.com/">
-<meta property="og:title" content="스파클 DMX — PC로 하는 DMX 조명 컨트롤">
+<meta property="og:title" content="스파클 DMX - 윈도우 DMX 조명 컨트롤 프로그램">
 <meta property="og:description" content="노트북 한 대로 쓰는 DMX 조명 콘솔. 노래를 넣으면 조명 쇼를 알아서 짜 줘요.">
 <meta property="og:image" content="https://dmx.sparklekorea.com/shots/main.jpg">
 <meta name="theme-color" content="#0d0e12">
@@ -250,6 +250,7 @@ footer a{color:var(--muted);text-decoration:underline}
 @media (max-width:980px){#guide .gd-cards{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){#guide .gd-cards{grid-template-columns:1fr}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "스파클 DMX", "url": "https://dmx.sparklekorea.com/", "description": "조명 등록, 배치도, 장면, 컬러 맵핑, 음악 쇼 자동 셋팅까지. 인터넷 없이 노트북 한 대로 쓰는 윈도우 DMX 조명 콘솔.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Windows 10, Windows 11", "inLanguage": "ko", "publisher": {"@type": "Organization", "@id": "https://sparklekorea.com/#org", "name": "스파클코리아", "alternateName": "Sparkle Korea", "url": "https://sparklekorea.com/", "email": "contact@sparklekorea.com"}}]}</script>
 </head>
 <body id="top">
 
@@ -280,7 +281,7 @@ footer a{color:var(--muted);text-decoration:underline}
     <p class="note" data-t="note">v1.4.29 · 새 버전은 프로그램이 알아서 업데이트해요</p>
   </div>
   <div class="stage">
-    <div class="pc"><img src="shots/main.jpg" width="2400" height="1500" alt="스파클 DMX 메인 화면: 장면 목록, 조명 배치도, 장면 편집, 그룹 조작칸"></div>
+    <div class="pc"><img src="shots/main.webp" width="1600" height="1000" alt="스파클 DMX 메인 화면: 장면 목록, 조명 배치도, 장면 편집, 그룹 조작칸"></div>
     <div class="live">
       <div class="dots"><i></i><i></i><i></i><i></i></div>
       <div><b data-t="live1">장면 3 · 드롭</b><span data-t="live2">Art-Net 출력 중 · 120 BPM</span></div>
@@ -360,7 +361,7 @@ footer a{color:var(--muted);text-decoration:underline}
         <li data-t="r1c">가사 뽑기, MIDI 타임코드(MTC) 따라가기</li>
       </ul>
     </div>
-    <div class="shot"><img src="shots/music.jpg" width="2400" height="1500" alt="음악 쇼 화면" loading="lazy"></div>
+    <div class="shot"><img src="shots/music.webp" width="1600" height="1000" alt="음악 쇼 화면" loading="lazy"></div>
   </div>
   <div class="pcrow rev rv">
     <div class="txt">
@@ -373,7 +374,7 @@ footer a{color:var(--muted);text-decoration:underline}
         <li data-t="r2b">띄어쓰기는 아무렇게나 적어도 돼요</li>
       </ul>
     </div>
-    <div class="shot"><img src="shots/auto.jpg" width="2400" height="1500" alt="자동 셋팅 화면" loading="lazy"></div>
+    <div class="shot"><img src="shots/auto.webp" width="1600" height="1000" alt="자동 셋팅 화면" loading="lazy"></div>
   </div>
   <div class="pcrow rv">
     <div class="txt">
@@ -399,7 +400,7 @@ footer a{color:var(--muted);text-decoration:underline}
         <li data-t="r4c">테스트 끝 한 번이면 모든 조명이 원래대로</li>
       </ul>
     </div>
-    <div class="shot"><img src="shots/patch.jpg" width="2400" height="1500" alt="조명 등록 화면" loading="lazy"></div>
+    <div class="shot"><img src="shots/patch.webp" width="1600" height="1000" alt="조명 등록 화면" loading="lazy"></div>
   </div>
 </div></section>
 
@@ -481,54 +482,78 @@ footer a{color:var(--muted);text-decoration:underline}
 </div></section>
 
 <footer><div class="wrap">
-  <p>© <a href="https://sparklekorea.com/">Sparkle Korea</a> · <span data-t="brand">스파클 DMX</span> · <a href="https://github.com/sparklekorea/dmx-pc/releases" data-t="ftAll">모든 버전</a> · <a href="privacy.html" data-t="ftPriv">개인정보처리방침</a></p>
+  <p>© <a href="https://sparklekorea.com/">Sparkle Korea</a> · <span data-t="brand">스파클 DMX</span> · <a href="https://github.com/sparklekorea/dmx-pc/releases" data-t="ftAll">모든 버전</a> · <a href="privacy.html" data-t="ftPriv">개인정보처리방침</a> · <a href="https://sobmh.tistory.com/" target="_blank" rel="noopener" data-t="ftBlog">블로그</a></p>
 </div></footer>
 
 <script>
 // ===== 스파클코리아 공통 언어 처리 (sparklekorea.com · calendar · macro · dmx 모두 같은 코드) =====
 // 고른 언어를 sparklekorea.com 전체가 함께 기억합니다 (쿠키 domain=.sparklekorea.com).
 // 다른 스파클코리아 사이트로 가는 링크에는 ?lang= 을 붙여서, 사이트를 옮겨도 언어가 그대로입니다.
-// 처음 오면 브라우저 언어 → 지원 안 하는 언어면 영어.
+// 언어는 주소가 정함(/ = 한국어, /en/ 등). 다른 언어 사용자에게는 선택 안내만.
 var SK_LANGS = [['ko', '한국어'], ['en', 'English'], ['ja', '日本語'], ['zh', '中文'], ['es', 'Español'], ['pt', 'Português'], ['de', 'Deutsch']];
 function skOk(x) { return SK_LANGS.some(function (l) { return l[0] === x; }); }
+function skPage() { var pl = document.documentElement.getAttribute('data-sk-page'); return skOk(pl) ? pl : 'ko'; }
+// 지금 페이지에서 본 l 언어 첫 페이지 주소 (lang 이 아닌 다른 ?값과 #위치는 그대로)
+function skUrl(l) {
+  var base = skPage() === 'ko' ? './' : '../';
+  var rest = '';
+  try { var p = new URLSearchParams(location.search); p.delete('lang'); rest = p.toString(); } catch (e) {}
+  return (l === 'ko' ? base : base + l + '/') + (rest ? '?' + rest : '') + location.hash;
+}
+/* sk-lang-fixed */
 function skDetect() {
   var q = null;
   try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
-  if (skOk(q)) return q;
-  var pl = document.documentElement.getAttribute('data-sk-page');
-  if (skOk(pl)) return pl;
-  var m = document.cookie.match(/(?:^|; )sk_lang=([a-z]{2})/);
-  if (m && skOk(m[1])) return m[1];
-  try { var s = localStorage.getItem('lang'); if (skOk(s)) return s; } catch (e) {}
-  var n = String(navigator.language || 'en').slice(0, 2).toLowerCase();
-  return skOk(n) ? n : 'en';
+  if (skOk(q)) { skSave(q); try { location.replace(skUrl(q)); } catch (e) {} }
+  return skPage();
 }
 function skSave(l) {
   var dom = /(^|\.)sparklekorea\.com$/.test(location.hostname) ? '; domain=.sparklekorea.com' : '';
   document.cookie = 'sk_lang=' + l + dom + '; path=/; max-age=31536000; SameSite=Lax';
   try { localStorage.setItem('lang', l); } catch (e) {}
 }
-// 스파클코리아 사이트끼리 가는 링크에 지금 언어를 붙임 (?lang=xx)
+// 다른 스파클코리아 사이트 첫 페이지 링크는 언어 폴더 주소로. 설명서·약관(.html)은 한국어뿐이라 그대로
 function skLinks(l) {
   document.querySelectorAll('a[href]').forEach(function (a) {
     try {
       var u = new URL(a.getAttribute('href'), location.href);
-      if (!/(^|\.)sparklekorea\.com$/.test(u.hostname) || u.hostname === location.hostname) return;
-      var p = u.pathname, lp = (p.length === 4 && p.charAt(0) === '/' && p.charAt(3) === '/') ? p.slice(1, 3) : null; if (p === '/' || (lp && skOk(lp))) { u.pathname = l === 'ko' ? '/' : '/' + l + '/'; u.searchParams.delete('lang'); if (l === 'ko') u.searchParams.set('lang', 'ko'); } /* sk-lang-path */ else u.searchParams.set('lang', l);
+      if (!/(^|\.)sparklekorea\.com$/.test(u.hostname) || u.hostname === location.hostname) return; if (u.hostname.indexOf('quote.') === 0) return; // 견적서 사이트는 언어 폴더가 없음
+      var p = u.pathname, lp = (p.length === 4 && p.charAt(0) === '/' && p.charAt(3) === '/') ? p.slice(1, 3) : null;
+      if (p === '/' || (lp && skOk(lp))) { u.pathname = l === 'ko' ? '/' : '/' + l + '/'; u.searchParams.delete('lang'); }
+      else if (!/\.html$/.test(p)) u.searchParams.set('lang', l);
       a.href = u.toString();
     } catch (e) {}
   });
 }
-// <select id="lang" class="lang"> 를 7개 언어로 채우고, 바꾸면 onChange(언어) 를 부름
-function skPicker(sel, cur, onChange) {
+// <select id="lang" class="lang"> 를 7개 언어로 채우고, 바꾸면 그 언어 주소로 이동
+function skPicker(sel, cur) {
   sel.innerHTML = SK_LANGS.map(function (l) { return '<option value="' + l[0] + '"' + (l[0] === cur ? ' selected' : '') + '>' + l[1] + '</option>'; }).join('');
-  sel.onchange = function () { skSave(sel.value); var pg = document.documentElement.getAttribute('data-sk-page'); if (pg) { try { history.replaceState(null, '', sel.value === 'ko' ? '../' : '../' + sel.value + '/'); document.documentElement.setAttribute('data-sk-page', sel.value === 'ko' ? '' : sel.value); } catch (e) {} } /* sk-lang-url */ onChange(sel.value); };
+  sel.onchange = function () { skSave(sel.value); if (sel.value !== skPage()) location.href = skUrl(sel.value); };
+  skSuggest();
+}
+// 한국어 첫 페이지에 온 다른 언어 사용자에게는 자동으로 바꾸지 않고 안내만
+function skSuggest() {
+  if (skPage() !== 'ko' || /[?&]lang=/.test(location.search)) return;
+  var w = null, m = document.cookie.match(/(?:^|; )sk_lang=([a-z]{2})/);
+  if (m) w = m[1];
+  try { if (!skOk(w)) w = localStorage.getItem('lang'); if (sessionStorage.getItem('sk_hint')) return; } catch (e) {}
+  if (!skOk(w)) { w = String(navigator.language || 'ko').slice(0, 2).toLowerCase(); if (!skOk(w)) w = 'en'; }
+  if (w === 'ko') return;
+  var T = { en: ['This page is also available in English', 'View'], ja: ['このページは日本語でもご覧いただけます', '日本語で見る'], zh: ['本页面也有中文版', '查看中文版'], es: ['Esta página también está en español', 'Ver'], pt: ['Esta página também está em português', 'Ver'], de: ['Diese Seite gibt es auch auf Deutsch', 'Ansehen'] };
+  var box = document.createElement('div');
+  box.id = 'sk-hint'; box.setAttribute('lang', w === 'zh' ? 'zh-CN' : w);
+  box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:200;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#17181e;color:#f2ede3;border:1px solid rgba(231,201,137,.45);box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:14px;line-height:1.4';
+  var t = document.createElement('span'); t.style.flex = '1'; t.textContent = T[w][0];
+  var go = document.createElement('a'); go.href = skUrl(w); go.textContent = T[w][1]; go.style.cssText = 'color:#17181e;background:#e7c989;border-radius:999px;padding:6px 14px;font-weight:800;white-space:nowrap'; go.onclick = function () { skSave(w); };
+  var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.textContent = '\u00d7'; x.style.cssText = 'background:none;border:0;color:inherit;font-size:20px;cursor:pointer;padding:0 2px'; x.onclick = function () { try { sessionStorage.setItem('sk_hint', '1'); } catch (e) {} box.remove(); };
+  box.appendChild(t); box.appendChild(go); box.appendChild(x); document.body.appendChild(box);
 }
 // ===== 공통 언어 처리 끝 =====
 // ===== 화면 글자 (한국어는 페이지에서 읽어 옴) =====
 var KO = {};
 document.querySelectorAll('[data-t]').forEach(function (e) { var k = e.getAttribute('data-t'); if (!(k in KO)) KO[k] = e.innerHTML; });
 var EN = {
+  ftBlog: "Blog (Korean)",
   brand: `SparkleDMX`, nav1: `How it works`, nav2: `Features`, nav3: `Reliability`, nav4: `Install`, nav5: `FAQ`, navac: `My PCs`, navdl: `Download`,
   badge: `Windows 10 · 11 · Works offline`,
   h1: `One laptop,<br><span class="gold">a full lighting console</span>`,
@@ -590,6 +615,7 @@ var EN = {
   dl2: `Download<small>Windows 10 · 11</small>`, acBtn: `My PCs`, ftAll: `All versions`, ftPriv: `Privacy policy (Korean)`
 };
 var JA = {
+  ftBlog: "ブログ（韓国語）",
   brand: `SparkleDMX`, nav1: `使い方`, nav2: `機能`, nav3: `安心ポイント`, nav4: `インストール`, nav5: `よくある質問`, navac: `PCの管理`, navdl: `ダウンロード`,
   badge: `Windows 10 · 11 · オフラインで動作`,
   h1: `ノートPC 1台で、<br><span class="gold">照明卓そのもの</span>`,
@@ -651,6 +677,7 @@ var JA = {
   dl2: `ダウンロード<small>Windows 10 · 11</small>`, acBtn: `PCの管理`, ftAll: `すべてのバージョン`, ftPriv: `プライバシーポリシー（韓国語）`
 };
 var ZH = {
+  ftBlog: "博客（韩语）",
   brand: `SparkleDMX`, nav1: `使用方法`, nav2: `功能`, nav3: `稳定可靠`, nav4: `安装`, nav5: `常见问题`, navac: `我的电脑`, navdl: `下载`,
   badge: `Windows 10 · 11 · 无需联网`,
   h1: `一台笔记本，<br><span class="gold">就是一台灯控台</span>`,
@@ -712,6 +739,7 @@ var ZH = {
   dl2: `下载<small>Windows 10 · 11</small>`, acBtn: `我的电脑`, ftAll: `所有版本`, ftPriv: `隐私政策（韩语）`
 };
 var ES = {
+  ftBlog: "Blog (en coreano)",
   brand: `SparkleDMX`, nav1: `Cómo funciona`, nav2: `Funciones`, nav3: `Fiabilidad`, nav4: `Instalar`, nav5: `Preguntas`, navac: `Mis PC`, navdl: `Descargar`,
   badge: `Windows 10 · 11 · Funciona sin internet`,
   h1: `Un portátil,<br><span class="gold">una consola de iluminación</span>`,
@@ -773,6 +801,7 @@ var ES = {
   dl2: `Descargar<small>Windows 10 · 11</small>`, acBtn: `Mis PC`, ftAll: `Todas las versiones`, ftPriv: `Política de privacidad (en coreano)`
 };
 var PT = {
+  ftBlog: "Blog (em coreano)",
   brand: `SparkleDMX`, nav1: `Como funciona`, nav2: `Recursos`, nav3: `Confiabilidade`, nav4: `Instalar`, nav5: `Perguntas`, navac: `Meus PCs`, navdl: `Baixar`,
   badge: `Windows 10 · 11 · Funciona sem internet`,
   h1: `Um notebook,<br><span class="gold">uma mesa de luz completa</span>`,
@@ -834,6 +863,7 @@ var PT = {
   dl2: `Baixar<small>Windows 10 · 11</small>`, acBtn: `Meus PCs`, ftAll: `Todas as versões`, ftPriv: `Política de privacidade (em coreano)`
 };
 var DE = {
+  ftBlog: "Blog (Koreanisch)",
   brand: `SparkleDMX`, nav1: `So geht's`, nav2: `Funktionen`, nav3: `Zuverlässigkeit`, nav4: `Installation`, nav5: `FAQ`, navac: `Meine PCs`, navdl: `Download`,
   badge: `Windows 10 · 11 · Läuft offline`,
   h1: `Ein Laptop,<br><span class="gold">ein komplettes Lichtpult</span>`,
@@ -895,12 +925,11 @@ var DE = {
   dl2: `Download<small>Windows 10 · 11</small>`, acBtn: `Meine PCs`, ftAll: `Alle Versionen`, ftPriv: `Datenschutzerklärung (Koreanisch)`
 };
 var T = { ko: KO, en: EN, ja: JA, zh: ZH, es: ES, pt: PT, de: DE };
-var TITLE = { ko: '스파클 DMX — PC로 하는 DMX 조명 컨트롤', en: 'SparkleDMX — DMX lighting control on your PC', ja: 'SparkleDMX — PC で DMX 照明コントロール', zh: 'SparkleDMX — 用电脑控制 DMX 灯光', es: 'SparkleDMX — Control de iluminación DMX en tu PC', pt: 'SparkleDMX — Controle de luz DMX no seu PC', de: 'SparkleDMX — DMX-Lichtsteuerung am PC' };
+var TITLE = { ko: '스파클 DMX - 윈도우 DMX 조명 컨트롤 프로그램', en: 'SparkleDMX — DMX lighting control on your PC', ja: 'SparkleDMX — PC で DMX 照明コントロール', zh: 'SparkleDMX — 用电脑控制 DMX 灯光', es: 'SparkleDMX — Control de iluminación DMX en tu PC', pt: 'SparkleDMX — Controle de luz DMX no seu PC', de: 'SparkleDMX — DMX-Lichtsteuerung am PC' };
 var lang = skDetect();
 function apply() {
   var d = T[lang] || EN;
   document.documentElement.lang = lang;
-  document.title = TITLE[lang] || TITLE.en;
   document.querySelectorAll('[data-t]').forEach(function (e) { var k = e.getAttribute('data-t'); if (d[k] != null) e.innerHTML = d[k]; });
   skLinks(lang);
 }
